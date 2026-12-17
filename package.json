@@ -14,7 +14,8 @@
         "format:fix": "vp fmt",
         "check": "vp fmt --check && eslint .",
         "check:fix": "vp fmt && eslint . --fix",
-        "types:check": "tsc --noEmit"
+        "types:check": "tsc --noEmit",
+        "test:e2e": "bash tests/E2E/ms-01-auth-profile.sh"
     },
     "dependencies": {
         "@inertiajs/react": "^3.0.0",

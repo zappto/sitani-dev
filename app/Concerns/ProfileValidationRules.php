@@ -19,7 +19,43 @@ trait ProfileValidationRules
         return [
             'name' => $this->nameRules(),
             'email' => $this->emailRules($userId),
+            'phone' => $this->phoneRules(),
+            'address' => $this->addressRules(),
+            'latitude' => $this->latitudeRules(),
+            'longitude' => $this->longitudeRules(),
         ];
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    protected function phoneRules(): array
+    {
+        return ['nullable', 'string', 'max:30', 'regex:/\A\+?[0-9]{8,15}\z/'];
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    protected function addressRules(): array
+    {
+        return ['nullable', 'string', 'max:255'];
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    protected function latitudeRules(): array
+    {
+        return ['nullable', 'numeric', 'between:-90,90', 'required_with:longitude'];
+    }
+
+    /**
+     * @return array<int, string>
+     */
+    protected function longitudeRules(): array
+    {
+        return ['nullable', 'numeric', 'between:-180,180', 'required_with:latitude'];
     }
 
     /**

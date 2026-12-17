@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Settings;
 
+use App\Actions\Profile\UpdateProfile;
+use App\Data\UpdateProfileData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\ProfileDeleteRequest;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
@@ -31,17 +33,13 @@ class ProfileController extends Controller
     /**
      * Update the user's profile information.
      */
-    public function update(ProfileUpdateRequest $request): RedirectResponse
+    public function update(ProfileUpdateRequest $request, UpdateProfile $updateProfile): RedirectResponse
     {
-        Gate::authorize('update', $request->user());
+        $user = $request->user();
 
-        $request->user()->fill($request->validated());
+        Gate::authorize('update', $user);
 
-        if ($request->user()->isDirty('email')) {
-            $request->user()->email_verified_at = null;
-        }
-
-        $request->user()->save();
+        $updateProfile->handle($user, UpdateProfileData::fromValidated($request->validated()));
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('Profile updated.')]);
 

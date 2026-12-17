@@ -2,6 +2,10 @@ export type User = {
     id: string;
     name: string;
     email: string;
+    phone: string | null;
+    address: string | null;
+    latitude: string | null;
+    longitude: string | null;
     avatar?: string;
     email_verified_at: string | null;
     two_factor_enabled?: boolean;

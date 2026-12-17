@@ -46,9 +46,9 @@ Ref: FR-AUTH-01..04.
 - [x] Registrasi pengguna: validasi, email unik, password hashed, error.
 - [x] Login/logout: verifikasi kredensial, sesi, pesan error.
 - [x] Reset password, verifikasi email, 2FA, passkey (starter kit).
-- [~] Manajemen profil: nama, email, kontak, lokasi; perlu kolom tambahan MS-00 dan validasi.
-- [ ] Pastikan user tidak dapat melihat/mengubah profil pengguna lain.
-- [ ] Test fitur auth dan profil baru.
+- [x] Manajemen profil: nama, email, kontak, lokasi; perlu kolom tambahan MS-00 dan validasi.
+- [x] Pastikan user tidak dapat melihat/mengubah profil pengguna lain.
+- [x] Test fitur auth dan profil baru.
 
 Definition of done: alur register -> login -> update profil -> logout berjalan; email duplikat, kredensial salah, dan akses lintas user ditolak; semua test lulus.
 
