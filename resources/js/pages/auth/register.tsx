@@ -13,6 +13,90 @@ type Props = {
     passwordRules: string;
 };
 
+type FieldProps = {
+    error: string | undefined;
+};
+
+function RegisterNameField({ error }: FieldProps) {
+    return (
+        <div className="grid gap-2">
+            <Label htmlFor="name">Name</Label>
+            <Input
+                id="name"
+                type="text"
+                required
+                autoFocus
+                tabIndex={1}
+                autoComplete="name"
+                name="name"
+                placeholder="Full name"
+            />
+            <InputError message={error} className="mt-2" />
+        </div>
+    );
+}
+
+function RegisterEmailField({ error }: FieldProps) {
+    return (
+        <div className="grid gap-2">
+            <Label htmlFor="email">Email address</Label>
+            <Input
+                id="email"
+                type="email"
+                required
+                tabIndex={2}
+                autoComplete="email"
+                name="email"
+                placeholder="email@example.com"
+            />
+            <InputError message={error} />
+        </div>
+    );
+}
+
+type PasswordFieldProps = FieldProps & {
+    passwordRules: string;
+};
+
+function RegisterPasswordField({ error, passwordRules }: PasswordFieldProps) {
+    return (
+        <div className="grid gap-2">
+            <Label htmlFor="password">Password</Label>
+            <PasswordInput
+                id="password"
+                required
+                tabIndex={3}
+                autoComplete="new-password"
+                name="password"
+                placeholder="Password"
+                passwordrules={passwordRules}
+            />
+            <InputError message={error} />
+        </div>
+    );
+}
+
+function RegisterPasswordConfirmationField({
+    error,
+    passwordRules,
+}: PasswordFieldProps) {
+    return (
+        <div className="grid gap-2">
+            <Label htmlFor="password_confirmation">Confirm password</Label>
+            <PasswordInput
+                id="password_confirmation"
+                required
+                tabIndex={4}
+                autoComplete="new-password"
+                name="password_confirmation"
+                placeholder="Confirm password"
+                passwordrules={passwordRules}
+            />
+            <InputError message={error} />
+        </div>
+    );
+}
+
 export default function Register({ passwordRules }: Props) {
     return (
         <>
@@ -26,69 +110,19 @@ export default function Register({ passwordRules }: Props) {
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-6">
-                            <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
-                                <Input
-                                    id="name"
-                                    type="text"
-                                    required
-                                    autoFocus
-                                    tabIndex={1}
-                                    autoComplete="name"
-                                    name="name"
-                                    placeholder="Full name"
-                                />
-                                <InputError
-                                    message={errors.name}
-                                    className="mt-2"
-                                />
-                            </div>
+                            <RegisterNameField error={errors['name']} />
 
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
-                                <Input
-                                    id="email"
-                                    type="email"
-                                    required
-                                    tabIndex={2}
-                                    autoComplete="email"
-                                    name="email"
-                                    placeholder="email@example.com"
-                                />
-                                <InputError message={errors.email} />
-                            </div>
+                            <RegisterEmailField error={errors['email']} />
 
-                            <div className="grid gap-2">
-                                <Label htmlFor="password">Password</Label>
-                                <PasswordInput
-                                    id="password"
-                                    required
-                                    tabIndex={3}
-                                    autoComplete="new-password"
-                                    name="password"
-                                    placeholder="Password"
-                                    passwordrules={passwordRules}
-                                />
-                                <InputError message={errors.password} />
-                            </div>
+                            <RegisterPasswordField
+                                error={errors['password']}
+                                passwordRules={passwordRules}
+                            />
 
-                            <div className="grid gap-2">
-                                <Label htmlFor="password_confirmation">
-                                    Confirm password
-                                </Label>
-                                <PasswordInput
-                                    id="password_confirmation"
-                                    required
-                                    tabIndex={4}
-                                    autoComplete="new-password"
-                                    name="password_confirmation"
-                                    placeholder="Confirm password"
-                                    passwordrules={passwordRules}
-                                />
-                                <InputError
-                                    message={errors.password_confirmation}
-                                />
-                            </div>
+                            <RegisterPasswordConfirmationField
+                                error={errors['password_confirmation']}
+                                passwordRules={passwordRules}
+                            />
 
                             <Button
                                 type="submit"

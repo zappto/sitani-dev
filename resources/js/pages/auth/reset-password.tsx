@@ -13,6 +13,70 @@ type Props = {
     passwordRules: string;
 };
 
+type FieldProps = {
+    error: string | undefined;
+};
+
+function ResetEmailField({ email, error }: FieldProps & { email: string }) {
+    return (
+        <div className="grid gap-2">
+            <Label htmlFor="email">Email</Label>
+            <Input
+                id="email"
+                type="email"
+                name="email"
+                autoComplete="email"
+                value={email}
+                className="mt-1 block w-full"
+                readOnly
+            />
+            <InputError message={error} className="mt-2" />
+        </div>
+    );
+}
+
+type PasswordFieldProps = FieldProps & {
+    passwordRules: string;
+};
+
+function ResetPasswordField({ error, passwordRules }: PasswordFieldProps) {
+    return (
+        <div className="grid gap-2">
+            <Label htmlFor="password">Password</Label>
+            <PasswordInput
+                id="password"
+                name="password"
+                autoComplete="new-password"
+                className="mt-1 block w-full"
+                autoFocus
+                placeholder="Password"
+                passwordrules={passwordRules}
+            />
+            <InputError message={error} />
+        </div>
+    );
+}
+
+function ResetPasswordConfirmationField({
+    error,
+    passwordRules,
+}: PasswordFieldProps) {
+    return (
+        <div className="grid gap-2">
+            <Label htmlFor="password_confirmation">Confirm password</Label>
+            <PasswordInput
+                id="password_confirmation"
+                name="password_confirmation"
+                autoComplete="new-password"
+                className="mt-1 block w-full"
+                placeholder="Confirm password"
+                passwordrules={passwordRules}
+            />
+            <InputError message={error} className="mt-2" />
+        </div>
+    );
+}
+
 export default function ResetPassword({ token, email, passwordRules }: Props) {
     return (
         <>
@@ -25,54 +89,20 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
             >
                 {({ processing, errors }) => (
                     <div className="grid gap-6">
-                        <div className="grid gap-2">
-                            <Label htmlFor="email">Email</Label>
-                            <Input
-                                id="email"
-                                type="email"
-                                name="email"
-                                autoComplete="email"
-                                value={email}
-                                className="mt-1 block w-full"
-                                readOnly
-                            />
-                            <InputError
-                                message={errors.email}
-                                className="mt-2"
-                            />
-                        </div>
+                        <ResetEmailField
+                            email={email}
+                            error={errors['email']}
+                        />
 
-                        <div className="grid gap-2">
-                            <Label htmlFor="password">Password</Label>
-                            <PasswordInput
-                                id="password"
-                                name="password"
-                                autoComplete="new-password"
-                                className="mt-1 block w-full"
-                                autoFocus
-                                placeholder="Password"
-                                passwordrules={passwordRules}
-                            />
-                            <InputError message={errors.password} />
-                        </div>
+                        <ResetPasswordField
+                            error={errors['password']}
+                            passwordRules={passwordRules}
+                        />
 
-                        <div className="grid gap-2">
-                            <Label htmlFor="password_confirmation">
-                                Confirm password
-                            </Label>
-                            <PasswordInput
-                                id="password_confirmation"
-                                name="password_confirmation"
-                                autoComplete="new-password"
-                                className="mt-1 block w-full"
-                                placeholder="Confirm password"
-                                passwordrules={passwordRules}
-                            />
-                            <InputError
-                                message={errors.password_confirmation}
-                                className="mt-2"
-                            />
-                        </div>
+                        <ResetPasswordConfirmationField
+                            error={errors['password_confirmation']}
+                            passwordRules={passwordRules}
+                        />
 
                         <Button
                             type="submit"

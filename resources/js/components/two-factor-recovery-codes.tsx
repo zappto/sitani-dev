@@ -1,5 +1,6 @@
 import { Form } from '@inertiajs/react';
 import { Eye, EyeOff, LockKeyhole, RefreshCw } from 'lucide-react';
+import type { RefObject } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import AlertError from '@/components/alert-error';
 import { Button } from '@/components/ui/button';
@@ -17,6 +18,167 @@ type Props = {
     fetchRecoveryCodes: () => Promise<void>;
     errors: string[];
 };
+
+type RecoveryCodesActionsProps = {
+    codesAreVisible: boolean;
+    canRegenerateCodes: boolean;
+    onToggle: () => Promise<void>;
+    fetchRecoveryCodes: () => Promise<void>;
+};
+
+function RecoveryCodesActions({
+    codesAreVisible,
+    canRegenerateCodes,
+    onToggle,
+    fetchRecoveryCodes,
+}: RecoveryCodesActionsProps) {
+    const RecoveryCodeIconComponent = codesAreVisible ? EyeOff : Eye;
+
+    return (
+        <div className="flex flex-col gap-3 select-none sm:flex-row sm:items-center sm:justify-between">
+            <Button
+                onClick={() => {
+                    void onToggle();
+                }}
+                className="w-fit"
+                aria-expanded={codesAreVisible}
+                aria-controls="recovery-codes-section"
+            >
+                <RecoveryCodeIconComponent
+                    className="size-4"
+                    aria-hidden="true"
+                />
+                {codesAreVisible ? 'Hide' : 'View'} recovery codes
+            </Button>
+
+            {canRegenerateCodes && (
+                <Form
+                    {...regenerateRecoveryCodes.form()}
+                    options={{ preserveScroll: true }}
+                    onSuccess={() => {
+                        void fetchRecoveryCodes();
+                    }}
+                >
+                    {({ processing }) => (
+                        <Button
+                            variant="secondary"
+                            type="submit"
+                            disabled={processing}
+                            aria-describedby="regenerate-warning"
+                        >
+                            <RefreshCw /> Regenerate codes
+                        </Button>
+                    )}
+                </Form>
+            )}
+        </div>
+    );
+}
+
+type RecoveryCodesListProps = {
+    recoveryCodesList: string[];
+    listRef: RefObject<HTMLDivElement | null>;
+};
+
+function RecoveryCodesList({
+    recoveryCodesList,
+    listRef,
+}: RecoveryCodesListProps) {
+    return (
+        <div
+            ref={listRef}
+            className="grid gap-1 rounded-lg bg-muted p-4 font-mono text-sm"
+            role="list"
+            aria-label="Recovery codes"
+        >
+            {recoveryCodesList.length ? (
+                recoveryCodesList.map((code, index) => (
+                    <div key={index} role="listitem" className="select-text">
+                        {code}
+                    </div>
+                ))
+            ) : (
+                <div className="space-y-2" aria-label="Loading recovery codes">
+                    {Array.from({ length: 8 }, (_, index) => (
+                        <div
+                            key={index}
+                            className="h-4 animate-pulse rounded bg-muted-foreground/20"
+                            aria-hidden="true"
+                        />
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+}
+
+function RecoveryCodesNote() {
+    return (
+        <div className="text-xs text-muted-foreground select-none">
+            <p id="regenerate-warning">
+                Each recovery code can be used once to access your account and
+                will be removed after use. If you need more, click{' '}
+                <span className="font-bold">Regenerate codes</span> above.
+            </p>
+        </div>
+    );
+}
+
+type RecoveryCodesPanelProps = {
+    errors: string[];
+    recoveryCodesList: string[];
+    listRef: RefObject<HTMLDivElement | null>;
+};
+
+function RecoveryCodesPanel({
+    errors,
+    recoveryCodesList,
+    listRef,
+}: RecoveryCodesPanelProps) {
+    return (
+        <div className="mt-3 space-y-3">
+            {errors.length ? (
+                <AlertError errors={errors} />
+            ) : (
+                <>
+                    <RecoveryCodesList
+                        recoveryCodesList={recoveryCodesList}
+                        listRef={listRef}
+                    />
+                    <RecoveryCodesNote />
+                </>
+            )}
+        </div>
+    );
+}
+
+type RecoveryCodesSectionProps = {
+    codesAreVisible: boolean;
+    errors: string[];
+    recoveryCodesList: string[];
+    listRef: RefObject<HTMLDivElement | null>;
+};
+
+function RecoveryCodesSection({
+    codesAreVisible,
+    errors,
+    recoveryCodesList,
+    listRef,
+}: RecoveryCodesSectionProps) {
+    return (
+        <div
+            id="recovery-codes-section"
+            className={`relative overflow-hidden transition-all duration-300 ${codesAreVisible ? 'h-auto opacity-100' : 'h-0 opacity-0'}`}
+            aria-hidden={!codesAreVisible}
+        >
+            <RecoveryCodesPanel
+                errors={errors}
+                recoveryCodesList={recoveryCodesList}
+                listRef={listRef}
+            />
+        </div>
+    );
+}
 
 export default function TwoFactorRecoveryCodes({
     recoveryCodesList,
@@ -50,8 +212,6 @@ export default function TwoFactorRecoveryCodes({
         }
     }, [recoveryCodesList.length, fetchRecoveryCodes]);
 
-    const RecoveryCodeIconComponent = codesAreVisible ? EyeOff : Eye;
-
     return (
         <Card>
             <CardHeader>
@@ -65,99 +225,18 @@ export default function TwoFactorRecoveryCodes({
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <div className="flex flex-col gap-3 select-none sm:flex-row sm:items-center sm:justify-between">
-                    <Button
-                        onClick={toggleCodesVisibility}
-                        className="w-fit"
-                        aria-expanded={codesAreVisible}
-                        aria-controls="recovery-codes-section"
-                    >
-                        <RecoveryCodeIconComponent
-                            className="size-4"
-                            aria-hidden="true"
-                        />
-                        {codesAreVisible ? 'Hide' : 'View'} recovery codes
-                    </Button>
-
-                    {canRegenerateCodes && (
-                        <Form
-                            {...regenerateRecoveryCodes.form()}
-                            options={{ preserveScroll: true }}
-                            onSuccess={fetchRecoveryCodes}
-                        >
-                            {({ processing }) => (
-                                <Button
-                                    variant="secondary"
-                                    type="submit"
-                                    disabled={processing}
-                                    aria-describedby="regenerate-warning"
-                                >
-                                    <RefreshCw /> Regenerate codes
-                                </Button>
-                            )}
-                        </Form>
-                    )}
-                </div>
-                <div
-                    id="recovery-codes-section"
-                    className={`relative overflow-hidden transition-all duration-300 ${codesAreVisible ? 'h-auto opacity-100' : 'h-0 opacity-0'}`}
-                    aria-hidden={!codesAreVisible}
-                >
-                    <div className="mt-3 space-y-3">
-                        {errors?.length ? (
-                            <AlertError errors={errors} />
-                        ) : (
-                            <>
-                                <div
-                                    ref={codesSectionRef}
-                                    className="grid gap-1 rounded-lg bg-muted p-4 font-mono text-sm"
-                                    role="list"
-                                    aria-label="Recovery codes"
-                                >
-                                    {recoveryCodesList.length ? (
-                                        recoveryCodesList.map((code, index) => (
-                                            <div
-                                                key={index}
-                                                role="listitem"
-                                                className="select-text"
-                                            >
-                                                {code}
-                                            </div>
-                                        ))
-                                    ) : (
-                                        <div
-                                            className="space-y-2"
-                                            aria-label="Loading recovery codes"
-                                        >
-                                            {Array.from(
-                                                { length: 8 },
-                                                (_, index) => (
-                                                    <div
-                                                        key={index}
-                                                        className="h-4 animate-pulse rounded bg-muted-foreground/20"
-                                                        aria-hidden="true"
-                                                    />
-                                                ),
-                                            )}
-                                        </div>
-                                    )}
-                                </div>
-
-                                <div className="text-xs text-muted-foreground select-none">
-                                    <p id="regenerate-warning">
-                                        Each recovery code can be used once to
-                                        access your account and will be removed
-                                        after use. If you need more, click{' '}
-                                        <span className="font-bold">
-                                            Regenerate codes
-                                        </span>{' '}
-                                        above.
-                                    </p>
-                                </div>
-                            </>
-                        )}
-                    </div>
-                </div>
+                <RecoveryCodesActions
+                    codesAreVisible={codesAreVisible}
+                    canRegenerateCodes={canRegenerateCodes}
+                    onToggle={toggleCodesVisibility}
+                    fetchRecoveryCodes={fetchRecoveryCodes}
+                />
+                <RecoveryCodesSection
+                    codesAreVisible={codesAreVisible}
+                    errors={errors}
+                    recoveryCodesList={recoveryCodesList}
+                    listRef={codesSectionRef}
+                />
             </CardContent>
         </Card>
     );

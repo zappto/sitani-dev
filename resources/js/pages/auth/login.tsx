@@ -17,6 +17,60 @@ type Props = {
     canResetPassword: boolean;
 };
 
+type FieldProps = {
+    error: string | undefined;
+};
+
+function LoginEmailField({ error }: FieldProps) {
+    return (
+        <div className="grid gap-2">
+            <Label htmlFor="email">Email address</Label>
+            <Input
+                id="email"
+                type="email"
+                name="email"
+                required
+                autoFocus
+                tabIndex={1}
+                autoComplete="email"
+                placeholder="email@example.com"
+            />
+            <InputError message={error} />
+        </div>
+    );
+}
+
+function LoginPasswordField({
+    error,
+    canResetPassword,
+}: FieldProps & { canResetPassword: boolean }) {
+    return (
+        <div className="grid gap-2">
+            <div className="flex items-center">
+                <Label htmlFor="password">Password</Label>
+                {canResetPassword && (
+                    <TextLink
+                        href={request()}
+                        className="ml-auto text-sm"
+                        tabIndex={5}
+                    >
+                        Forgot your password?
+                    </TextLink>
+                )}
+            </div>
+            <PasswordInput
+                id="password"
+                name="password"
+                required
+                tabIndex={2}
+                autoComplete="current-password"
+                placeholder="Password"
+            />
+            <InputError message={error} />
+        </div>
+    );
+}
+
 export default function Login({ status, canResetPassword }: Props) {
     return (
         <>
@@ -32,44 +86,12 @@ export default function Login({ status, canResetPassword }: Props) {
                 {({ processing, errors }) => (
                     <>
                         <div className="grid gap-6">
-                            <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
-                                <Input
-                                    id="email"
-                                    type="email"
-                                    name="email"
-                                    required
-                                    autoFocus
-                                    tabIndex={1}
-                                    autoComplete="email"
-                                    placeholder="email@example.com"
-                                />
-                                <InputError message={errors.email} />
-                            </div>
+                            <LoginEmailField error={errors['email']} />
 
-                            <div className="grid gap-2">
-                                <div className="flex items-center">
-                                    <Label htmlFor="password">Password</Label>
-                                    {canResetPassword && (
-                                        <TextLink
-                                            href={request()}
-                                            className="ml-auto text-sm"
-                                            tabIndex={5}
-                                        >
-                                            Forgot your password?
-                                        </TextLink>
-                                    )}
-                                </div>
-                                <PasswordInput
-                                    id="password"
-                                    name="password"
-                                    required
-                                    tabIndex={2}
-                                    autoComplete="current-password"
-                                    placeholder="Password"
-                                />
-                                <InputError message={errors.password} />
-                            </div>
+                            <LoginPasswordField
+                                error={errors['password']}
+                                canResetPassword={canResetPassword}
+                            />
 
                             <div className="flex items-center space-x-3">
                                 <Checkbox

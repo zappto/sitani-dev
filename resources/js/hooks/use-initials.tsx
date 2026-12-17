@@ -14,12 +14,18 @@ export function useInitials(): GetInitialsFn {
             return '';
         }
 
-        if (names.length === 1) {
-            return getInitial(names[0]).toUpperCase();
+        const first = names[0];
+        if (!first) {
+            return '';
         }
 
-        const firstInitial = getInitial(names[0]);
-        const lastInitial = getInitial(names[names.length - 1]);
+        if (names.length === 1) {
+            return getInitial(first).toUpperCase();
+        }
+
+        const last = names.at(-1);
+        const firstInitial = getInitial(first);
+        const lastInitial = getInitial(last ?? first);
 
         return `${firstInitial}${lastInitial}`.toUpperCase();
     }, []);

@@ -5,11 +5,16 @@ export type CopiedValue = string | null;
 export type CopyFn = (text: string) => Promise<boolean>;
 export type UseClipboardReturn = [CopiedValue, CopyFn];
 
+const isClipboardAvailable = (): boolean =>
+    typeof navigator !== 'undefined' &&
+    'clipboard' in navigator &&
+    typeof navigator.clipboard.writeText === 'function';
+
 export function useClipboard(): UseClipboardReturn {
     const [copiedText, setCopiedText] = useState<CopiedValue>(null);
 
     const copy: CopyFn = async (text) => {
-        if (!navigator?.clipboard) {
+        if (!isClipboardAvailable()) {
             console.warn('Clipboard not supported');
 
             return false;
