@@ -20,18 +20,18 @@ type FieldProps = {
 function RegisterNameField({ error }: FieldProps) {
     return (
         <div className="grid gap-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor="name">Nama lengkap</Label>
             <Input
                 id="name"
                 type="text"
                 required
                 autoFocus
-                tabIndex={1}
                 autoComplete="name"
                 name="name"
-                placeholder="Full name"
+                placeholder="Nama lengkap"
+                className="h-11 text-base"
             />
-            <InputError message={error} className="mt-2" />
+            <InputError message={error} />
         </div>
     );
 }
@@ -39,15 +39,15 @@ function RegisterNameField({ error }: FieldProps) {
 function RegisterEmailField({ error }: FieldProps) {
     return (
         <div className="grid gap-2">
-            <Label htmlFor="email">Email address</Label>
+            <Label htmlFor="email">Alamat email</Label>
             <Input
                 id="email"
                 type="email"
                 required
-                tabIndex={2}
                 autoComplete="email"
                 name="email"
-                placeholder="email@example.com"
+                placeholder="nama@email.com"
+                className="h-11 text-base"
             />
             <InputError message={error} />
         </div>
@@ -61,15 +61,15 @@ type PasswordFieldProps = FieldProps & {
 function RegisterPasswordField({ error, passwordRules }: PasswordFieldProps) {
     return (
         <div className="grid gap-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">Kata sandi</Label>
             <PasswordInput
                 id="password"
                 required
-                tabIndex={3}
                 autoComplete="new-password"
                 name="password"
-                placeholder="Password"
+                placeholder="Kata sandi"
                 passwordrules={passwordRules}
+                className="h-11 text-base"
             />
             <InputError message={error} />
         </div>
@@ -82,15 +82,15 @@ function RegisterPasswordConfirmationField({
 }: PasswordFieldProps) {
     return (
         <div className="grid gap-2">
-            <Label htmlFor="password_confirmation">Confirm password</Label>
+            <Label htmlFor="password_confirmation">Konfirmasi kata sandi</Label>
             <PasswordInput
                 id="password_confirmation"
                 required
-                tabIndex={4}
                 autoComplete="new-password"
                 name="password_confirmation"
-                placeholder="Confirm password"
+                placeholder="Ulangi kata sandi"
                 passwordrules={passwordRules}
+                className="h-11 text-base"
             />
             <InputError message={error} />
         </div>
@@ -100,7 +100,7 @@ function RegisterPasswordConfirmationField({
 export default function Register({ passwordRules }: Props) {
     return (
         <>
-            <Head title="Register" />
+            <Head title="Daftar" />
             <Form
                 {...store.form()}
                 resetOnSuccess={['password', 'password_confirmation']}
@@ -126,20 +126,17 @@ export default function Register({ passwordRules }: Props) {
 
                             <Button
                                 type="submit"
-                                className="mt-2 w-full"
-                                tabIndex={5}
+                                className="mt-2 h-11 w-full text-[15px] font-semibold"
                                 data-test="register-user-button"
                             >
                                 {processing && <Spinner />}
-                                Create account
+                                Buat akun
                             </Button>
                         </div>
 
                         <div className="text-center text-sm text-muted-foreground">
-                            Already have an account?{' '}
-                            <TextLink href={login()} tabIndex={6}>
-                                Log in
-                            </TextLink>
+                            Sudah punya akun?{' '}
+                            <TextLink href={login()}>Masuk</TextLink>
                         </div>
                     </>
                 )}
@@ -149,6 +146,6 @@ export default function Register({ passwordRules }: Props) {
 }
 
 Register.layout = {
-    title: 'Create an account',
-    description: 'Enter your details below to create your account',
+    title: 'Buat akun SITANI',
+    description: 'Masukkan data diri Anda untuk mulai menggunakan SITANI.',
 };

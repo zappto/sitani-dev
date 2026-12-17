@@ -14,7 +14,7 @@ import type { Passkey } from '@/types/auth';
 
 type Props = {
     passkey: Passkey;
-    onDelete: (id: number, onError: () => void) => void;
+    onDelete: (id: string, onError: () => void) => void;
 };
 
 function PasskeyDetails({ passkey }: { passkey: Passkey }) {
