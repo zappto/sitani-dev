@@ -1,0 +1,35 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Resources;
+
+use App\Models\SellerProfile;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * @mixin SellerProfile
+ */
+final class SellerProfileResource extends JsonResource
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        /** @var SellerProfile $seller */
+        $seller = $this->resource;
+
+        return [
+            'id' => $seller->id,
+            'seller_name' => $seller->seller_name,
+            'description' => $seller->description,
+            'contact' => $seller->contact,
+            'location' => $seller->location,
+            'latitude' => $seller->latitude,
+            'longitude' => $seller->longitude,
+            'status' => $seller->status->value,
+        ];
+    }
+}

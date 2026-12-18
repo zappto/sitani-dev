@@ -13,9 +13,16 @@ Dokumen ini mencatat keputusan default untuk pertanyaan terbuka PRD yang menahan
 | OQ-07 | Pihak dan status yang dapat membatalkan      | Seller dapat Reject pada Pending. Buyer dapat Cancel pada Pending atau Accepted. Seller dapat Cancel pada Pending atau Accepted. Setelah Processing tidak ada pembatalan otomatis.                            | Alur jelas sebelum barang diproses. Sengketa setelah Processing ditangani di luar sistem pada MVP.                                     |
 | OQ-08 | Kriteria pesanan selesai                     | Seller menandai Completed dari Processing atau ReadyForPickup. Buyer memantau status dan tidak mengubah status.                                                                                               | Sesuai FR-ORDER-03: Seller memperbarui status, Buyer melihat status terbaru.                                                           |
 
+## Keputusan tambahan per milestone
+
+| ID    | Pertanyaan                  | Keputusan MVP                                                                                                                                                                  | Alasan dan dampak                                                                                                                                                           |
+| ----- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| OQ-10 | Mekanisme verifikasi Seller | Deklarasi mandiri pada aktivasi Seller: nama usaha, kontak, dan lokasi wajib diisi; tidak ada unggah dokumen atau approval manual. Admin dapat menangguhkan Seller pada MS-08. | Menjaga alur aktivasi MVP tetap ringan dan konsisten dengan OQ-01. Status Seller tersimpan di `seller_profiles` sehingga penangguhan dapat ditambahkan tanpa mengubah data. |
+
 ## Catatan implementasi
 
+- Pencarian alamat pada MS-05 memakai Geoapify Free (Geocoding, Reverse Geocoding, Autocomplete) melalui proxy Laravel `/locations/search` dan `/locations/reverse`; API key disimpan di `GEOAPIFY_API_KEY` dan tidak dikirim ke browser. Input koordinat manual dan GPS browser tetap tersedia sebagai fallback.
 - Status pesanan direpresentasikan sebagai backed enum pada MS-06, dengan transisi divalidasi di server.
 - Perubahan stok hanya dilakukan di Action/Service dalam transaksi database, bukan di controller atau client.
 - Semua perubahan status dicatat di `order_status_histories` dengan pelaku dan waktu.
-- Keputusan OQ-09 s.d. OQ-14 berada di luar MS-00 dan ditetapkan sebelum milestone terkait dimulai.
+- Keputusan OQ-09 dan OQ-11 s.d. OQ-14 berada di luar MS-00/MS-02 dan ditetapkan sebelum milestone terkait dimulai.

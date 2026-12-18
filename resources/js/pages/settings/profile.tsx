@@ -3,6 +3,7 @@ import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileCo
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
+import { LocationPicker } from '@/components/location/location-picker';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -172,43 +173,18 @@ function ProfileFields({
                 pattern="[+]?[0-9]{8,15}"
             />
 
-            <ProfileInput
-                id="address"
-                label="Address"
-                error={errors['address']}
-                defaultValue={user.address ?? ''}
-                autoComplete="street-address"
-                placeholder="Street, city"
-                maxLength={255}
+            <LocationPicker
+                addressName="address"
+                addressLabel="Address"
+                addressPlaceholder="Street, city"
+                addressHint="Optional. Type an address and pick a suggestion, or click the map to set the location."
+                defaultValues={{
+                    address: user.address,
+                    latitude: user.latitude,
+                    longitude: user.longitude,
+                }}
+                errors={errors}
             />
-
-            <fieldset className="grid gap-4">
-                <legend className="text-sm font-medium">
-                    Location coordinates
-                </legend>
-
-                <ProfileInput
-                    id="latitude"
-                    label="Latitude"
-                    error={errors['latitude']}
-                    defaultValue={user.latitude ?? ''}
-                    autoComplete="off"
-                    inputMode="decimal"
-                    placeholder="-6.9932"
-                    hint="Optional, -90 to 90. Fill together with longitude."
-                />
-
-                <ProfileInput
-                    id="longitude"
-                    label="Longitude"
-                    error={errors['longitude']}
-                    defaultValue={user.longitude ?? ''}
-                    autoComplete="off"
-                    inputMode="decimal"
-                    placeholder="110.4203"
-                    hint="Optional, -180 to 180. Fill together with latitude."
-                />
-            </fieldset>
         </>
     );
 }

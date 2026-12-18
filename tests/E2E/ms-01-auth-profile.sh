@@ -8,8 +8,6 @@ PASSWORD="password"
 NAME="E2E User ${RUN_ID}"
 PHONE="081234567890"
 ADDRESS="Jl. E2E No. 1, Semarang"
-LATITUDE="-6.9932"
-LONGITUDE="110.4203"
 export AGENT_BROWSER_SESSION="${AGENT_BROWSER_SESSION:-ms01-e2e-${RUN_ID}}"
 
 close_browser() {
@@ -50,12 +48,13 @@ agent-browser click "[data-test=register-user-button]" >/dev/null
 agent-browser wait --url "**/email/verify" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 
+agent-browser network route "**/locations/search*" --body '{"results":[]}' >/dev/null
+
 agent-browser open "${BASE_URL}/settings/profile" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 agent-browser fill "#phone" "${PHONE}" >/dev/null
 agent-browser fill "#address" "${ADDRESS}" >/dev/null
-agent-browser fill "#latitude" "${LATITUDE}" >/dev/null
-agent-browser fill "#longitude" "${LONGITUDE}" >/dev/null
+agent-browser scrollintoview "[data-test=update-profile-button]" >/dev/null
 agent-browser click "[data-test=update-profile-button]" >/dev/null
 agent-browser wait --text "Profile updated." >/dev/null
 agent-browser wait --load networkidle >/dev/null
@@ -64,8 +63,6 @@ agent-browser wait --load networkidle >/dev/null
 
 assert_value "#phone" "${PHONE}"
 assert_value "#address" "${ADDRESS}"
-assert_value "#latitude" "-6.9932000"
-assert_value "#longitude" "110.4203000"
 
 agent-browser click "[data-test=sidebar-menu-button]" >/dev/null
 agent-browser wait "[data-test=logout-button]" >/dev/null
@@ -84,8 +81,6 @@ agent-browser wait --load networkidle >/dev/null
 
 assert_value "#phone" "${PHONE}"
 assert_value "#address" "${ADDRESS}"
-assert_value "#latitude" "-6.9932000"
-assert_value "#longitude" "110.4203000"
 
 agent-browser set viewport 390 844 >/dev/null
 agent-browser wait 100 >/dev/null

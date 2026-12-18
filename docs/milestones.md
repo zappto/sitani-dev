@@ -56,12 +56,12 @@ Definition of done: alur register -> login -> update profil -> logout berjalan; 
 
 Ref: FR-SELLER-01..02, BR-03, BR-04.
 
-- [ ] Tabel `seller_profiles` (user_id unik, seller_name, description, contact, location, latitude, longitude, status).
-- [ ] Halaman pendaftaran/aktivasi Seller; status Seller terlihat pengguna.
-- [ ] Gate route produk/pesanan seller hanya untuk Seller aktif.
-- [ ] Halaman profil Seller publik: identitas usaha, kontak, lokasi, daftar produk aktif.
-- [ ] Test: Buyer belum aktif ditolak dari manajemen produk; Seller hanya mengelola produk sendiri.
-- [ ] Keputusan OQ-01 (aktivasi otomatis vs approval Admin) dan OQ-10 (verifikasi Seller).
+- [x] Tabel `seller_profiles` (user_id unik, seller_name, description, contact, location, latitude, longitude, status).
+- [x] Halaman pendaftaran/aktivasi Seller; status Seller terlihat pengguna.
+- [x] Gate route produk/pesanan seller hanya untuk Seller aktif.
+- [x] Halaman profil Seller publik: identitas usaha, kontak, lokasi, daftar produk aktif.
+- [x] Test: Buyer belum aktif ditolak dari manajemen produk; Seller hanya mengelola produk sendiri.
+- [x] Keputusan OQ-01 (aktivasi otomatis vs approval Admin) dan OQ-10 (verifikasi Seller).
 
 Definition of done: Buyer dapat mengajukan/aktivasi Seller sesuai keputusan OQ-01; profil Seller tampil di halaman publik; route Seller terproteksi.
 
@@ -99,11 +99,11 @@ Definition of done: Buyer dapat menemukan produk aktif lewat katalog dan kata ku
 Ref: FR-SEARCH-03..04, BR-13..14, FR-PROD-02/05.
 
 - [ ] Filter kategori dan rentang harga (P1), state filter di URL, reset filter.
-- [ ] Pencarian lokasi: input koordinat manual/GPS atau map picker mapcn; simpan `latitude`/`longitude`.
+- [~] Pencarian lokasi: input koordinat manual/GPS atau map picker mapcn; simpan `latitude`/`longitude`. (map picker + Geoapify sudah tersedia di profil dan Seller; pencarian katalog menunggu MS-03/MS-04)
 - [ ] Urutkan produk berdasarkan jarak terdekat (Haversine) di backend; fallback menampilkan wilayah lain bila hasil lokal kosong; produk tanpa koordinat di urutan akhir.
-- [ ] Halaman/profil Seller dan editor lokasi produk/seller memakai peta atau input alamat + koordinat.
+- [~] Halaman/profil Seller dan editor lokasi produk/seller memakai peta atau input alamat + koordinat. (profil dan Seller selesai; editor produk menunggu MS-03)
 - [ ] Test: perhitungan jarak, fallback wilayah lain, filter, input koordinat tidak valid, dan kasus koordinat kosong.
-- [ ] Keputusan OQ-02 (sumber lokasi) dan OQ-03 (mode radius vs urutan jarak).
+- [x] Keputusan OQ-02 (sumber lokasi) dan OQ-03 (mode radius vs urutan jarak).
 
 Definition of done: Buyer dapat mencari produk dari lokasi terdekat tanpa marketplace dibatasi ke satu wilayah; filter kategori/harga berfungsi (P1).
 

@@ -5,9 +5,11 @@ namespace App\Providers;
 use App\Models\Order;
 use App\Models\Passkey;
 use App\Models\Product;
+use App\Models\SellerProfile;
 use App\Models\User;
 use App\Policies\OrderPolicy;
 use App\Policies\ProductPolicy;
+use App\Policies\SellerProfilePolicy;
 use App\Policies\UserPolicy;
 use Carbon\CarbonImmutable;
 use Illuminate\Foundation\Console\ServeCommand;
@@ -60,7 +62,9 @@ class AppServiceProvider extends ServiceProvider
     protected function configureAuthorization(): void
     {
         Gate::define('admin', static fn (User $user): bool => $user->isAdmin());
+        Gate::define('seller', static fn (User $user): bool => $user->isSeller());
         Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(SellerProfile::class, SellerProfilePolicy::class);
         Gate::policy(Product::class, ProductPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
     }
