@@ -1,5 +1,14 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { LogOut, ShieldCheck, UserRound } from 'lucide-react';
+import type { InertiaLinkProps } from '@inertiajs/react';
+import {
+    LogOut,
+    Package,
+    ShieldCheck,
+    Store,
+    Tags,
+    UserRound,
+} from 'lucide-react';
+import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -11,24 +20,116 @@ import {
 } from '@/components/ui/sheet';
 import { UserInfo } from '@/components/user-info';
 import { logout } from '@/routes';
+import { index as adminCategories } from '@/routes/admin/categories';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
+import { register as sellerRegister } from '@/routes/seller';
+import { index as sellerProducts } from '@/routes/seller/products';
 import type { Auth } from '@/types';
 
-type Props = {
+type AccountSheetProps = {
     open: boolean;
     onOpenChange: (open: boolean) => void;
 };
 
-export function MobileAccountSheet({ open, onOpenChange }: Props) {
+type AccountLinkProps = {
+    href: NonNullable<InertiaLinkProps['href']>;
+    label: string;
+    testId: string;
+    onNavigate: () => void;
+    children: ReactNode;
+};
+
+function AccountLink(props: AccountLinkProps) {
+    return (
+        <Button
+            asChild
+            variant="ghost"
+            className="h-12 justify-start px-3 text-base"
+        >
+            <Link
+                href={props.href}
+                onClick={props.onNavigate}
+                data-test={props.testId}
+            >
+                {props.children}
+                {props.label}
+            </Link>
+        </Button>
+    );
+}
+
+function AccountMenu({
+    auth,
+    onNavigate,
+}: {
+    auth: Auth;
+    onNavigate: () => void;
+}) {
+    return (
+        <>
+            <AccountLink
+                href={editProfile()}
+                label="Profil"
+                testId="mobile-account-profile"
+                onNavigate={onNavigate}
+            >
+                <UserRound className="size-5" aria-hidden="true" />
+            </AccountLink>
+            <AccountLink
+                href={editSecurity()}
+                label="Keamanan"
+                testId="mobile-account-security"
+                onNavigate={onNavigate}
+            >
+                <ShieldCheck className="size-5" aria-hidden="true" />
+            </AccountLink>
+            {auth.isSeller ? (
+                <AccountLink
+                    href={sellerProducts()}
+                    label="Produk Saya"
+                    testId="mobile-account-seller-products"
+                    onNavigate={onNavigate}
+                >
+                    <Package className="size-5" aria-hidden="true" />
+                </AccountLink>
+            ) : (
+                <AccountLink
+                    href={sellerRegister()}
+                    label="Jual di SITANI"
+                    testId="mobile-account-seller-register"
+                    onNavigate={onNavigate}
+                >
+                    <Store className="size-5" aria-hidden="true" />
+                </AccountLink>
+            )}
+            {auth.isAdmin ? (
+                <AccountLink
+                    href={adminCategories()}
+                    label="Kategori"
+                    testId="mobile-account-admin-categories"
+                    onNavigate={onNavigate}
+                >
+                    <Tags className="size-5" aria-hidden="true" />
+                </AccountLink>
+            ) : null}
+        </>
+    );
+}
+
+export function MobileAccountSheet(props: AccountSheetProps) {
     const { auth } = usePage<{ auth: Auth }>().props;
 
     if (!auth.user) {
         return null;
     }
 
+    const close = () => {
+        props.onOpenChange(false);
+    };
+
     return (
-        <Sheet open={open} onOpenChange={onOpenChange}>
+        <Sheet open={props.open} onOpenChange={props.onOpenChange}>
             <SheetContent
                 side="bottom"
                 data-test="account-sheet"
@@ -38,7 +139,6 @@ export function MobileAccountSheet({ open, onOpenChange }: Props) {
                     aria-hidden="true"
                     className="mx-auto mt-2 h-1.5 w-10 rounded-full bg-border"
                 />
-
                 <SheetHeader className="px-5 pt-3 pb-4 text-left">
                     <SheetTitle className="sr-only">Menu akun</SheetTitle>
                     <SheetDescription className="sr-only">
@@ -48,49 +148,11 @@ export function MobileAccountSheet({ open, onOpenChange }: Props) {
                         <UserInfo user={auth.user} showEmail />
                     </div>
                 </SheetHeader>
-
                 <Separator />
-
                 <nav aria-label="Menu akun" className="grid gap-1 p-3">
-                    <Button
-                        asChild
-                        variant="ghost"
-                        className="h-12 justify-start px-3 text-base"
-                    >
-                        <Link
-                            href={editProfile()}
-                            onClick={() => {
-                                onOpenChange(false);
-                            }}
-                            data-test="mobile-account-profile"
-                        >
-                            <UserRound className="size-5" aria-hidden="true" />
-                            Profil
-                        </Link>
-                    </Button>
-                    <Button
-                        asChild
-                        variant="ghost"
-                        className="h-12 justify-start px-3 text-base"
-                    >
-                        <Link
-                            href={editSecurity()}
-                            onClick={() => {
-                                onOpenChange(false);
-                            }}
-                            data-test="mobile-account-security"
-                        >
-                            <ShieldCheck
-                                className="size-5"
-                                aria-hidden="true"
-                            />
-                            Keamanan
-                        </Link>
-                    </Button>
+                    <AccountMenu auth={auth} onNavigate={close} />
                 </nav>
-
                 <Separator />
-
                 <div className="p-3">
                     <Button
                         type="button"
@@ -98,7 +160,7 @@ export function MobileAccountSheet({ open, onOpenChange }: Props) {
                         className="h-12 w-full justify-start px-3 text-base text-destructive hover:text-destructive"
                         data-test="logout-button"
                         onClick={() => {
-                            onOpenChange(false);
+                            close();
                             router.flushAll();
                             router.post(logout.url());
                         }}

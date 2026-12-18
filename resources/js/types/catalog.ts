@@ -1,0 +1,55 @@
+export type CatalogCategory = {
+    id: string;
+    name: string;
+};
+
+export type CatalogProduct = {
+    id: string;
+    name: string;
+    price: number;
+    unit: string;
+    stock: number;
+    is_orderable: boolean;
+    image_url: string | null;
+    location: string;
+    category: CatalogCategory | null;
+    seller_name: string | null;
+};
+
+export type CatalogProductPage = {
+    data: CatalogProduct[];
+    links: {
+        first: string | null;
+        last: string | null;
+        prev: string | null;
+        next: string | null;
+    };
+    meta: {
+        current_page: number;
+        last_page: number;
+        total: number;
+    };
+};
+
+export type ProductSeller = {
+    id: string;
+    seller_name: string;
+    description: string | null;
+    contact: string;
+    location: string;
+    profile_url: string;
+};
+
+export type ProductDetail = {
+    id: string;
+    name: string;
+    description: string | null;
+    price: number;
+    unit: string;
+    stock: number;
+    is_orderable: boolean;
+    image_url: string | null;
+    location: string;
+    category: CatalogCategory | null;
+    seller: ProductSeller | null;
+};

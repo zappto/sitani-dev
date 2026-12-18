@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Seller\ProductController;
 use App\Http\Controllers\Seller\PublicSellerController;
 use App\Http\Controllers\Seller\SellerProfileController;
 use App\Http\Controllers\Seller\SellerRegistrationController;
@@ -18,6 +19,15 @@ Route::middleware('auth')->group(function () {
     Route::patch('seller/profile', [SellerProfileController::class, 'update'])
         ->middleware('throttle:60,1')
         ->name('seller.profile.update');
+});
+
+Route::middleware(['auth', 'seller'])->prefix('seller/products')->name('seller.products.')->group(function () {
+    Route::get('/', [ProductController::class, 'index'])->name('index');
+    Route::get('create', [ProductController::class, 'create'])->name('create');
+    Route::post('/', [ProductController::class, 'store'])->middleware('throttle:30,1')->name('store');
+    Route::get('{product}/edit', [ProductController::class, 'edit'])->name('edit');
+    Route::patch('{product}', [ProductController::class, 'update'])->middleware('throttle:30,1')->name('update');
+    Route::delete('{product}', [ProductController::class, 'destroy'])->middleware('throttle:30,1')->name('destroy');
 });
 
 Route::get('sellers/{sellerProfile}', [PublicSellerController::class, 'show'])

@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { edit } from '@/routes/seller/profile';
+import { index as sellerProductsIndex } from '@/routes/seller/products';
 import type { SellerProfile, SellerProfileStatus } from '@/types';
 
 type Props = {
@@ -35,8 +36,8 @@ export default function SellerProfilePage({ seller, publicProfileUrl }: Props) {
         <>
             <Head title="Profil Seller" />
 
-            <div className="px-4 py-6 sm:px-6">
-                <div className="max-w-2xl space-y-6">
+            <div className="px-4 py-5 sm:px-6 sm:py-6">
+                <div className="mx-auto max-w-2xl min-w-0 space-y-5 sm:space-y-6">
                     <h1 className="sr-only">Profil Seller</h1>
 
                     <Heading
@@ -51,18 +52,31 @@ export default function SellerProfilePage({ seller, publicProfileUrl }: Props) {
                         </span>
                         <SellerStatusBadge status={seller.status} />
                         {seller.status === 'active' && publicProfileUrl && (
-                            <Button
-                                variant="outline"
-                                asChild
-                                className="h-12 w-full sm:w-auto"
-                            >
-                                <Link
-                                    href={publicProfileUrl}
-                                    data-test="public-seller-link"
+                            <>
+                                <Button
+                                    variant="outline"
+                                    asChild
+                                    className="h-12 w-full sm:h-11 sm:w-auto"
                                 >
-                                    Lihat profil publik
-                                </Link>
-                            </Button>
+                                    <Link
+                                        href={publicProfileUrl}
+                                        data-test="public-seller-link"
+                                    >
+                                        Lihat profil publik
+                                    </Link>
+                                </Button>
+                                <Button
+                                    asChild
+                                    className="h-12 w-full sm:h-11 sm:w-auto"
+                                >
+                                    <Link
+                                        href={sellerProductsIndex()}
+                                        data-test="manage-products-link"
+                                    >
+                                        Kelola Produk
+                                    </Link>
+                                </Button>
+                            </>
                         )}
                     </div>
 
@@ -79,7 +93,7 @@ export default function SellerProfilePage({ seller, publicProfileUrl }: Props) {
                     <Form
                         {...SellerProfileController.update.form()}
                         options={{ preserveScroll: true }}
-                        className="space-y-6"
+                        className="space-y-5 sm:space-y-6"
                     >
                         {({ processing, errors }) => (
                             <>
@@ -91,7 +105,7 @@ export default function SellerProfilePage({ seller, publicProfileUrl }: Props) {
                                 <Button
                                     type="submit"
                                     disabled={processing}
-                                    className="h-12 w-full text-[15px] font-semibold sm:w-auto sm:px-6"
+                                    className="h-12 w-full text-base font-semibold sm:h-11 sm:w-auto sm:text-[15px]"
                                     data-test="update-seller-button"
                                 >
                                     {processing && <Spinner />}
