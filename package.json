@@ -15,13 +15,13 @@
         "check": "vp fmt --check && eslint .",
         "check:fix": "vp fmt && eslint . --fix",
         "types:check": "tsc --noEmit",
-        "test:e2e": "bash tests/E2E/ms-01-auth-profile.sh && bash tests/E2E/ms-02-seller-profile.sh && bash tests/E2E/ms-05-location-picker.sh && bash tests/E2E/ms-10-mobile-first.sh && bash tests/E2E/ms-03-product-management.sh && bash tests/E2E/ms-04-catalog-discovery.sh",
+        "test:e2e": "bash tests/E2E/ms-01-auth-profile.sh && bash tests/E2E/ms-02-seller-profile.sh && bash tests/E2E/ms-05-location-picker.sh && bash tests/E2E/ms-03-product-management.sh && bash tests/E2E/ms-04-catalog-discovery.sh && bash tests/E2E/ms-10-mobile-first.sh",
         "test:e2e:ms-01": "bash tests/E2E/ms-01-auth-profile.sh",
         "test:e2e:ms-02": "bash tests/E2E/ms-02-seller-profile.sh",
         "test:e2e:ms-05": "bash tests/E2E/ms-05-location-picker.sh",
+        "test:e2e:mobile": "bash tests/E2E/ms-10-mobile-first.sh",
         "test:e2e:ms-03": "bash tests/E2E/ms-03-product-management.sh",
-        "test:e2e:ms-04": "bash tests/E2E/ms-04-catalog-discovery.sh",
-        "test:e2e:mobile": "bash tests/E2E/ms-10-mobile-first.sh"
+        "test:e2e:ms-04": "bash tests/E2E/ms-04-catalog-discovery.sh"
     },
     "dependencies": {
         "@inertiajs/react": "^3.0.0",

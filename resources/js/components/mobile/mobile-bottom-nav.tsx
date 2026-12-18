@@ -1,11 +1,8 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Home, Package, PackageSearch, Store, User } from 'lucide-react';
+import { User } from 'lucide-react';
 import { useCurrentUrl } from '@/hooks/use-current-url';
+import { bottomNavigationItems } from '@/lib/app-navigation';
 import { cn } from '@/lib/utils';
-import { dashboard } from '@/routes';
-import { index as catalogIndex } from '@/routes/products';
-import { register as sellerRegister } from '@/routes/seller';
-import { index as sellerProducts } from '@/routes/seller/products';
 import type { Auth } from '@/types';
 
 type Props = {
@@ -14,39 +11,17 @@ type Props = {
 
 export function MobileBottomNav({ onOpenAccount }: Props) {
     const { auth } = usePage<{ auth: Auth }>().props;
-    const { currentUrl, isCurrentOrParentUrl } = useCurrentUrl();
+    const { isCurrentOrParentUrl, currentUrl } = useCurrentUrl();
 
-    if (!auth.user || /^\/products\/[^/]+$/.test(currentUrl)) {
+    if (!auth.user) {
         return null;
     }
 
-    const items = [
-        {
-            key: 'beranda',
-            title: 'Beranda',
-            href: dashboard(),
-            icon: Home,
-        },
-        {
-            key: 'katalog',
-            title: 'Katalog',
-            href: catalogIndex(),
-            icon: PackageSearch,
-        },
-        auth.isSeller
-            ? {
-                  key: 'produk',
-                  title: 'Produk',
-                  href: sellerProducts(),
-                  icon: Package,
-              }
-            : {
-                  key: 'jual',
-                  title: 'Jual',
-                  href: sellerRegister(),
-                  icon: Store,
-              },
-    ] as const;
+    if (/^\/products\/[^/]+$/.test(currentUrl)) {
+        return null;
+    }
+
+    const items = bottomNavigationItems(auth);
 
     return (
         <nav
@@ -60,7 +35,7 @@ export function MobileBottomNav({ onOpenAccount }: Props) {
                     const Icon = item.icon;
 
                     return (
-                        <li key={item.key} className="relative flex">
+                        <li key={item.testId} className="relative flex">
                             <Link
                                 href={item.href}
                                 prefetch
@@ -79,7 +54,12 @@ export function MobileBottomNav({ onOpenAccount }: Props) {
                                         className="absolute top-0 h-0.5 w-8 rounded-full bg-primary-strong"
                                     />
                                 ) : null}
-                                <Icon className="size-5" aria-hidden="true" />
+                                {Icon ? (
+                                    <Icon
+                                        className="size-5"
+                                        aria-hidden="true"
+                                    />
+                                ) : null}
                                 <span>{item.title}</span>
                             </Link>
                         </li>

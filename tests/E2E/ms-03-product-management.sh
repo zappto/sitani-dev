@@ -72,17 +72,24 @@ select_category_by_label() {
     fi
 }
 
+
+wait_sheet_closed() {
+    agent-browser wait --fn "!document.querySelector('[data-test=location-sheet]')" >/dev/null
+}
+
 pick_location() {
+    local query="$1"
+    agent-browser scrollintoview "[data-test=location-trigger]" >/dev/null
     agent-browser click "[data-test=location-trigger]" >/dev/null
     agent-browser wait "[data-test=location-sheet]" >/dev/null
     agent-browser wait "[data-test=location-map]" >/dev/null
-    agent-browser fill "[data-test=location-combobox-input]" "Semarang" >/dev/null
+    agent-browser fill "[data-test=location-combobox-input]" "${query}" >/dev/null
     agent-browser wait "[data-test=location-suggestion]" >/dev/null
     agent-browser click "[data-test=location-suggestion]" >/dev/null
     agent-browser wait "[data-test=location-marker]" >/dev/null
     agent-browser wait --text "Titik lokasi ditetapkan." >/dev/null
     agent-browser click "[data-test=location-confirm-button]" >/dev/null
-    agent-browser wait --fn "!document.querySelector('[data-test=location-sheet]')" >/dev/null
+    wait_sheet_closed
 }
 
 trap close_browser EXIT
@@ -110,7 +117,7 @@ agent-browser wait --url "**/seller/register" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 agent-browser fill "#seller_name" "${SELLER_NAME}" >/dev/null
 agent-browser fill "#contact" "${CONTACT}" >/dev/null
-pick_location
+pick_location "Semarang"
 agent-browser scrollintoview "[data-test=activate-seller-button]" >/dev/null
 agent-browser click "[data-test=activate-seller-button]" >/dev/null
 agent-browser wait --url "**/seller/profile" >/dev/null
@@ -144,7 +151,7 @@ agent-browser fill "#description" "Sayuran segar hasil panen pagi" >/dev/null
 agent-browser fill "#price" "5000" >/dev/null
 agent-browser fill "#unit" "ikat" >/dev/null
 agent-browser fill "#stock" "12" >/dev/null
-pick_location
+pick_location "Semarang"
 assert_value "#location" "${LOCATION_LABEL}"
 assert_value "#latitude" "-6.9932000"
 assert_value "#longitude" "110.4203000"
@@ -209,10 +216,9 @@ assert_text "[data-test=product-stock-label]" "Stok 21 ikat"
 
 agent-browser click "[data-test=deactivate-product-button]" >/dev/null
 agent-browser wait "[data-test=confirm-deactivate-button]" >/dev/null
-agent-browser wait 300 >/dev/null
 agent-browser wait --text "Nonaktifkan produk ini?" >/dev/null
 agent-browser click "[data-test=cancel-deactivate-button]" >/dev/null
-agent-browser wait 400 >/dev/null
+agent-browser wait 200 >/dev/null
 DIALOG_VISIBLE="$(agent-browser is visible "[data-test=confirm-deactivate-button]" 2>/dev/null || true)"
 
 if [ "$DIALOG_VISIBLE" = "true" ]; then
@@ -223,7 +229,7 @@ assert_text "[data-test=product-status]" "Aktif"
 
 agent-browser click "[data-test=deactivate-product-button]" >/dev/null
 agent-browser wait "[data-test=confirm-deactivate-button]" >/dev/null
-agent-browser wait 300 >/dev/null
+agent-browser wait 250 >/dev/null
 agent-browser click "[data-test=confirm-deactivate-button]" >/dev/null
 agent-browser wait --text "Produk berhasil dinonaktifkan." >/dev/null
 agent-browser wait --load networkidle >/dev/null

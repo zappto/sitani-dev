@@ -1,5 +1,4 @@
 import { Link, usePage } from '@inertiajs/react';
-import { LayoutGrid, Package, PackageSearch, Store, Tags } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -12,58 +11,9 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import { primaryNavigationItems } from '@/lib/app-navigation';
 import { dashboard } from '@/routes';
-import { index as adminCategories } from '@/routes/admin/categories';
-import { index as catalogIndex } from '@/routes/products';
-import { register as sellerRegister } from '@/routes/seller';
-import { index as sellerProducts } from '@/routes/seller/products';
-import type { Auth, NavItem } from '@/types';
-
-function mainNavItems(auth: Auth): NavItem[] {
-    if (auth.user === null) {
-        return [
-            {
-                title: 'Katalog',
-                href: catalogIndex(),
-                icon: PackageSearch,
-            },
-        ];
-    }
-
-    const items: NavItem[] = [
-        {
-            title: 'Dashboard',
-            href: dashboard(),
-            icon: LayoutGrid,
-        },
-        {
-            title: 'Katalog',
-            href: catalogIndex(),
-            icon: PackageSearch,
-        },
-        auth.isSeller
-            ? {
-                  title: 'Produk Saya',
-                  href: sellerProducts(),
-                  icon: Package,
-              }
-            : {
-                  title: 'Jual di SITANI',
-                  href: sellerRegister(),
-                  icon: Store,
-              },
-    ];
-
-    if (auth.isAdmin) {
-        items.push({
-            title: 'Kategori',
-            href: adminCategories(),
-            icon: Tags,
-        });
-    }
-
-    return items;
-}
+import type { Auth } from '@/types';
 
 export function AppSidebar() {
     const { auth } = usePage<{ auth: Auth }>().props;
@@ -74,10 +24,7 @@ export function AppSidebar() {
                 <SidebarMenu>
                     <SidebarMenuItem>
                         <SidebarMenuButton size="lg" asChild>
-                            <Link
-                                href={auth.user ? dashboard() : catalogIndex()}
-                                prefetch
-                            >
+                            <Link href={dashboard()} prefetch>
                                 <AppLogo />
                             </Link>
                         </SidebarMenuButton>
@@ -86,7 +33,7 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems(auth)} />
+                <NavMain items={primaryNavigationItems(auth)} />
             </SidebarContent>
 
             <SidebarFooter>
