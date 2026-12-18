@@ -40,6 +40,7 @@ function TwoFactorEnabledSection({
                             variant="destructive"
                             type="submit"
                             disabled={processing}
+                            className="h-12 w-full sm:w-auto"
                         >
                             Disable 2FA
                         </Button>
@@ -75,14 +76,21 @@ function TwoFactorDisabledSection({
 
             <div>
                 {hasSetupData ? (
-                    <Button onClick={onShowSetup}>
+                    <Button
+                        onClick={onShowSetup}
+                        className="h-12 w-full sm:w-auto"
+                    >
                         <ShieldCheck />
                         Continue setup
                     </Button>
                 ) : (
                     <Form {...enable.form()} onSuccess={onShowSetup}>
                         {({ processing }) => (
-                            <Button type="submit" disabled={processing}>
+                            <Button
+                                type="submit"
+                                disabled={processing}
+                                className="h-12 w-full sm:w-auto"
+                            >
                                 Enable 2FA
                             </Button>
                         )}

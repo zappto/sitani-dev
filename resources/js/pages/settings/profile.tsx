@@ -72,7 +72,7 @@ function ProfileInput({
                 id={id}
                 name={id}
                 type={type}
-                className="block w-full"
+                className="h-12 w-full text-base"
                 defaultValue={defaultValue}
                 required={required}
                 autoComplete={autoComplete}
@@ -227,12 +227,13 @@ export default function Profile({
                                 status={status}
                             />
 
-                            <div className="flex items-center gap-4">
+                            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                                 <Button
                                     disabled={processing}
                                     data-test="update-profile-button"
+                                    className="h-12 w-full text-[15px] font-semibold sm:w-auto sm:px-6"
                                 >
-                                    Save
+                                    Simpan
                                 </Button>
                             </div>
                         </>

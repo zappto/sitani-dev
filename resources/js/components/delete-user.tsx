@@ -42,15 +42,17 @@ function DeleteAccountForm() {
                             ref={passwordInput}
                             placeholder="Password"
                             autoComplete="current-password"
+                            className="h-12 text-base"
                         />
 
                         <InputError message={errors['password']} />
                     </div>
 
-                    <DialogFooter className="gap-2">
+                    <DialogFooter className="gap-2 sm:flex-row">
                         <DialogClose asChild>
                             <Button
                                 variant="secondary"
+                                className="h-12 w-full sm:w-auto"
                                 onClick={() => {
                                     resetAndClearErrors();
                                 }}
@@ -63,6 +65,7 @@ function DeleteAccountForm() {
                             variant="destructive"
                             disabled={processing}
                             asChild
+                            className="h-12 w-full sm:w-auto"
                         >
                             <button
                                 type="submit"
@@ -82,7 +85,11 @@ function DeleteAccountDialog() {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button variant="destructive" data-test="delete-user-button">
+                <Button
+                    variant="destructive"
+                    data-test="delete-user-button"
+                    className="h-12 w-full sm:w-auto"
+                >
                     Delete account
                 </Button>
             </DialogTrigger>

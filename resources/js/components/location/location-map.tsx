@@ -52,7 +52,7 @@ export function LocationMap({
     return (
         <div
             data-test="location-map"
-            className="h-72 w-full overflow-hidden rounded-xl border border-border"
+            className="h-[220px] w-full overflow-hidden rounded-xl border border-border sm:h-64"
         >
             <Map
                 ref={mapRef}

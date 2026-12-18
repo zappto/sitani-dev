@@ -2,6 +2,8 @@ export type User = {
     id: string;
     name: string;
     email: string;
+    role: 'buyer' | 'admin';
+    status: 'active' | 'suspended';
     phone: string | null;
     address: string | null;
     latitude: string | null;

@@ -123,6 +123,7 @@ agent-browser click "[data-test=login-button]" >/dev/null
 agent-browser wait --url "**/dashboard" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 assert_no_horizontal_overflow "dashboard page"
+agent-browser wait "[data-test=dashboard-welcome]" >/dev/null
 agent-browser wait "[data-test=mobile-topbar]" >/dev/null
 agent-browser wait "[data-test=mobile-bottom-nav]" >/dev/null
 
@@ -133,6 +134,14 @@ agent-browser wait "[data-test=settings-tabs]" >/dev/null
 assert_min_height "[data-test=settings-tabs] [data-test=settings-tab]" 44
 
 show_path "/settings/security"
+CURRENT_URL="$(agent-browser get url 2>/dev/null || true)"
+if echo "${CURRENT_URL}" | grep -q "confirm-password"; then
+    assert_no_horizontal_overflow "confirm password page"
+    agent-browser fill "#password" "${VERIFIED_PASSWORD}" >/dev/null
+    agent-browser click "[data-test=confirm-password-button]" >/dev/null
+    agent-browser wait --url "**/settings/security" >/dev/null
+    agent-browser wait --load networkidle >/dev/null
+fi
 assert_no_horizontal_overflow "settings security page"
 agent-browser wait "[data-test=settings-tabs]" >/dev/null
 
