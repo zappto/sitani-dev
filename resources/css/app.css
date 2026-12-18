@@ -99,13 +99,38 @@
     --sidebar-ring: #007e45;
 }
 
+@utility pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility pt-safe {
+    padding-top: env(safe-area-inset-top);
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;
     }
 
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
     body {
         @apply bg-background text-foreground;
+    }
+
+    button:not(:disabled),
+    a[href],
+    summary,
+    label[for],
+    select:not(:disabled) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled {
+        cursor: not-allowed;
     }
     .maplibregl-popup-content {
         @apply rounded-none! bg-transparent! p-0! shadow-none!;
@@ -124,5 +149,11 @@
     }
     .maplibregl-ctrl-attrib-button {
         @apply bg-transparent!;
+    }
+}
+
+@media (max-width: 1023px) {
+    [data-slot='sidebar-wrapper'] > [data-slot='sidebar'] {
+        display: none;
     }
 }
