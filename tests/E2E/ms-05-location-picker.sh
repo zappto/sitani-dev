@@ -38,13 +38,28 @@ assert_no_horizontal_overflow() {
     local page="$1"
     local fits
 
-    agent-browser set viewport 390 844 >/dev/null
-    agent-browser wait 100 >/dev/null
     fits="$(agent-browser eval "document.documentElement.scrollWidth <= window.innerWidth" 2>/dev/null)"
 
     if [ "$fits" != "true" ]; then
         fail "${page} overflows horizontally on mobile"
     fi
+}
+
+wait_sheet_closed() {
+    agent-browser wait --fn "!document.querySelector('[data-test=location-sheet]')" >/dev/null
+}
+
+pick_location() {
+    agent-browser click "[data-test=location-trigger]" >/dev/null
+    agent-browser wait "[data-test=location-sheet]" >/dev/null
+    agent-browser wait "[data-test=location-map]" >/dev/null
+    agent-browser fill "[data-test=location-combobox-input]" "Simpang Lima" >/dev/null
+    agent-browser wait "[data-test=location-suggestion]" >/dev/null
+    agent-browser click "[data-test=location-suggestion]" >/dev/null
+    agent-browser wait "[data-test=location-marker]" >/dev/null
+    agent-browser wait --text "Titik lokasi ditetapkan." >/dev/null
+    agent-browser click "[data-test=location-confirm-button]" >/dev/null
+    wait_sheet_closed
 }
 
 trap close_browser EXIT
@@ -53,7 +68,7 @@ command -v agent-browser >/dev/null 2>&1 || fail "agent-browser is required"
 
 printf 'E2E location user: %s\n' "$EMAIL"
 
-agent-browser set viewport 1280 900 >/dev/null
+agent-browser set viewport 390 844 >/dev/null
 agent-browser open "${BASE_URL}/register" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 agent-browser fill "#name" "${NAME}" >/dev/null
@@ -68,13 +83,8 @@ agent-browser network route "**/locations/search*" --body "{\"results\":[{\"labe
 
 agent-browser open "${BASE_URL}/settings/profile" >/dev/null
 agent-browser wait --load networkidle >/dev/null
-agent-browser wait "[data-test=location-map]" >/dev/null
-
-agent-browser fill "[data-test=location-combobox-input]" "Simpang Lima" >/dev/null
-agent-browser wait "[data-test=location-suggestion]" >/dev/null
-agent-browser click "[data-test=location-suggestion]" >/dev/null
-agent-browser wait "[data-test=location-marker]" >/dev/null
-agent-browser wait --text "Titik lokasi ditetapkan." >/dev/null
+agent-browser wait "[data-test=location-trigger]" >/dev/null
+pick_location
 
 assert_value "#address" "${LOCATION_LABEL}"
 assert_value "#latitude" "${LATITUDE}"
@@ -90,20 +100,13 @@ agent-browser wait --load networkidle >/dev/null
 assert_value "#address" "${LOCATION_LABEL}"
 assert_value "#latitude" "${LATITUDE}"
 assert_value "#longitude" "${LONGITUDE}"
-agent-browser wait "[data-test=location-marker]" >/dev/null
 
 assert_no_horizontal_overflow "profile location picker"
-agent-browser set viewport 1280 900 >/dev/null
 
 agent-browser open "${BASE_URL}/seller/register" >/dev/null
 agent-browser wait --load networkidle >/dev/null
-agent-browser wait "[data-test=location-map]" >/dev/null
-
-agent-browser fill "[data-test=location-combobox-input]" "Simpang Lima" >/dev/null
-agent-browser wait "[data-test=location-suggestion]" >/dev/null
-agent-browser click "[data-test=location-suggestion]" >/dev/null
-agent-browser wait "[data-test=location-marker]" >/dev/null
-agent-browser wait --text "Titik lokasi ditetapkan." >/dev/null
+agent-browser wait "[data-test=location-trigger]" >/dev/null
+pick_location
 
 assert_value "#location" "${LOCATION_LABEL}"
 assert_value "#latitude" "${LATITUDE}"
@@ -121,10 +124,8 @@ agent-browser wait --load networkidle >/dev/null
 assert_value "#location" "${LOCATION_LABEL}"
 assert_value "#latitude" "${LATITUDE}"
 assert_value "#longitude" "${LONGITUDE}"
-agent-browser wait "[data-test=location-marker]" >/dev/null
 
 assert_no_horizontal_overflow "seller location picker"
-agent-browser set viewport 1280 900 >/dev/null
 
 PAGE_ERRORS="$(agent-browser errors 2>/dev/null || true)"
 
@@ -132,4 +133,4 @@ if [ -n "${PAGE_ERRORS}" ]; then
     fail "browser page errors: ${PAGE_ERRORS}"
 fi
 
-printf 'E2E passed: auto-search combobox -> set location -> profile persistence -> seller activation persistence -> mobile\n'
+printf 'E2E passed: location bottom sheet -> profile persistence -> seller activation persistence -> mobile\n'

@@ -219,16 +219,18 @@ git commit -m "feat: make dashboard and settings mobile-first"
 - Modify: `resources/js/pages/seller/profile.tsx`
 - Modify: `resources/js/pages/sellers/show.tsx`
 - Modify: `resources/js/components/seller/seller-profile-fields.tsx`
+- Create: `resources/js/components/location/location-sheet.tsx`
+- Create: `resources/js/components/location/location-trigger-field.tsx`
 - Modify: `resources/js/components/location/location-combobox.tsx`
 - Modify: `resources/js/components/location/location-map-section.tsx`
 - Modify: `resources/js/components/location/location-map.tsx`
 - Modify: `resources/js/components/location/location-picker.tsx`
-- Test: `tests/E2E/ms-10-mobile-first.sh`
+- Test: `tests/E2E/ms-01-auth-profile.sh`, `tests/E2E/ms-02-seller-profile.sh`, `tests/E2E/ms-05-location-picker.sh`, `tests/E2E/ms-10-mobile-first.sh`
 
 **Interfaces:**
 
-- Consumes: `data-test` location yang ada (`location-map`, `location-combobox-input`, `location-suggestion`, `location-marker`), selector seller (`seller-status`, `activate-seller-button`, `update-seller-button`, `public-seller-link`).
-- Produces: halaman seller/lokasi tanpa overflow di 390px; tombol dan field 44px+; kartu publik satu kolom mobile.
+- Consumes: `data-test` location (`location-trigger`, `location-sheet`, `location-map`, `location-combobox-input`, `location-suggestion`, `location-marker`, `location-confirm-button`, `location-clear-button`), selector seller (`seller-status`, `activate-seller-button`, `update-seller-button`, `public-seller-link`).
+- Produces: halaman seller/lokasi tanpa overflow di 390px; tombol dan field 44px+; kartu publik satu kolom mobile; location picker bottom sheet dengan draft state.
 
 - [x] **Step 1: Tambah failing test seller/location**
 
@@ -243,8 +245,8 @@ Expected: FAIL.
 
 - Form seller: satu kolom, field h-11/h-12, tombol aksi full-width mobile; status/tombol wrap.
 - Halaman publik seller: header kartu vertikal; grid produk 1 kolom mobile, 2 `sm:`, 3 `lg:`.
-- Location combobox: lebar penuh, saran `max-h-60 overflow-y-auto`, opsi 44px; map mobile 220-260px.
-- Pertahankan semua `data-test` existing.
+- Location picker: field pemicu membuka bottom sheet berisi combobox, peta, GPS, reverse geocoding; draft dibatalkan oleh `Batal` dan disimpan oleh `Tetapkan Lokasi`; hidden input tetap `address`/`location`, `latitude`, `longitude`; field opsional punya `Hapus lokasi`.
+- Pertahankan semua `data-test` existing; sesuaikan E2E lama ke alur bottom sheet dan viewport 390x844.
 
 - [x] **Step 4: Jalankan GREEN**
 

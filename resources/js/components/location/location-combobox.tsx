@@ -12,7 +12,7 @@ import type { LocationSearchState } from '@/hooks/use-location-search';
 import type { LocationResult } from '@/lib/location-api';
 
 type LocationComboboxProps = {
-    id: 'address' | 'location';
+    id: string;
     label: string;
     required: boolean;
     placeholder?: string;
