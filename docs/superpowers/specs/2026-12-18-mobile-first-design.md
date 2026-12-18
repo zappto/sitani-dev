@@ -1,6 +1,6 @@
 # SITANI Mobile-First Design Spec
 
-Status: Implemented di branch `mobile-first` (worktree terisolasi dari `08e8277`), terverifikasi dengan E2E mobile dan quality gate.
+Status: Implemented di branch `mobile-first`, disinkronkan dengan `dev-zapp`; location picker memakai bottom sheet dan terverifikasi dengan E2E mobile dan quality gate.
 Tanggal: 18 Desember 2026
 Sumber desain: `docs/design-tokens.md`, PRD SITANI v1.0, dan skill `antislop-layoutmobile`.
 
@@ -88,15 +88,18 @@ Prinsip:
 
 - Tab horizontal mobile minimal 44px (Profil, Keamanan); desktop memakai sidebar settings.
 - Form satu kolom; tombol simpan lebar penuh mobile.
-- Location picker dan map tinggi 220-260px di mobile, tidak overflow.
+- Location picker menampilkan field pemicu; detail peta dan pencarian ada di bottom sheet dengan tinggi peta 220-260px di mobile, tidak overflow.
 - Kartu hapus akun dan tombol bahaya full-width.
 
 ### 4.6 Seller dan Location
 
 - Halaman seller: kartu status, form, tombol aksi ditumpuk vertikal mobile; dua kolom hanya `sm:` ke atas.
 - Halaman publik seller: header kartu vertikal; grid produk 1 kolom mobile, 2 kolom `sm:`, 3 kolom `lg:`.
+- Location picker berupa tombol pemicu (`location-trigger`) yang membuka bottom sheet berisi combobox alamat auto-search, peta, GPS, dan reverse geocoding.
+- Di dalam sheet, perubahan adalah draft; `Batal` membuang draft, `Tetapkan Lokasi` (`location-confirm-button`) menyimpan alamat dan koordinat ke hidden input `address`/`location`, `latitude`, `longitude`, lalu menutup sheet.
+- Field opsional yang sudah terisi menampilkan aksi `Hapus lokasi` (`location-clear-button`).
 - Location combobox full-width, daftar saran `max-h-60 overflow-y-auto`, opsi minimal 44px.
-- Map mobile 220-260px, container `overflow-hidden`.
+- Map mobile 220-260px, container `overflow-hidden`; sheet `max-h-[92dvh]`, body scrollable, dan padding bawah mengikuti safe area.
 
 ## 5. Komponen dan Transisi
 

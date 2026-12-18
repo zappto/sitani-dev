@@ -71,7 +71,7 @@ agent-browser click "[data-test=register-user-button]" >/dev/null
 agent-browser wait --url "**/email/verify" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 
-agent-browser network route "**/locations/search*" --body '{"results":[]}' >/dev/null
+agent-browser network route "**/locations/search*" --body '{"results":[{"label":"Semarang, Jawa Tengah, Indonesia","latitude":-6.9932,"longitude":110.4203}]}' >/dev/null
 
 show_path "/seller/profile"
 agent-browser wait --url "**/seller/register" >/dev/null
@@ -110,10 +110,19 @@ fi
 assert_min_height "#seller_name" 48
 assert_min_height "#contact" 48
 assert_min_height "[data-test=activate-seller-button]" 48
-assert_min_height "[data-test=location-combobox-input]" 48
+assert_min_height "[data-test=location-trigger]" 48
 agent-browser fill "#seller_name" "Tani Mobile ${RUN_ID}" >/dev/null
 agent-browser fill "#contact" "081234567890" >/dev/null
-agent-browser fill "#location" "Semarang, Jawa Tengah" >/dev/null
+agent-browser click "[data-test=location-trigger]" >/dev/null
+agent-browser wait "[data-test=location-sheet]" >/dev/null
+agent-browser wait "[data-test=location-map]" >/dev/null
+assert_min_height "[data-test=location-combobox-input]" 48
+agent-browser fill "[data-test=location-combobox-input]" "Semarang" >/dev/null
+agent-browser wait "[data-test=location-suggestion]" >/dev/null
+agent-browser click "[data-test=location-suggestion]" >/dev/null
+agent-browser wait "[data-test=location-marker]" >/dev/null
+agent-browser click "[data-test=location-confirm-button]" >/dev/null
+agent-browser wait --fn "!document.querySelector('[data-test=location-sheet]')" >/dev/null
 agent-browser click "[data-test=activate-seller-button]" >/dev/null
 agent-browser wait --url "**/seller/profile" >/dev/null
 agent-browser wait --load networkidle >/dev/null
@@ -128,6 +137,8 @@ assert_no_horizontal_overflow "public seller profile page"
 agent-browser wait "[data-test=mobile-topbar]" >/dev/null
 
 agent-browser click "[data-test=sidebar-menu-button]" >/dev/null
+agent-browser wait "[data-test=account-sheet]" >/dev/null
+agent-browser wait 400 >/dev/null
 agent-browser wait "[data-test=logout-button]" >/dev/null
 agent-browser wait 500 >/dev/null
 agent-browser click "[data-test=logout-button]" >/dev/null

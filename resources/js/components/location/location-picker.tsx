@@ -1,9 +1,15 @@
-import { LocationCombobox } from '@/components/location/location-combobox';
-import { LocationMapSection } from '@/components/location/location-map-section';
-import { useLocationPicker } from '@/hooks/use-location-picker';
+import { useState } from 'react';
+import { LocationSheet } from '@/components/location/location-sheet';
+import { LocationTriggerField } from '@/components/location/location-trigger-field';
 import type { LocationPickerValues } from '@/hooks/use-location-picker';
 
 export type LocationPickerErrors = Record<string, string | undefined>;
+
+type LocationFormValues = {
+    address: string;
+    latitude: string;
+    longitude: string;
+};
 
 type LocationPickerProps = {
     addressName: 'address' | 'location';
@@ -15,8 +21,39 @@ type LocationPickerProps = {
     errors: LocationPickerErrors;
 };
 
-const DEFAULT_HINT =
-    'Ketik alamat lalu pilih saran untuk menetapkan lokasi. Anda juga bisa klik peta atau memakai GPS.';
+function toFormValues(values: LocationPickerValues): LocationFormValues {
+    return {
+        address: values.address ?? '',
+        latitude: values.latitude ?? '',
+        longitude: values.longitude ?? '',
+    };
+}
+
+function firstError(
+    errors: LocationPickerErrors,
+    addressName: 'address' | 'location',
+): string | undefined {
+    return errors[addressName] ?? errors['latitude'] ?? errors['longitude'];
+}
+
+function buildDescribedBy(
+    addressName: 'address' | 'location',
+    hint: string | undefined,
+    error: string | undefined,
+): string | undefined {
+    return (
+        [
+            hint ? `${addressName}-hint` : null,
+            error ? `${addressName}-error` : null,
+        ]
+            .filter((item): item is string => item !== null)
+            .join(' ') || undefined
+    );
+}
+
+function hasCoordinatePair(values: LocationFormValues): boolean {
+    return values.latitude.trim() !== '' && values.longitude.trim() !== '';
+}
 
 export function LocationPicker({
     addressName,
@@ -27,67 +64,63 @@ export function LocationPicker({
     defaultValues,
     errors,
 }: LocationPickerProps) {
-    const picker = useLocationPicker(defaultValues);
-    const hasPoint = picker.focusPoint !== null;
+    const [values, setValues] = useState<LocationFormValues>(() =>
+        toFormValues(defaultValues),
+    );
+    const [isOpen, setIsOpen] = useState(false);
+    const error = firstError(errors, addressName);
+    const describedBy = buildDescribedBy(addressName, addressHint, error);
+    const hasPoint = hasCoordinatePair(values);
 
     return (
-        <div className="space-y-5">
-            <LocationCombobox
-                id={addressName}
+        <div className="grid gap-2">
+            <LocationTriggerField
+                addressName={addressName}
                 label={addressLabel}
                 required={addressRequired}
                 placeholder={addressPlaceholder}
-                hint={addressHint ?? DEFAULT_HINT}
-                value={picker.address}
-                error={errors[addressName]}
-                state={picker.searchState}
-                onChange={picker.updateAddress}
-                onSelect={picker.selectResult}
+                hint={addressHint}
+                value={values.address}
+                hasPoint={hasPoint}
+                error={error}
+                describedBy={describedBy}
+                labelId={`${addressName}-label`}
+                valueId={`${addressName}-value`}
+                onOpen={() => {
+                    setIsOpen(true);
+                }}
+                onClear={() => {
+                    setValues({ address: '', latitude: '', longitude: '' });
+                }}
             />
 
-            <LocationMapSection
-                latitude={picker.focusPoint?.latitude ?? null}
-                longitude={picker.focusPoint?.longitude ?? null}
-                viewport={picker.viewport}
-                addressLookup={picker.addressLookup}
-                onViewportChange={picker.onViewportChange}
-                onSelect={picker.selectPoint}
+            <input
+                type="hidden"
+                id={addressName}
+                name={addressName}
+                value={values.address}
             />
-
-            {hasPoint && picker.addressLookup.status !== 'loading' && (
-                <p
-                    role="status"
-                    className="text-sm font-medium text-primary-strong"
-                >
-                    Titik lokasi ditetapkan.
-                </p>
-            )}
-
             <input
                 type="hidden"
                 id="latitude"
                 name="latitude"
-                value={picker.latitude}
+                value={values.latitude}
             />
             <input
                 type="hidden"
                 id="longitude"
                 name="longitude"
-                value={picker.longitude}
+                value={values.longitude}
             />
 
-            <p className="text-xs text-muted-foreground">
-                Pencarian lokasi oleh{' '}
-                <a
-                    href="https://www.geoapify.com/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary-strong underline underline-offset-4"
-                >
-                    Geoapify
-                </a>
-                . Data peta © OpenStreetMap contributors.
-            </p>
+            <LocationSheet
+                open={isOpen}
+                onOpenChange={setIsOpen}
+                defaultValues={values}
+                onConfirm={(nextValues) => {
+                    setValues(toFormValues(nextValues));
+                }}
+            />
         </div>
     );
 }

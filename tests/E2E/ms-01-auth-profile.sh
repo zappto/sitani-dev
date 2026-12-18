@@ -8,6 +8,8 @@ PASSWORD="password"
 NAME="E2E User ${RUN_ID}"
 PHONE="081234567890"
 ADDRESS="Jl. E2E No. 1, Semarang"
+LATITUDE="-6.9932000"
+LONGITUDE="110.4203000"
 export AGENT_BROWSER_SESSION="${AGENT_BROWSER_SESSION:-ms01-e2e-${RUN_ID}}"
 
 close_browser() {
@@ -31,29 +33,45 @@ assert_value() {
     fi
 }
 
+pick_profile_location() {
+    agent-browser click "[data-test=location-trigger]" >/dev/null
+    agent-browser wait "[data-test=location-sheet]" >/dev/null
+    agent-browser wait "[data-test=location-map]" >/dev/null
+    agent-browser fill "[data-test=location-combobox-input]" "Jl. E2E" >/dev/null
+    agent-browser wait "[data-test=location-suggestion]" >/dev/null
+    agent-browser click "[data-test=location-suggestion]" >/dev/null
+    agent-browser wait "[data-test=location-marker]" >/dev/null
+    agent-browser click "[data-test=location-confirm-button]" >/dev/null
+    agent-browser wait --fn "!document.querySelector('[data-test=location-sheet]')" >/dev/null
+}
+
 trap close_browser EXIT
 
 command -v agent-browser >/dev/null 2>&1 || fail "agent-browser is required"
 
 printf 'E2E user: %s\n' "$EMAIL"
 
-agent-browser set viewport 1280 900 >/dev/null
+agent-browser set viewport 390 844 >/dev/null
 agent-browser open "${BASE_URL}/register" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 agent-browser fill "#name" "${NAME}" >/dev/null
 agent-browser fill "#email" "${EMAIL}" >/dev/null
 agent-browser fill "#password" "${PASSWORD}" >/dev/null
 agent-browser fill "#password_confirmation" "${PASSWORD}" >/dev/null
+agent-browser scrollintoview "[data-test=register-user-button]" >/dev/null
 agent-browser click "[data-test=register-user-button]" >/dev/null
 agent-browser wait --url "**/email/verify" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 
-agent-browser network route "**/locations/search*" --body '{"results":[]}' >/dev/null
+agent-browser network route "**/locations/search*" --body "{\"results\":[{\"label\":\"${ADDRESS}\",\"latitude\":-6.9932,\"longitude\":110.4203}]}" >/dev/null
 
 agent-browser open "${BASE_URL}/settings/profile" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 agent-browser fill "#phone" "${PHONE}" >/dev/null
-agent-browser fill "#address" "${ADDRESS}" >/dev/null
+pick_profile_location
+assert_value "#address" "${ADDRESS}"
+assert_value "#latitude" "${LATITUDE}"
+assert_value "#longitude" "${LONGITUDE}"
 agent-browser scrollintoview "[data-test=update-profile-button]" >/dev/null
 agent-browser click "[data-test=update-profile-button]" >/dev/null
 agent-browser wait --text "Profile updated." >/dev/null
@@ -63,8 +81,12 @@ agent-browser wait --load networkidle >/dev/null
 
 assert_value "#phone" "${PHONE}"
 assert_value "#address" "${ADDRESS}"
+assert_value "#latitude" "${LATITUDE}"
+assert_value "#longitude" "${LONGITUDE}"
 
 agent-browser click "[data-test=sidebar-menu-button]" >/dev/null
+agent-browser wait "[data-test=account-sheet]" >/dev/null
+agent-browser wait 400 >/dev/null
 agent-browser wait "[data-test=logout-button]" >/dev/null
 agent-browser click "[data-test=logout-button]" >/dev/null
 agent-browser wait --url "**/login" >/dev/null
@@ -81,17 +103,14 @@ agent-browser wait --load networkidle >/dev/null
 
 assert_value "#phone" "${PHONE}"
 assert_value "#address" "${ADDRESS}"
-
-agent-browser set viewport 390 844 >/dev/null
-agent-browser wait 100 >/dev/null
+assert_value "#latitude" "${LATITUDE}"
+assert_value "#longitude" "${LONGITUDE}"
 
 FITS_MOBILE="$(agent-browser eval "document.documentElement.scrollWidth <= window.innerWidth" 2>/dev/null)"
 
 if [ "$FITS_MOBILE" != "true" ]; then
     fail "profile page overflows horizontally on mobile"
 fi
-
-agent-browser set viewport 1280 900 >/dev/null
 
 PAGE_ERRORS="$(agent-browser errors 2>/dev/null || true)"
 
@@ -100,8 +119,10 @@ if [ -n "${PAGE_ERRORS}" ]; then
 fi
 
 agent-browser click "[data-test=sidebar-menu-button]" >/dev/null
+agent-browser wait "[data-test=account-sheet]" >/dev/null
+agent-browser wait 400 >/dev/null
 agent-browser wait "[data-test=logout-button]" >/dev/null
 agent-browser click "[data-test=logout-button]" >/dev/null
 agent-browser wait --url "**/login" >/dev/null
 
-printf 'E2E passed: register -> update profile -> logout -> login -> persisted profile -> logout\n'
+printf 'E2E passed: register -> update profile with location sheet -> logout -> login -> persisted profile -> logout\n'
