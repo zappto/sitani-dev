@@ -1,5 +1,4 @@
-import { Link } from '@inertiajs/react';
-import { LayoutGrid, Store } from 'lucide-react';
+import { Link, usePage } from '@inertiajs/react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -12,24 +11,13 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
+import { primaryNavigationItems } from '@/lib/app-navigation';
 import { dashboard } from '@/routes';
-import { register as sellerRegister } from '@/routes/seller';
-import type { NavItem } from '@/types';
-
-const mainNavItems: NavItem[] = [
-    {
-        title: 'Dashboard',
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-    {
-        title: 'Jual di SITANI',
-        href: sellerRegister(),
-        icon: Store,
-    },
-];
+import type { Auth } from '@/types';
 
 export function AppSidebar() {
+    const { auth } = usePage<{ auth: Auth }>().props;
+
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>
@@ -45,7 +33,7 @@ export function AppSidebar() {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={mainNavItems} />
+                <NavMain items={primaryNavigationItems(auth)} />
             </SidebarContent>
 
             <SidebarFooter>

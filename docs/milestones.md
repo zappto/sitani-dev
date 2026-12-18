@@ -69,15 +69,15 @@ Definition of done: Buyer dapat mengajukan/aktivasi Seller sesuai keputusan OQ-0
 
 Ref: FR-PROD-01..05, FR-ADMIN-03, BR-04..07.
 
-- [ ] Tabel `categories` dan seeder kategori awal (beras/pangan, sayuran, buah, perkebunan, lainnya).
-- [ ] CRUD kategori Admin (P1) dan daftar kategori untuk form produk.
-- [ ] Tabel `products` (seller_id, category_id, name, description, price, unit, stock, image, location, status).
-- [ ] Seller: tambah produk (validasi field wajib, upload gambar, lokasi, kategori).
-- [ ] Seller: edit produk; ownership policy; tidak bisa mengubah produk Seller lain.
-- [ ] Seller: hapus/nonaktifkan produk dengan konfirmasi; produk nonaktif tidak tampil di katalog; snapshot pesanan historis aman.
-- [ ] Manajemen harga dan stok; stok 0 tidak dapat dipesan.
-- [ ] Halaman Seller: product list, add product, edit product.
-- [ ] Test CRUD, validasi, upload, ownership, dan efek produk nonaktif.
+- [x] Tabel `categories` dan seeder kategori awal (beras/pangan, sayuran, buah, perkebunan, lainnya).
+- [x] CRUD kategori Admin (P1) dan daftar kategori untuk form produk.
+- [x] Tabel `products` (seller_id, category_id, name, description, price, unit, stock, image, location, status).
+- [x] Seller: tambah produk (validasi field wajib, upload gambar, lokasi, kategori).
+- [x] Seller: edit produk; ownership policy; tidak bisa mengubah produk Seller lain.
+- [x] Seller: hapus/nonaktifkan produk dengan konfirmasi; produk nonaktif tidak tampil di katalog; snapshot pesanan historis aman.
+- [x] Manajemen harga dan stok; stok 0 tidak dapat dipesan.
+- [x] Halaman Seller: product list, add product, edit product.
+- [x] Test CRUD, validasi, upload, ownership, dan efek produk nonaktif.
 
 Definition of done: Seller aktif dapat membuat/mengubah/menonaktifkan produk; Buyer/guest tidak dapat mengakses route manajemen produk; produk aktif siap dikonsumsi katalog.
 
@@ -85,12 +85,12 @@ Definition of done: Seller aktif dapat membuat/mengubah/menonaktifkan produk; Bu
 
 Ref: FR-SEARCH-01, FR-SEARCH-02, FR-SEARCH-05, BR-05..08.
 
-- [ ] Halaman katalog publik: daftar produk aktif saja, pagination server, card berisi foto, nama, harga, satuan, lokasi, stok/ketersediaan.
-- [ ] Pencarian kata kunci berdasarkan nama/kata kunci; hanya produk aktif; empty state jelas.
-- [ ] Halaman detail produk: foto, nama, deskripsi, harga, satuan, stok, lokasi, informasi Seller, tombol komunikasi/pesan.
-- [ ] Guest dapat mengakses katalog, pencarian, dan detail; aksi pesan mengarahkan ke login.
-- [ ] Eager loading relasi Seller/kategori; query hanya field yang dipakai.
-- [ ] Test: produk nonaktif tidak bocor ke katalog/pencarian/detail publik; empty state dan pagination.
+- [x] Halaman katalog publik: daftar produk aktif saja, pagination server, card berisi foto, nama, harga, satuan, lokasi, stok/ketersediaan.
+- [x] Pencarian kata kunci berdasarkan nama/kata kunci; hanya produk aktif; empty state jelas.
+- [x] Halaman detail produk: foto, nama, deskripsi, harga, satuan, stok, lokasi, informasi Seller, tombol komunikasi/pesan.
+- [x] Guest dapat mengakses katalog, pencarian, dan detail; aksi pesan mengarahkan ke login.
+- [x] Eager loading relasi Seller/kategori; query hanya field yang dipakai.
+- [x] Test: produk nonaktif tidak bocor ke katalog/pencarian/detail publik; empty state dan pagination.
 
 Definition of done: Buyer dapat menemukan produk aktif lewat katalog dan kata kunci, membuka detail, dan melihat informasi Seller.
 
@@ -99,9 +99,9 @@ Definition of done: Buyer dapat menemukan produk aktif lewat katalog dan kata ku
 Ref: FR-SEARCH-03..04, BR-13..14, FR-PROD-02/05.
 
 - [ ] Filter kategori dan rentang harga (P1), state filter di URL, reset filter.
-- [~] Pencarian lokasi: input koordinat manual/GPS atau map picker mapcn; simpan `latitude`/`longitude`. (map picker + Geoapify sudah tersedia di profil dan Seller; pencarian katalog menunggu MS-03/MS-04)
+- [~] Pencarian lokasi: input koordinat manual/GPS atau map picker mapcn; simpan `latitude`/`longitude`. (map picker + Geoapify sudah tersedia di profil, Seller, dan form produk; katalog MS-04 siap, pencarian lokasi katalog belum)
 - [ ] Urutkan produk berdasarkan jarak terdekat (Haversine) di backend; fallback menampilkan wilayah lain bila hasil lokal kosong; produk tanpa koordinat di urutan akhir.
-- [~] Halaman/profil Seller dan editor lokasi produk/seller memakai peta atau input alamat + koordinat. (profil dan Seller selesai; editor produk menunggu MS-03)
+- [x] Halaman/profil Seller dan editor lokasi produk/seller memakai peta atau input alamat + koordinat. (profil, Seller, dan editor produk selesai)
 - [ ] Test: perhitungan jarak, fallback wilayah lain, filter, input koordinat tidak valid, dan kasus koordinat kosong.
 - [x] Keputusan OQ-02 (sumber lokasi) dan OQ-03 (mode radius vs urutan jarak).
 

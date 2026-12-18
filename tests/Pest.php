@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Tests\TestCase;
 
 /*
@@ -47,4 +48,15 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+function productImageUpload(string $name = 'product.png'): UploadedFile
+{
+    return new UploadedFile(
+        base_path('tests/Fixtures/images/product.png'),
+        $name,
+        'image/png',
+        null,
+        true,
+    );
 }

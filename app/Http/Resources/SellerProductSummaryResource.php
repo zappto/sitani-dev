@@ -1,0 +1,39 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Resources;
+
+use App\Models\Category;
+use App\Models\Product;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+/**
+ * @mixin Product
+ */
+final class SellerProductSummaryResource extends JsonResource
+{
+    /**
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        /** @var Product $product */
+        $product = $this->resource;
+        $category = $product->category;
+
+        return [
+            'id' => $product->id,
+            'name' => $product->name,
+            'price' => $product->price,
+            'unit' => $product->unit,
+            'stock' => $product->stock,
+            'status' => $product->status->value,
+            'image_url' => $product->imageUrl(),
+            'category' => $category instanceof Category
+                ? ['id' => $category->id, 'name' => $category->name]
+                : null,
+        ];
+    }
+}

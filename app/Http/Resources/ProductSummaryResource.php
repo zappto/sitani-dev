@@ -27,6 +27,7 @@ final class ProductSummaryResource extends JsonResource
             'price' => $product->price,
             'unit' => $product->unit,
             'stock' => $product->stock,
+            'image_url' => $product->imageUrl(),
         ];
     }
 }
