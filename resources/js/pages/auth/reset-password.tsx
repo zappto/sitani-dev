@@ -27,7 +27,7 @@ function ResetEmailField({ email, error }: FieldProps & { email: string }) {
                 name="email"
                 autoComplete="email"
                 value={email}
-                className="h-11 bg-muted text-base text-muted-foreground"
+                className="h-12 bg-muted text-base text-muted-foreground"
                 readOnly
             />
             <InputError message={error} />
@@ -50,7 +50,7 @@ function ResetPasswordField({ error, passwordRules }: PasswordFieldProps) {
                 autoFocus
                 placeholder="Kata sandi baru"
                 passwordrules={passwordRules}
-                className="h-11 text-base"
+                className="h-12 text-base"
             />
             <InputError message={error} />
         </div>
@@ -72,7 +72,7 @@ function ResetPasswordConfirmationField({
                 autoComplete="new-password"
                 placeholder="Ulangi kata sandi baru"
                 passwordrules={passwordRules}
-                className="h-11 text-base"
+                className="h-12 text-base"
             />
             <InputError message={error} />
         </div>
@@ -108,7 +108,7 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
 
                         <Button
                             type="submit"
-                            className="mt-4 h-11 w-full text-[15px] font-semibold"
+                            className="mt-4 h-12 w-full text-[15px] font-semibold"
                             disabled={processing}
                             data-test="reset-password-button"
                         >

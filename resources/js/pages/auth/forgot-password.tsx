@@ -32,7 +32,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
                                     autoComplete="off"
                                     autoFocus
                                     placeholder="nama@email.com"
-                                    className="h-11 text-base"
+                                    className="h-12 text-base"
                                 />
 
                                 <InputError message={errors['email']} />
@@ -40,7 +40,7 @@ export default function ForgotPassword({ status }: { status?: string }) {
 
                             <div className="my-6 flex items-center justify-start">
                                 <Button
-                                    className="h-11 w-full text-[15px] font-semibold"
+                                    className="h-12 w-full text-[15px] font-semibold"
                                     disabled={processing}
                                     data-test="email-password-reset-link-button"
                                 >

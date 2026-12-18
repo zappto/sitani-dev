@@ -23,7 +23,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
                         <Button
                             disabled={processing}
                             variant="secondary"
-                            className="h-11 text-[15px] font-semibold"
+                            className="h-12 text-[15px] font-semibold"
                         >
                             {processing && <Spinner />}
                             Kirim ulang email verifikasi

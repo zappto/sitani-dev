@@ -14,7 +14,7 @@ export default function AuthCardLayout({
     description?: string;
 }>) {
     return (
-        <main className="flex min-h-svh flex-col items-center justify-center bg-muted px-4 py-8 sm:px-6 md:py-10">
+        <main className="flex min-h-dvh flex-col items-center justify-center bg-muted px-4 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-6 md:py-10">
             <div className="flex w-full max-w-md flex-col gap-5">
                 <Link
                     href={home()}
@@ -23,8 +23,8 @@ export default function AuthCardLayout({
                     {BRAND_NAME}
                 </Link>
 
-                <Card className="gap-0 rounded-xl py-0 shadow-sm">
-                    <CardHeader className="gap-2 px-6 pt-7 pb-0 text-center sm:px-10 sm:pt-8">
+                <Card className="gap-0 rounded-2xl py-0 shadow-sm sm:rounded-xl">
+                    <CardHeader className="gap-2 px-5 pt-6 pb-0 text-center sm:px-10 sm:pt-8">
                         <h1 className="text-2xl leading-tight font-semibold tracking-tight">
                             {title}
                         </h1>
@@ -32,7 +32,7 @@ export default function AuthCardLayout({
                             {description}
                         </p>
                     </CardHeader>
-                    <CardContent className="px-6 py-7 sm:px-10 sm:py-8">
+                    <CardContent className="px-5 py-6 sm:px-10 sm:py-8">
                         {children}
                     </CardContent>
                 </Card>

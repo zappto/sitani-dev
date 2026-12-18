@@ -49,7 +49,7 @@ function RecoveryCodeInput({ error }: FieldProps) {
                 placeholder="Masukkan kode pemulihan"
                 autoFocus
                 required
-                className="h-11 text-base"
+                className="h-12 text-base"
             />
             <InputError message={error} />
         </>
@@ -161,7 +161,7 @@ export default function TwoFactorChallenge() {
 
                             <Button
                                 type="submit"
-                                className="h-11 w-full text-[15px] font-semibold"
+                                className="h-12 w-full text-[15px] font-semibold"
                                 disabled={processing}
                             >
                                 Lanjutkan

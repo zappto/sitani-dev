@@ -45,7 +45,7 @@ export default function PasskeyVerify({
                 <Button
                     type="button"
                     variant="outline"
-                    className="h-11 w-full text-[15px] font-semibold"
+                    className="h-12 w-full text-[15px] font-semibold"
                     onClick={() => {
                         void verify();
                     }}

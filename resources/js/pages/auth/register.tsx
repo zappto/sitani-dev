@@ -29,7 +29,7 @@ function RegisterNameField({ error }: FieldProps) {
                 autoComplete="name"
                 name="name"
                 placeholder="Nama lengkap"
-                className="h-11 text-base"
+                className="h-12 text-base"
             />
             <InputError message={error} />
         </div>
@@ -47,7 +47,7 @@ function RegisterEmailField({ error }: FieldProps) {
                 autoComplete="email"
                 name="email"
                 placeholder="nama@email.com"
-                className="h-11 text-base"
+                className="h-12 text-base"
             />
             <InputError message={error} />
         </div>
@@ -69,7 +69,7 @@ function RegisterPasswordField({ error, passwordRules }: PasswordFieldProps) {
                 name="password"
                 placeholder="Kata sandi"
                 passwordrules={passwordRules}
-                className="h-11 text-base"
+                className="h-12 text-base"
             />
             <InputError message={error} />
         </div>
@@ -90,7 +90,7 @@ function RegisterPasswordConfirmationField({
                 name="password_confirmation"
                 placeholder="Ulangi kata sandi"
                 passwordrules={passwordRules}
-                className="h-11 text-base"
+                className="h-12 text-base"
             />
             <InputError message={error} />
         </div>
@@ -126,7 +126,7 @@ export default function Register({ passwordRules }: Props) {
 
                             <Button
                                 type="submit"
-                                className="mt-2 h-11 w-full text-[15px] font-semibold"
+                                className="mt-2 h-12 w-full text-[15px] font-semibold"
                                 data-test="register-user-button"
                             >
                                 {processing && <Spinner />}

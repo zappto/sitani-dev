@@ -37,7 +37,7 @@ export default function ConfirmPassword() {
                                 placeholder="Kata sandi"
                                 autoComplete="current-password"
                                 autoFocus
-                                className="h-11 text-base"
+                                className="h-12 text-base"
                             />
 
                             <InputError message={errors['password']} />
@@ -45,7 +45,7 @@ export default function ConfirmPassword() {
 
                         <div className="flex items-center">
                             <Button
-                                className="h-11 w-full text-[15px] font-semibold"
+                                className="h-12 w-full text-[15px] font-semibold"
                                 disabled={processing}
                                 data-test="confirm-password-button"
                             >

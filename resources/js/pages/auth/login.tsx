@@ -32,7 +32,7 @@ function LoginEmailField({ error }: FieldProps) {
                 autoFocus
                 autoComplete="email"
                 placeholder="nama@email.com"
-                className="h-11 text-base"
+                className="h-12 text-base"
             />
             <InputError message={error} />
         </div>
@@ -59,7 +59,7 @@ function LoginPasswordField({
                 required
                 autoComplete="current-password"
                 placeholder="Kata sandi"
-                className="h-11 text-base"
+                className="h-12 text-base"
             />
             <InputError message={error} />
         </div>
@@ -90,7 +90,7 @@ export default function Login({ status, canResetPassword }: Props) {
 
                             <Button
                                 type="submit"
-                                className="mt-2 h-11 w-full text-[15px] font-semibold"
+                                className="mt-2 h-12 w-full text-[15px] font-semibold"
                                 disabled={processing}
                                 data-test="login-button"
                             >

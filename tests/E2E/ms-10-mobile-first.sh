@@ -59,9 +59,9 @@ agent-browser set viewport 390 844 >/dev/null
 agent-browser open "${BASE_URL}/register" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 assert_no_horizontal_overflow "register page"
-assert_min_height "#name" 44
-assert_min_height "#email" 44
-assert_min_height "[data-test=register-user-button]" 44
+assert_min_height "#name" 48
+assert_min_height "#email" 48
+assert_min_height "[data-test=register-user-button]" 48
 
 agent-browser fill "#name" "${NAME}" >/dev/null
 agent-browser fill "#email" "${EMAIL}" >/dev/null
@@ -114,8 +114,8 @@ agent-browser click "[data-test=logout-button]" >/dev/null
 agent-browser wait --url "**/login" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 assert_no_horizontal_overflow "login page"
-assert_min_height "[data-test=login-button]" 44
-assert_min_height "#email" 44
+assert_min_height "[data-test=login-button]" 48
+assert_min_height "#email" 48
 
 agent-browser fill "#email" "${VERIFIED_EMAIL}" >/dev/null
 agent-browser fill "#password" "${VERIFIED_PASSWORD}" >/dev/null
