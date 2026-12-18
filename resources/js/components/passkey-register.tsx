@@ -52,7 +52,7 @@ function PasskeyForm({
     return (
         <form
             onSubmit={onSubmit}
-            className="space-y-4 rounded-lg border border-border bg-muted/50 p-4"
+            className="space-y-4 rounded-xl border border-border bg-muted/50 p-4"
         >
             <div className="grid gap-2">
                 <Label htmlFor="passkey-name">Passkey name</Label>
@@ -75,10 +75,19 @@ function PasskeyForm({
             {error && <InputError message={error} />}
 
             <div className="flex gap-2">
-                <Button type="submit" disabled={isLoading || !name.trim()}>
+                <Button
+                    type="submit"
+                    className="h-11"
+                    disabled={isLoading || !name.trim()}
+                >
                     {isLoading ? 'Registering...' : 'Register passkey'}
                 </Button>
-                <Button type="button" variant="ghost" onClick={onCancel}>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    className="h-11"
+                    onClick={onCancel}
+                >
                     Cancel
                 </Button>
             </div>
@@ -124,6 +133,7 @@ export default function PasskeyRegistration({ onSuccess }: Props) {
         return (
             <Button
                 variant="outline"
+                className="h-11 w-full sm:w-auto"
                 onClick={() => {
                     setShowForm(true);
                 }}

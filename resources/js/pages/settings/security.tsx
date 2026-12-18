@@ -32,7 +32,7 @@ function CurrentPasswordField({
     inputRef: Ref<HTMLInputElement>;
 }) {
     return (
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
             <Label htmlFor="current_password">Current password</Label>
 
             <PasswordInput
@@ -51,7 +51,7 @@ function CurrentPasswordField({
 
 function NewPasswordField({ error, passwordRules }: PasswordFieldProps) {
     return (
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
             <Label htmlFor="password">New password</Label>
 
             <PasswordInput
@@ -70,7 +70,7 @@ function NewPasswordField({ error, passwordRules }: PasswordFieldProps) {
 
 function ConfirmPasswordField({ error, passwordRules }: PasswordFieldProps) {
     return (
-        <div className="grid gap-2">
+        <div className="grid min-w-0 gap-2">
             <Label htmlFor="password_confirmation">Confirm password</Label>
 
             <PasswordInput
