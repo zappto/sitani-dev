@@ -107,6 +107,26 @@ if [ "${SHEET_AFTER_ESCAPE}" != "0" ]; then
     fail "account sheet did not close with Escape"
 fi
 
+assert_min_height "#seller_name" 48
+assert_min_height "#contact" 48
+assert_min_height "[data-test=activate-seller-button]" 48
+assert_min_height "[data-test=location-combobox-input]" 48
+agent-browser fill "#seller_name" "Tani Mobile ${RUN_ID}" >/dev/null
+agent-browser fill "#contact" "081234567890" >/dev/null
+agent-browser fill "#location" "Semarang, Jawa Tengah" >/dev/null
+agent-browser click "[data-test=activate-seller-button]" >/dev/null
+agent-browser wait --url "**/seller/profile" >/dev/null
+agent-browser wait --load networkidle >/dev/null
+agent-browser wait "[data-test=seller-status]" >/dev/null
+assert_no_horizontal_overflow "seller profile page"
+assert_min_height "[data-test=update-seller-button]" 44
+assert_min_height "[data-test=public-seller-link]" 44
+agent-browser click "[data-test=public-seller-link]" >/dev/null
+agent-browser wait --url "**/sellers/**" >/dev/null
+agent-browser wait --load networkidle >/dev/null
+assert_no_horizontal_overflow "public seller profile page"
+agent-browser wait "[data-test=mobile-topbar]" >/dev/null
+
 agent-browser click "[data-test=sidebar-menu-button]" >/dev/null
 agent-browser wait "[data-test=logout-button]" >/dev/null
 agent-browser wait 500 >/dev/null

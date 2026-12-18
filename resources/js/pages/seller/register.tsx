@@ -22,7 +22,7 @@ export default function RegisterSeller() {
         <>
             <Head title="Daftar Seller" />
 
-            <div className="px-4 py-6">
+            <div className="px-4 py-6 sm:px-6">
                 <div className="max-w-2xl space-y-6">
                     <h1 className="sr-only">Daftar sebagai Seller</h1>
 
@@ -32,7 +32,7 @@ export default function RegisterSeller() {
                         description="Lengkapi profil usaha Anda. Profil Seller langsung aktif setelah formulir disimpan."
                     />
 
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <div className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
                         <span>Status Seller:</span>
                         <Badge
                             variant="outline"
@@ -57,7 +57,7 @@ export default function RegisterSeller() {
                                 <Button
                                     type="submit"
                                     disabled={processing}
-                                    className="h-11 text-[15px] font-semibold"
+                                    className="h-12 w-full text-[15px] font-semibold sm:w-auto sm:px-6"
                                     data-test="activate-seller-button"
                                 >
                                     {processing && <Spinner />}

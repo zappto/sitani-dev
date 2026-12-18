@@ -70,7 +70,7 @@ function LocationSuggestionPanel({
                 <ul
                     role="listbox"
                     aria-label="Saran lokasi"
-                    className="max-h-60 overflow-auto"
+                    className="max-h-64 overflow-auto"
                 >
                     {results.map((result, index) => (
                         <li
@@ -88,7 +88,7 @@ function LocationSuggestionPanel({
                                 onClick={() => {
                                     onSelect(result);
                                 }}
-                                className="flex w-full cursor-pointer px-3 py-2 text-left text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none aria-selected:bg-muted"
+                                className="flex min-h-11 w-full cursor-pointer items-center px-3 py-2 text-left text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none aria-selected:bg-muted"
                                 data-test="location-suggestion"
                             >
                                 {result.label}
@@ -179,7 +179,7 @@ function LocationComboboxControl({
                 aria-activedescendant={activeId}
                 aria-invalid={error ? 'true' : undefined}
                 aria-describedby={describedBy}
-                className="h-11 w-full text-base"
+                className="h-12 w-full text-base"
                 data-test="location-combobox-input"
             />
             {showPanel && (

@@ -35,7 +35,7 @@ export default function SellerProfilePage({ seller, publicProfileUrl }: Props) {
         <>
             <Head title="Profil Seller" />
 
-            <div className="px-4 py-6">
+            <div className="px-4 py-6 sm:px-6">
                 <div className="max-w-2xl space-y-6">
                     <h1 className="sr-only">Profil Seller</h1>
 
@@ -45,13 +45,17 @@ export default function SellerProfilePage({ seller, publicProfileUrl }: Props) {
                         description="Kelola informasi usaha yang ditampilkan kepada calon pembeli."
                     />
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                         <span className="text-sm text-muted-foreground">
                             Status Seller:
                         </span>
                         <SellerStatusBadge status={seller.status} />
                         {seller.status === 'active' && publicProfileUrl && (
-                            <Button variant="outline" asChild className="h-11">
+                            <Button
+                                variant="outline"
+                                asChild
+                                className="h-12 w-full sm:w-auto"
+                            >
                                 <Link
                                     href={publicProfileUrl}
                                     data-test="public-seller-link"
@@ -87,7 +91,7 @@ export default function SellerProfilePage({ seller, publicProfileUrl }: Props) {
                                 <Button
                                     type="submit"
                                     disabled={processing}
-                                    className="h-11 text-[15px] font-semibold"
+                                    className="h-12 w-full text-[15px] font-semibold sm:w-auto sm:px-6"
                                     data-test="update-seller-button"
                                 >
                                     {processing && <Spinner />}

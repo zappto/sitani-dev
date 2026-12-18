@@ -71,7 +71,7 @@ function SellerTextField({
                 id={id}
                 name={id}
                 type={type}
-                className="block h-11 w-full text-base"
+                className="block h-12 w-full text-base"
                 defaultValue={defaultValue}
                 required={required}
                 autoComplete={autoComplete}
@@ -115,7 +115,7 @@ function SellerDescriptionField({
                 maxLength={1000}
                 defaultValue={defaultValue}
                 placeholder="Ceritakan hasil pertanian yang Anda tawarkan."
-                className="flex min-h-24 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive md:text-sm"
+                className="flex min-h-28 w-full rounded-md border border-input bg-transparent px-3 py-3 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:border-destructive md:text-sm"
                 aria-invalid={error ? 'true' : undefined}
                 aria-describedby={buildDescribedBy(id, hint, error)}
             />

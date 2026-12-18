@@ -29,7 +29,7 @@ function ProductItem({ product }: { product: SellerProduct }) {
 
 function SellerInformation({ seller }: { seller: SellerProfile }) {
     return (
-        <section className="space-y-3 rounded-xl border border-border bg-card p-5 shadow-sm">
+        <section className="space-y-3 rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
             <h2 className="text-lg font-semibold tracking-tight">
                 Informasi Seller
             </h2>
@@ -91,7 +91,7 @@ function ProductsSection({ products }: { products: SellerProductsPage }) {
                     {prevUrl !== null ? (
                         <Link
                             href={prevUrl}
-                            className="text-primary-strong underline underline-offset-4"
+                            className="inline-flex min-h-11 items-center text-primary-strong underline underline-offset-4"
                         >
                             Sebelumnya
                         </Link>
@@ -101,7 +101,7 @@ function ProductsSection({ products }: { products: SellerProductsPage }) {
                     {nextUrl !== null && (
                         <Link
                             href={nextUrl}
-                            className="text-primary-strong underline underline-offset-4"
+                            className="inline-flex min-h-11 items-center text-primary-strong underline underline-offset-4"
                         >
                             Berikutnya
                         </Link>
@@ -117,7 +117,7 @@ export default function PublicSellerProfile({ seller, products }: Props) {
         <>
             <Head title={`Profil ${seller.seller_name}`} />
 
-            <div className="px-4 py-6">
+            <div className="px-4 py-6 sm:px-6">
                 <div className="max-w-5xl space-y-6">
                     <header className="space-y-1">
                         <h1 className="text-2xl font-semibold tracking-tight">
