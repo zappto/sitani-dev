@@ -8,6 +8,7 @@ export default tseslint.config(
             '**/*.{js,mjs,cjs}',
             'vendor/**',
             'node_modules/**',
+            '.worktrees/**',
             'public/**',
             'storage/**',
             'bootstrap/**',

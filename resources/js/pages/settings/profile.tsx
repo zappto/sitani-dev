@@ -117,7 +117,7 @@ function ProfileEmailVerificationNotice({
 }
 
 type ProfileFieldsProps = {
-    user: Auth['user'];
+    user: NonNullable<Auth['user']>;
     errors: Record<string, string | undefined>;
     mustVerifyEmail: boolean;
     status: string | undefined;
@@ -197,6 +197,11 @@ export default function Profile({
     status?: string;
 }) {
     const { auth } = usePage<PageProps>().props;
+    const user = auth.user;
+
+    if (user === null) {
+        return null;
+    }
 
     return (
         <>
@@ -204,7 +209,7 @@ export default function Profile({
 
             <h1 className="sr-only">Profile settings</h1>
 
-            <div className="space-y-6">
+            <div className="min-w-0 space-y-5 sm:space-y-6">
                 <Heading
                     variant="small"
                     title="Profile"
@@ -221,7 +226,7 @@ export default function Profile({
                     {({ processing, errors }) => (
                         <>
                             <ProfileFields
-                                user={auth.user}
+                                user={user}
                                 errors={errors}
                                 mustVerifyEmail={mustVerifyEmail}
                                 status={status}
