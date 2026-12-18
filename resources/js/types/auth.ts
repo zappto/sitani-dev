@@ -1,7 +1,13 @@
 export type User = {
-    id: number;
+    id: string;
     name: string;
     email: string;
+    role: 'buyer' | 'admin';
+    status: 'active' | 'suspended';
+    phone: string | null;
+    address: string | null;
+    latitude: string | null;
+    longitude: string | null;
     avatar?: string;
     email_verified_at: string | null;
     two_factor_enabled?: boolean;
@@ -15,7 +21,7 @@ export type Auth = {
 };
 
 export type Passkey = {
-    id: number;
+    id: string;
     name: string;
     authenticator: string | null;
     created_at_diff: string;

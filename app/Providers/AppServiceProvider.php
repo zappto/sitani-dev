@@ -2,11 +2,24 @@
 
 namespace App\Providers;
 
+use App\Models\Order;
+use App\Models\Passkey;
+use App\Models\Product;
+use App\Models\SellerProfile;
+use App\Models\User;
+use App\Policies\OrderPolicy;
+use App\Policies\ProductPolicy;
+use App\Policies\SellerProfilePolicy;
+use App\Policies\UserPolicy;
 use Carbon\CarbonImmutable;
+use Illuminate\Foundation\Console\ServeCommand;
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
+use Laravel\Passkeys\Passkeys;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -24,6 +37,36 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->configureDefaults();
+        $this->configureAuthorization();
+        $this->configureDevServerEnvironment();
+        Passkeys::usePasskeyModel(Passkey::class);
+    }
+
+    protected function configureDevServerEnvironment(): void
+    {
+        if (! $this->app->runningInConsole()) {
+            return;
+        }
+
+        ServeCommand::$passthroughVariables = array_values(array_unique([
+            ...ServeCommand::$passthroughVariables,
+            'DB_CONNECTION',
+            'DB_HOST',
+            'DB_PORT',
+            'DB_DATABASE',
+            'DB_USERNAME',
+            'DB_PASSWORD',
+        ]));
+    }
+
+    protected function configureAuthorization(): void
+    {
+        Gate::define('admin', static fn (User $user): bool => $user->isAdmin());
+        Gate::define('seller', static fn (User $user): bool => $user->isSeller());
+        Gate::policy(User::class, UserPolicy::class);
+        Gate::policy(SellerProfile::class, SellerProfilePolicy::class);
+        Gate::policy(Product::class, ProductPolicy::class);
+        Gate::policy(Order::class, OrderPolicy::class);
     }
 
     /**
@@ -32,6 +75,7 @@ class AppServiceProvider extends ServiceProvider
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);
+        FormRequest::failOnUnknownFields();
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),

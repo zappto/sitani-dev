@@ -42,15 +42,17 @@ function DeleteAccountForm() {
                             ref={passwordInput}
                             placeholder="Password"
                             autoComplete="current-password"
+                            className="h-12 text-base"
                         />
 
                         <InputError message={errors['password']} />
                     </div>
 
-                    <DialogFooter className="gap-2">
+                    <DialogFooter className="gap-2 sm:flex-row">
                         <DialogClose asChild>
                             <Button
                                 variant="secondary"
+                                className="h-12 w-full sm:w-auto"
                                 onClick={() => {
                                     resetAndClearErrors();
                                 }}
@@ -63,6 +65,7 @@ function DeleteAccountForm() {
                             variant="destructive"
                             disabled={processing}
                             asChild
+                            className="h-12 w-full sm:w-auto"
                         >
                             <button
                                 type="submit"
@@ -82,7 +85,11 @@ function DeleteAccountDialog() {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Button variant="destructive" data-test="delete-user-button">
+                <Button
+                    variant="destructive"
+                    data-test="delete-user-button"
+                    className="h-12 w-full sm:w-auto"
+                >
                     Delete account
                 </Button>
             </DialogTrigger>
@@ -111,8 +118,8 @@ export default function DeleteUser() {
                 title="Delete account"
                 description="Delete your account and all of its resources"
             />
-            <div className="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10">
-                <div className="relative space-y-0.5 text-red-600 dark:text-red-100">
+            <div className="space-y-4 rounded-lg border border-red-200 bg-red-50 p-4">
+                <div className="relative space-y-0.5 text-red-700">
                     <p className="font-medium">Warning</p>
                     <p className="text-sm">
                         Please proceed with caution, this cannot be undone.

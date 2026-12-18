@@ -39,7 +39,7 @@ function CurrentPasswordField({
                 id="current_password"
                 ref={inputRef}
                 name="current_password"
-                className="mt-1 block w-full"
+                className="mt-1 h-12 w-full text-base"
                 autoComplete="current-password"
                 placeholder="Current password"
             />
@@ -57,7 +57,7 @@ function NewPasswordField({ error, passwordRules }: PasswordFieldProps) {
             <PasswordInput
                 id="password"
                 name="password"
-                className="mt-1 block w-full"
+                className="mt-1 h-12 w-full text-base"
                 autoComplete="new-password"
                 placeholder="New password"
                 passwordrules={passwordRules}
@@ -76,7 +76,7 @@ function ConfirmPasswordField({ error, passwordRules }: PasswordFieldProps) {
             <PasswordInput
                 id="password_confirmation"
                 name="password_confirmation"
-                className="mt-1 block w-full"
+                className="mt-1 h-12 w-full text-base"
                 autoComplete="new-password"
                 placeholder="Confirm password"
                 passwordrules={passwordRules}
@@ -131,12 +131,13 @@ function UpdatePasswordForm({ passwordRules }: { passwordRules: string }) {
                         passwordRules={passwordRules}
                     />
 
-                    <div className="flex items-center gap-4">
+                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                         <Button
                             disabled={processing}
                             data-test="update-password-button"
+                            className="h-12 w-full text-[15px] font-semibold sm:w-auto sm:px-6"
                         >
-                            Save
+                            Simpan
                         </Button>
                     </div>
                 </>

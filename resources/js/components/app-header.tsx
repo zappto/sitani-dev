@@ -1,7 +1,6 @@
 import { Link, usePage } from '@inertiajs/react';
-import { BookOpen, Folder, LayoutGrid, Menu, Search } from 'lucide-react';
+import { LayoutGrid, Menu } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import AppLogoIcon from '@/components/app-logo-icon';
 import { Breadcrumbs } from '@/components/breadcrumbs';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -23,16 +22,12 @@ import {
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet';
-import {
-    Tooltip,
-    TooltipContent,
-    TooltipTrigger,
-} from '@/components/ui/tooltip';
 import { UserMenuContent } from '@/components/user-menu-content';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import type { IsCurrentUrlFn, WhenCurrentUrlFn } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
-import { cn, toUrl } from '@/lib/utils';
+import { BRAND_NAME } from '@/lib/brand';
+import { cn } from '@/lib/utils';
 import { dashboard } from '@/routes';
 import type { BreadcrumbItem, NavItem } from '@/types';
 
@@ -48,21 +43,7 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
-const rightNavItems: NavItem[] = [
-    {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: Folder,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
-    },
-];
-
-const activeItemStyles =
-    'text-neutral-900 dark:bg-neutral-800 dark:text-neutral-100';
+const activeItemStyles = 'bg-muted text-foreground';
 
 function MobileMenuLink({ item }: { item: NavItem }) {
     return (
@@ -76,20 +57,6 @@ function MobileMenuLink({ item }: { item: NavItem }) {
     );
 }
 
-function MobileExternalLink({ item }: { item: NavItem }) {
-    return (
-        <a
-            href={toUrl(item.href)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center space-x-2 font-medium"
-        >
-            {item.icon && <item.icon className="h-5 w-5" />}
-            <span>{item.title}</span>
-        </a>
-    );
-}
-
 function MobileMenu() {
     return (
         <div className="lg:hidden">
@@ -100,7 +67,8 @@ function MobileMenu() {
                         size="icon"
                         className="mr-2 h-[34px] w-[34px]"
                     >
-                        <Menu className="h-5 w-5" />
+                        <Menu className="h-5 w-5" aria-hidden="true" />
+                        <span className="sr-only">Open navigation menu</span>
                     </Button>
                 </SheetTrigger>
                 <SheetContent
@@ -109,21 +77,15 @@ function MobileMenu() {
                 >
                     <SheetTitle className="sr-only">Navigation menu</SheetTitle>
                     <SheetHeader className="flex justify-start text-left">
-                        <AppLogoIcon className="h-6 w-6 fill-current text-black dark:text-white" />
+                        <span className="text-base font-semibold">
+                            {BRAND_NAME}
+                        </span>
                     </SheetHeader>
                     <div className="flex h-full flex-1 flex-col space-y-4 p-4">
                         <div className="flex h-full flex-col justify-between text-sm">
                             <div className="flex flex-col space-y-4">
                                 {mainNavItems.map((item) => (
                                     <MobileMenuLink
-                                        key={item.title}
-                                        item={item}
-                                    />
-                                ))}
-                            </div>
-                            <div className="flex flex-col space-y-4">
-                                {rightNavItems.map((item) => (
-                                    <MobileExternalLink
                                         key={item.title}
                                         item={item}
                                     />
@@ -147,9 +109,9 @@ function DesktopNav({ isCurrentUrl, whenCurrentUrl }: DesktopNavProps) {
         <div className="ml-6 hidden h-full items-center space-x-6 lg:flex">
             <NavigationMenu className="flex h-full items-stretch">
                 <NavigationMenuList className="flex h-full items-stretch space-x-2">
-                    {mainNavItems.map((item, index) => (
+                    {mainNavItems.map((item) => (
                         <NavigationMenuItem
-                            key={index}
+                            key={item.title}
                             className="relative flex h-full items-center"
                         >
                             <Link
@@ -166,7 +128,7 @@ function DesktopNav({ isCurrentUrl, whenCurrentUrl }: DesktopNavProps) {
                                 {item.title}
                             </Link>
                             {isCurrentUrl(item.href) && (
-                                <div className="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-black dark:bg-white"></div>
+                                <div className="absolute bottom-0 left-0 h-0.5 w-full translate-y-px bg-black" />
                             )}
                         </NavigationMenuItem>
                     ))}
@@ -176,49 +138,12 @@ function DesktopNav({ isCurrentUrl, whenCurrentUrl }: DesktopNavProps) {
     );
 }
 
-function RightNavTooltipLink({ item }: { item: NavItem }) {
-    return (
-        <Tooltip>
-            <TooltipTrigger>
-                <a
-                    href={toUrl(item.href)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group inline-flex h-9 w-9 items-center justify-center rounded-md bg-transparent p-0 text-sm font-medium text-accent-foreground ring-offset-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-50"
-                >
-                    <span className="sr-only">{item.title}</span>
-                    {item.icon && (
-                        <item.icon className="size-5 opacity-80 group-hover:opacity-100" />
-                    )}
-                </a>
-            </TooltipTrigger>
-            <TooltipContent>
-                <p>{item.title}</p>
-            </TooltipContent>
-        </Tooltip>
-    );
-}
-
 function HeaderActions() {
     const { auth } = usePage().props;
     const getInitials = useInitials();
 
     return (
         <div className="ml-auto flex items-center space-x-2">
-            <div className="relative flex items-center space-x-1">
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    className="group h-9 w-9 cursor-pointer"
-                >
-                    <Search className="!size-5 opacity-80 group-hover:opacity-100" />
-                </Button>
-                <div className="ml-1 hidden gap-1 lg:flex">
-                    {rightNavItems.map((item) => (
-                        <RightNavTooltipLink key={item.title} item={item} />
-                    ))}
-                </div>
-            </div>
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button
@@ -230,10 +155,11 @@ function HeaderActions() {
                                 src={auth.user?.avatar}
                                 alt={auth.user?.name}
                             />
-                            <AvatarFallback className="rounded-lg bg-neutral-200 text-black dark:bg-neutral-700 dark:text-white">
+                            <AvatarFallback className="rounded-lg bg-neutral-200 text-black">
                                 {getInitials(auth.user?.name ?? '')}
                             </AvatarFallback>
                         </Avatar>
+                        <span className="sr-only">Open user menu</span>
                     </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-56" align="end">
@@ -251,7 +177,6 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
         <>
             <div className="border-b border-sidebar-border/80">
                 <div className="mx-auto flex h-16 items-center px-4 md:max-w-7xl">
-                    {/* Mobile Menu */}
                     <MobileMenu />
 
                     <Link
@@ -262,7 +187,6 @@ export function AppHeader({ breadcrumbs = [] }: Props) {
                         <AppLogo />
                     </Link>
 
-                    {/* Desktop Navigation */}
                     <DesktopNav
                         isCurrentUrl={isCurrentUrl}
                         whenCurrentUrl={whenCurrentUrl}

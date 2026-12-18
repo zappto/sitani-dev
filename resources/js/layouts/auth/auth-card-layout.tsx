@@ -1,13 +1,7 @@
 import { Link } from '@inertiajs/react';
 import type { PropsWithChildren } from 'react';
-import AppLogoIcon from '@/components/app-logo-icon';
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { BRAND_NAME } from '@/lib/brand';
 import { home } from '@/routes';
 
 export default function AuthCardLayout({
@@ -20,29 +14,29 @@ export default function AuthCardLayout({
     description?: string;
 }>) {
     return (
-        <div className="flex min-h-svh flex-col items-center justify-center gap-6 bg-muted p-6 md:p-10">
-            <div className="flex w-full max-w-md flex-col gap-6">
+        <main className="flex min-h-dvh flex-col items-center justify-center bg-muted px-4 pt-[calc(1.5rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-6 md:py-10">
+            <div className="flex w-full max-w-md flex-col gap-5">
                 <Link
                     href={home()}
-                    className="flex items-center gap-2 self-center font-medium"
+                    className="self-center rounded-sm text-lg font-semibold tracking-tight text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none"
                 >
-                    <div className="flex h-9 w-9 items-center justify-center">
-                        <AppLogoIcon className="size-9 fill-current text-black dark:text-white" />
-                    </div>
+                    {BRAND_NAME}
                 </Link>
 
-                <div className="flex flex-col gap-6">
-                    <Card className="rounded-xl">
-                        <CardHeader className="px-10 pt-8 pb-0 text-center">
-                            <CardTitle className="text-xl">{title}</CardTitle>
-                            <CardDescription>{description}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="px-10 py-8">
-                            {children}
-                        </CardContent>
-                    </Card>
-                </div>
+                <Card className="gap-0 rounded-2xl py-0 shadow-sm sm:rounded-xl">
+                    <CardHeader className="gap-2 px-5 pt-6 pb-0 text-center sm:px-10 sm:pt-8">
+                        <h1 className="text-2xl leading-tight font-semibold tracking-tight">
+                            {title}
+                        </h1>
+                        <p className="text-[15px] leading-relaxed text-muted-foreground">
+                            {description}
+                        </p>
+                    </CardHeader>
+                    <CardContent className="px-5 py-6 sm:px-10 sm:py-8">
+                        {children}
+                    </CardContent>
+                </Card>
             </div>
-        </div>
+        </main>
     );
 }

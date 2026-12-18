@@ -1,62 +1,90 @@
-import { Form, Head, usePage } from '@inertiajs/react';
-import { Link } from '@inertiajs/react';
+import { Form, Head, Link, usePage } from '@inertiajs/react';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
+import { LocationPicker } from '@/components/location/location-picker';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/profile';
-import type { Auth } from '@/types';
 import { send } from '@/routes/verification';
+import type { Auth } from '@/types';
 
 type PageProps = {
     auth: Auth;
 };
 
-type FieldProps = {
+type ProfileInputProps = {
+    id: string;
+    label: string;
     error: string | undefined;
     defaultValue: string;
+    autoComplete: string;
+    type?: 'text' | 'email' | 'tel';
+    inputMode?: 'text' | 'email' | 'tel' | 'decimal';
+    placeholder?: string;
+    hint?: string;
+    maxLength?: number;
+    pattern?: string;
+    required?: boolean;
 };
 
-function ProfileNameField({ error, defaultValue }: FieldProps) {
+function ProfileInput({
+    id,
+    label,
+    error,
+    defaultValue,
+    autoComplete,
+    type = 'text',
+    inputMode,
+    placeholder,
+    hint,
+    maxLength,
+    pattern,
+    required = false,
+}: ProfileInputProps) {
+    const hintId = `${id}-hint`;
+    const errorId = `${id}-error`;
+    const describedBy =
+        [hint ? hintId : null, error ? errorId : null]
+            .filter((value): value is string => value !== null)
+            .join(' ') || undefined;
+
     return (
         <div className="grid gap-2">
-            <Label htmlFor="name">Name</Label>
+            <Label htmlFor={id}>
+                {label}
+                {required && (
+                    <span aria-hidden="true" className="ml-1 text-destructive">
+                        *
+                    </span>
+                )}
+            </Label>
+
+            {hint && (
+                <p id={hintId} className="text-sm text-muted-foreground">
+                    {hint}
+                </p>
+            )}
 
             <Input
-                id="name"
-                className="mt-1 block w-full"
+                id={id}
+                name={id}
+                type={type}
+                className="h-12 w-full text-base"
                 defaultValue={defaultValue}
-                name="name"
-                required
-                autoComplete="name"
-                placeholder="Full name"
+                required={required}
+                autoComplete={autoComplete}
+                inputMode={inputMode}
+                placeholder={placeholder}
+                maxLength={maxLength}
+                pattern={pattern}
+                aria-invalid={error ? 'true' : undefined}
+                aria-describedby={describedBy}
             />
 
-            <InputError className="mt-2" message={error} />
-        </div>
-    );
-}
-
-function ProfileEmailField({ error, defaultValue }: FieldProps) {
-    return (
-        <div className="grid gap-2">
-            <Label htmlFor="email">Email address</Label>
-
-            <Input
-                id="email"
-                type="email"
-                className="mt-1 block w-full"
-                defaultValue={defaultValue}
-                name="email"
-                required
-                autoComplete="username"
-                placeholder="Email address"
-            />
-
-            <InputError className="mt-2" message={error} />
+            <InputError id={errorId} className="mt-2" message={error} />
         </div>
     );
 }
@@ -73,7 +101,7 @@ function ProfileEmailVerificationNotice({
                 <Link
                     href={send()}
                     as="button"
-                    className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
+                    className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current!"
                 >
                     Click here to re-send the verification email.
                 </Link>
@@ -85,6 +113,79 @@ function ProfileEmailVerificationNotice({
                 </div>
             )}
         </div>
+    );
+}
+
+type ProfileFieldsProps = {
+    user: Auth['user'];
+    errors: Record<string, string | undefined>;
+    mustVerifyEmail: boolean;
+    status: string | undefined;
+};
+
+function ProfileFields({
+    user,
+    errors,
+    mustVerifyEmail,
+    status,
+}: ProfileFieldsProps) {
+    return (
+        <>
+            <ProfileInput
+                id="name"
+                label="Name"
+                error={errors['name']}
+                defaultValue={user.name}
+                autoComplete="name"
+                placeholder="Full name"
+                maxLength={255}
+                required
+            />
+
+            <ProfileInput
+                id="email"
+                label="Email address"
+                type="email"
+                error={errors['email']}
+                defaultValue={user.email}
+                autoComplete="email"
+                inputMode="email"
+                placeholder="nama@email.com"
+                maxLength={255}
+                required
+            />
+
+            {mustVerifyEmail && user.email_verified_at === null && (
+                <ProfileEmailVerificationNotice status={status} />
+            )}
+
+            <ProfileInput
+                id="phone"
+                label="Phone number"
+                type="tel"
+                error={errors['phone']}
+                defaultValue={user.phone ?? ''}
+                autoComplete="tel"
+                inputMode="tel"
+                placeholder="081234567890"
+                hint="8-15 digits, optional leading +."
+                maxLength={30}
+                pattern="[+]?[0-9]{8,15}"
+            />
+
+            <LocationPicker
+                addressName="address"
+                addressLabel="Address"
+                addressPlaceholder="Street, city"
+                addressHint="Optional. Type an address and pick a suggestion, or click the map to set the location."
+                defaultValues={{
+                    address: user.address,
+                    latitude: user.latitude,
+                    longitude: user.longitude,
+                }}
+                errors={errors}
+            />
+        </>
     );
 }
 
@@ -107,7 +208,7 @@ export default function Profile({
                 <Heading
                     variant="small"
                     title="Profile"
-                    description="Update your name and email address"
+                    description="Update your name, email, contact, and location"
                 />
 
                 <Form
@@ -119,29 +220,20 @@ export default function Profile({
                 >
                     {({ processing, errors }) => (
                         <>
-                            <ProfileNameField
-                                error={errors['name']}
-                                defaultValue={auth.user.name}
+                            <ProfileFields
+                                user={auth.user}
+                                errors={errors}
+                                mustVerifyEmail={mustVerifyEmail}
+                                status={status}
                             />
 
-                            <ProfileEmailField
-                                error={errors['email']}
-                                defaultValue={auth.user.email}
-                            />
-
-                            {mustVerifyEmail &&
-                                auth.user.email_verified_at === null && (
-                                    <ProfileEmailVerificationNotice
-                                        status={status}
-                                    />
-                                )}
-
-                            <div className="flex items-center gap-4">
+                            <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                                 <Button
                                     disabled={processing}
                                     data-test="update-profile-button"
+                                    className="h-12 w-full text-[15px] font-semibold sm:w-auto sm:px-6"
                                 >
-                                    Save
+                                    Simpan
                                 </Button>
                             </div>
                         </>

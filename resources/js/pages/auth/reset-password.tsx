@@ -27,10 +27,10 @@ function ResetEmailField({ email, error }: FieldProps & { email: string }) {
                 name="email"
                 autoComplete="email"
                 value={email}
-                className="mt-1 block w-full"
+                className="h-12 bg-muted text-base text-muted-foreground"
                 readOnly
             />
-            <InputError message={error} className="mt-2" />
+            <InputError message={error} />
         </div>
     );
 }
@@ -42,15 +42,15 @@ type PasswordFieldProps = FieldProps & {
 function ResetPasswordField({ error, passwordRules }: PasswordFieldProps) {
     return (
         <div className="grid gap-2">
-            <Label htmlFor="password">Password</Label>
+            <Label htmlFor="password">Kata sandi baru</Label>
             <PasswordInput
                 id="password"
                 name="password"
                 autoComplete="new-password"
-                className="mt-1 block w-full"
                 autoFocus
-                placeholder="Password"
+                placeholder="Kata sandi baru"
                 passwordrules={passwordRules}
+                className="h-12 text-base"
             />
             <InputError message={error} />
         </div>
@@ -63,16 +63,18 @@ function ResetPasswordConfirmationField({
 }: PasswordFieldProps) {
     return (
         <div className="grid gap-2">
-            <Label htmlFor="password_confirmation">Confirm password</Label>
+            <Label htmlFor="password_confirmation">
+                Konfirmasi kata sandi baru
+            </Label>
             <PasswordInput
                 id="password_confirmation"
                 name="password_confirmation"
                 autoComplete="new-password"
-                className="mt-1 block w-full"
-                placeholder="Confirm password"
+                placeholder="Ulangi kata sandi baru"
                 passwordrules={passwordRules}
+                className="h-12 text-base"
             />
-            <InputError message={error} className="mt-2" />
+            <InputError message={error} />
         </div>
     );
 }
@@ -80,7 +82,7 @@ function ResetPasswordConfirmationField({
 export default function ResetPassword({ token, email, passwordRules }: Props) {
     return (
         <>
-            <Head title="Reset password" />
+            <Head title="Atur ulang kata sandi" />
 
             <Form
                 {...update.form()}
@@ -106,12 +108,12 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
 
                         <Button
                             type="submit"
-                            className="mt-4 w-full"
+                            className="mt-4 h-12 w-full text-[15px] font-semibold"
                             disabled={processing}
                             data-test="reset-password-button"
                         >
                             {processing && <Spinner />}
-                            Reset password
+                            Simpan kata sandi baru
                         </Button>
                     </div>
                 )}
@@ -121,6 +123,6 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
 }
 
 ResetPassword.layout = {
-    title: 'Reset password',
-    description: 'Please enter your new password below',
+    title: 'Atur ulang kata sandi',
+    description: 'Masukkan kata sandi baru Anda di bawah ini.',
 };

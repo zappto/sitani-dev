@@ -12,7 +12,7 @@ export default function TextLink({
     return (
         <Link
             className={cn(
-                'text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500',
+                'rounded-sm text-primary-strong underline decoration-primary-strong/40 underline-offset-4 transition-colors duration-200 ease-out hover:decoration-primary-strong focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',
                 className,
             )}
             {...props}

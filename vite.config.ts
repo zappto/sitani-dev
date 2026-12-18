@@ -12,8 +12,8 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.tsx'],
             refresh: true,
             fonts: [
-                bunny('Instrument Sans', {
-                    weights: [400, 500, 600],
+                bunny('Poppins', {
+                    weights: [400, 500, 600, 700],
                 }),
             ],
         }),
@@ -27,6 +27,13 @@ export default defineConfig({
     server: {
         host: '0.0.0.0',
         origin: 'http://localhost:5173',
+        cors: {
+            origin: [
+                /^https?:\/\/localhost(:\d+)?$/,
+                /^https?:\/\/127\.0\.0\.1(:\d+)?$/,
+                /^https?:\/\/.*\.test(:\d+)?$/,
+            ],
+        },
         watch: {
             ignored: [
                 '**/.agents/**',
