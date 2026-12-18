@@ -1,6 +1,6 @@
 # SITANI Mobile-First Design Spec
 
-Status: Disetujui untuk eksekusi di branch `mobile-first` (worktree terisolasi dari `08e8277`).
+Status: Implemented di branch `mobile-first` (worktree terisolasi dari `08e8277`), terverifikasi dengan E2E mobile dan quality gate.
 Tanggal: 18 Desember 2026
 Sumber desain: `docs/design-tokens.md`, PRD SITANI v1.0, dan skill `antislop-layoutmobile`.
 
