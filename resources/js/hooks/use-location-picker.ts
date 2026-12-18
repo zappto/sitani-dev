@@ -1,7 +1,9 @@
 import { useState } from 'react';
 import type { MapViewport } from '@/components/ui/map';
 import { useLocationSearch } from '@/hooks/use-location-search';
+import type { LocationSearchState } from '@/hooks/use-location-search';
 import { useReverseGeocoding } from '@/hooks/use-reverse-geocoding';
+import type { AddressLookupState } from '@/hooks/use-reverse-geocoding';
 import type { LocationResult } from '@/lib/location-api';
 
 export type LocationPickerValues = {
@@ -15,6 +17,23 @@ type CoordinatePair = {
     longitude: number;
 };
 
+export type LocationPickerState = {
+    address: string;
+    latitude: string;
+    longitude: string;
+    focusPoint: CoordinatePair | null;
+    coordinateError: string | null;
+    searchState: LocationSearchState;
+    addressLookup: AddressLookupState;
+    viewport: MapViewport;
+    onViewportChange: (viewport: MapViewport) => void;
+    selectResult: (result: LocationResult) => void;
+    selectPoint: (lat: number, lon: number) => void;
+    updateAddress: (value: string) => void;
+    updateLatitude: (value: string) => void;
+    updateLongitude: (value: string) => void;
+};
+
 const DEFAULT_CENTER: [number, number] = [110.4203, -6.9932];
 const DEFAULT_ZOOM = 9;
 const FOCUSED_ZOOM = 14;
@@ -23,10 +42,12 @@ function parseCoordinates(
     latitude: string,
     longitude: string,
 ): CoordinatePair | null {
-    const parsedLatitude = Number(latitude);
-    const parsedLongitude = Number(longitude);
+    const trimmedLatitude = latitude.trim();
+    const trimmedLongitude = longitude.trim();
+    const parsedLatitude = Number(trimmedLatitude);
+    const parsedLongitude = Number(trimmedLongitude);
 
-    if (latitude.trim() === '' || longitude.trim() === '') {
+    if (trimmedLatitude === '' || trimmedLongitude === '') {
         return null;
     }
 
@@ -46,7 +67,27 @@ function parseCoordinates(
     return { latitude: parsedLatitude, longitude: parsedLongitude };
 }
 
-function formatCoordinate(value: number): string {
+function coordinateInputError(
+    latitude: string,
+    longitude: string,
+): string | null {
+    const hasLatitude = latitude.trim() !== '';
+    const hasLongitude = longitude.trim() !== '';
+
+    if (hasLatitude !== hasLongitude) {
+        return 'Isi lintang dan bujur sekaligus, atau kosongkan keduanya.';
+    }
+
+    if (!hasLatitude && !hasLongitude) {
+        return null;
+    }
+
+    return parseCoordinates(latitude, longitude) === null
+        ? 'Lintang harus -90 sampai 90 dan bujur -180 sampai 180. Gunakan titik untuk desimal.'
+        : null;
+}
+
+export function formatCoordinate(value: number): string {
     return value.toFixed(7);
 }
 
@@ -68,13 +109,16 @@ function createInitialViewport(
     };
 }
 
-export function useLocationPicker(defaultValues: LocationPickerValues) {
+export function useLocationPicker(
+    defaultValues: LocationPickerValues,
+): LocationPickerState {
     const [latitude, setLatitude] = useState(defaultValues.latitude ?? '');
     const [longitude, setLongitude] = useState(defaultValues.longitude ?? '');
     const [viewport, setViewport] = useState<MapViewport>(() =>
         createInitialViewport(defaultValues),
     );
     const focusPoint = parseCoordinates(latitude, longitude);
+    const coordinateError = coordinateInputError(latitude, longitude);
     const search = useLocationSearch(focusPoint, defaultValues.address ?? '');
     const reverse = useReverseGeocoding();
 
@@ -93,7 +137,6 @@ export function useLocationPicker(defaultValues: LocationPickerValues) {
     function selectPoint(lat: number, lon: number): void {
         setLatitude(formatCoordinate(lat));
         setLongitude(formatCoordinate(lon));
-        search.setExternalValue('');
         void reverse.lookup(lat, lon).then((label) => {
             if (label !== null) {
                 search.setExternalValue(label);
@@ -101,11 +144,35 @@ export function useLocationPicker(defaultValues: LocationPickerValues) {
         });
     }
 
+    function updateCoordinates(
+        nextLatitude: string,
+        nextLongitude: string,
+    ): void {
+        setLatitude(nextLatitude);
+        setLongitude(nextLongitude);
+
+        const nextPoint = parseCoordinates(nextLatitude, nextLongitude);
+
+        if (nextPoint !== null) {
+            setViewport((previous) => ({
+                ...previous,
+                center: [nextPoint.longitude, nextPoint.latitude],
+                zoom: FOCUSED_ZOOM,
+            }));
+        }
+    }
+
+    function updateLatitude(value: string): void {
+        updateCoordinates(value, longitude);
+    }
+
+    function updateLongitude(value: string): void {
+        updateCoordinates(latitude, value);
+    }
+
     function updateAddress(value: string): void {
         reverse.cancel();
         search.updateQuery(value);
-        setLatitude('');
-        setLongitude('');
     }
 
     return {
@@ -113,6 +180,7 @@ export function useLocationPicker(defaultValues: LocationPickerValues) {
         latitude,
         longitude,
         focusPoint,
+        coordinateError,
         searchState: search.state,
         addressLookup: reverse.state,
         viewport,
@@ -120,5 +188,7 @@ export function useLocationPicker(defaultValues: LocationPickerValues) {
         selectResult,
         selectPoint,
         updateAddress,
+        updateLatitude,
+        updateLongitude,
     };
 }
