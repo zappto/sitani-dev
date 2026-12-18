@@ -157,6 +157,10 @@ assert_no_horizontal_overflow "dashboard page"
 agent-browser wait "[data-test=dashboard-welcome]" >/dev/null
 agent-browser wait "[data-test=mobile-topbar]" >/dev/null
 agent-browser wait "[data-test=mobile-bottom-nav]" >/dev/null
+CATALOG_NAV_OK="$(agent-browser eval "[...document.querySelectorAll('[data-test=mobile-nav-item]')].some((el) => el.getAttribute('href') === '/products')" 2>/dev/null)"
+if [ "${CATALOG_NAV_OK}" != "true" ]; then
+    fail "mobile bottom nav is missing the catalog link"
+fi
 
 show_path "/settings/profile"
 assert_no_horizontal_overflow "settings profile page"

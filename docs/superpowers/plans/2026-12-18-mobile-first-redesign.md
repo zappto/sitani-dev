@@ -292,3 +292,11 @@ Gunakan `agent-browser` di 360x800, 390x844, 430x932 untuk login, dashboard, set
 - [x] **Step 3: Update status spec dan commit**
 
 Perbarui status spec; commit semua perubahan mobile-first di branch `mobile-first`.
+
+### Pasca-sinkronisasi: perluasan mobile-first ke MS-03/MS-04
+
+- [x] Gabungkan perubahan `dev-zapp` (termasuk location bottom sheet) ke branch worktree `mobile-first-ms04`.
+- [x] Tambahkan navigasi Katalog pada bottom navigation, sidebar berbasis peran, dan tautan Kategori Admin di bottom sheet akun.
+- [x] Sesuaikan halaman katalog, detail produk, manajemen produk Seller, dan kategori Admin agar mengikuti token, target sentuh, grid, dan bottom sheet mobile-first.
+- [x] Sembunyikan bottom navigation pada detail produk agar action bar pemesanan mobile tidak bertumpuk.
+- [x] Perbarui E2E `ms-03` dan `ms-04` ke alur location bottom sheet; jalankan seluruh E2E dan `composer ci:check`.
