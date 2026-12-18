@@ -127,6 +127,47 @@ assert_value "#longitude" "${LONGITUDE}"
 
 assert_no_horizontal_overflow "seller location picker"
 
+MANUAL_ADDRESS="Alamat Manual ${RUN_ID}, Semarang"
+MANUAL_ADDRESS_UPDATED="${MANUAL_ADDRESS} RT 01"
+MANUAL_LATITUDE="-6.9800000"
+MANUAL_LONGITUDE="110.4100000"
+
+agent-browser network unroute "**/locations/search*" >/dev/null 2>&1 || true
+agent-browser network unroute "**/locations/reverse*" >/dev/null 2>&1 || true
+agent-browser network route "**/locations/search*" --abort >/dev/null
+agent-browser network route "**/locations/reverse*" --abort >/dev/null
+
+agent-browser scrollintoview "[data-test=location-trigger]" >/dev/null
+agent-browser click "[data-test=location-trigger]" >/dev/null
+agent-browser wait "[data-test=location-sheet]" >/dev/null
+agent-browser wait "[data-test=location-manual-latitude]" >/dev/null
+agent-browser fill "[data-test=location-combobox-input]" "${MANUAL_ADDRESS}" >/dev/null
+agent-browser wait --fn "document.querySelector('[data-test=location-combobox-input]').value === '${MANUAL_ADDRESS}'" >/dev/null
+agent-browser fill "[data-test=location-manual-latitude]" "${MANUAL_LATITUDE}" >/dev/null
+agent-browser fill "[data-test=location-manual-longitude]" "${MANUAL_LONGITUDE}" >/dev/null
+agent-browser fill "[data-test=location-combobox-input]" "${MANUAL_ADDRESS_UPDATED}" >/dev/null
+agent-browser wait --fn "document.querySelector('[data-test=location-combobox-input]').value === '${MANUAL_ADDRESS_UPDATED}'" >/dev/null
+agent-browser wait --fn "!document.querySelector('[data-test=location-confirm-button]').disabled" >/dev/null
+agent-browser wait "[data-test=location-marker]" >/dev/null
+agent-browser click "[data-test=location-confirm-button]" >/dev/null
+wait_sheet_closed
+
+assert_value "#location" "${MANUAL_ADDRESS_UPDATED}"
+assert_value "#latitude" "${MANUAL_LATITUDE}"
+assert_value "#longitude" "${MANUAL_LONGITUDE}"
+
+agent-browser scrollintoview "[data-test=update-seller-button]" >/dev/null
+agent-browser click "[data-test=update-seller-button]" >/dev/null
+agent-browser wait --text "Profil Seller berhasil diperbarui." >/dev/null
+agent-browser wait --load networkidle >/dev/null
+agent-browser reload >/dev/null
+agent-browser wait --load networkidle >/dev/null
+
+assert_value "#location" "${MANUAL_ADDRESS_UPDATED}"
+assert_value "#latitude" "${MANUAL_LATITUDE}"
+assert_value "#longitude" "${MANUAL_LONGITUDE}"
+assert_no_horizontal_overflow "seller manual location fallback"
+
 PAGE_ERRORS="$(agent-browser errors 2>/dev/null || true)"
 
 if [ -n "${PAGE_ERRORS}" ]; then
