@@ -18,7 +18,8 @@ import type { Auth } from '@/types';
 export default function Dashboard() {
     const { auth } = usePage<{ auth: Auth }>().props;
     const user = auth.user;
-    const isAdmin = user.role === 'admin';
+    const userName = user?.name ?? '';
+    const isAdmin = user?.role === 'admin';
 
     return (
         <>
@@ -34,7 +35,7 @@ export default function Dashboard() {
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
                         <h1 className="text-2xl leading-tight font-semibold tracking-tight">
-                            {user.name}
+                            {userName}
                         </h1>
                         <Badge variant={isAdmin ? 'default' : 'secondary'}>
                             {isAdmin ? 'Admin' : 'Pembeli'}

@@ -117,3 +117,16 @@ Prinsip:
 - Kontrol utama minimal 44px (input auth 48px).
 - Test E2E mobile-first lulus dan test E2E lama tetap lulus.
 - `bun run check`, `bun run types:check`, `bun run build`, dan `php artisan test` lulus.
+
+## 7. MS-03/MS-04 Extension
+
+Setelah sinkronisasi dengan `dev-zapp`, UI MS-03 (kategori Admin dan manajemen produk Seller) serta MS-04 (katalog publik, pencarian, detail produk) mengikuti pola mobile-first yang sama:
+
+- Bottom navigation pengguna login: Beranda, Katalog, Jual/Produk Saya, dan Akun. Sidebar desktop menambah Katalog, Produk Saya/Jual sesuai peran, dan Kategori untuk Admin.
+- Bottom sheet akun menambah tautan Kategori untuk Admin; Profil dan Keamanan tetap.
+- Profil Seller aktif memiliki tautan `Kelola Produk`; profil publik Seller menampilkan foto produk (atau placeholder) dalam grid 1/2/3 kolom.
+- Katalog: kartu produk satu kolom di mobile dengan foto 4/3, informasi ringkas, target sentuh 44px, pencarian dan tombol full-width 48px di mobile, pagination mempertahankan query.
+- Detail produk: gambar 4/3, informasi berurutan, action bar fixed di bawah pada mobile dengan safe-area (Pesan Produk dan Hubungi Penjual), bottom navigation disembunyikan di halaman detail agar tidak tumpang tindih; desktop memakai layout dua kolom tanpa action bar fixed.
+- Daftar/form produk Seller dan kategori Admin: satu kolom di mobile, tombol aksi/tambah/simpan full-width minimal 48px, dua kolom hanya `sm:`. Dialog nonaktifkan produk memakai bottom sheet yang sama.
+- Semua form produk dan Seller memakai location picker bottom sheet yang sama; E2E MS-03/MS-04 disesuaikan ke alur `location-trigger` dan `location-confirm-button`.
+- Kriteria tambahan: halaman katalog, detail produk, daftar/form produk Seller, dan kategori Admin bebas overflow horizontal pada 390px; E2E `ms-03` dan `ms-04` lulus bersama seluruh suite mobile-first.

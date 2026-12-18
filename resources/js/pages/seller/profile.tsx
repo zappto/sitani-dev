@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
 import { edit } from '@/routes/seller/profile';
+import { index as sellerProductsIndex } from '@/routes/seller/products';
 import type { SellerProfile, SellerProfileStatus } from '@/types';
 
 type Props = {
@@ -51,18 +52,31 @@ export default function SellerProfilePage({ seller, publicProfileUrl }: Props) {
                         </span>
                         <SellerStatusBadge status={seller.status} />
                         {seller.status === 'active' && publicProfileUrl && (
-                            <Button
-                                variant="outline"
-                                asChild
-                                className="h-12 w-full sm:w-auto"
-                            >
-                                <Link
-                                    href={publicProfileUrl}
-                                    data-test="public-seller-link"
+                            <>
+                                <Button
+                                    variant="outline"
+                                    asChild
+                                    className="h-12 w-full sm:w-auto"
                                 >
-                                    Lihat profil publik
-                                </Link>
-                            </Button>
+                                    <Link
+                                        href={publicProfileUrl}
+                                        data-test="public-seller-link"
+                                    >
+                                        Lihat profil publik
+                                    </Link>
+                                </Button>
+                                <Button
+                                    asChild
+                                    className="h-12 w-full sm:w-auto"
+                                >
+                                    <Link
+                                        href={sellerProductsIndex()}
+                                        data-test="manage-products-link"
+                                    >
+                                        Kelola Produk
+                                    </Link>
+                                </Button>
+                            </>
                         )}
                     </div>
 

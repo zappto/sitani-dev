@@ -9,8 +9,27 @@ type Props = {
 
 function ProductItem({ product }: { product: SellerProduct }) {
     return (
-        <article className="rounded-xl border border-border bg-card p-4 shadow-sm">
-            <h3 className="font-semibold text-foreground">{product.name}</h3>
+        <article className="min-w-0 rounded-xl border border-border bg-card p-3 shadow-sm sm:p-4">
+            {product.image_url !== null ? (
+                <img
+                    src={product.image_url}
+                    alt={`Foto ${product.name}`}
+                    width={640}
+                    height={480}
+                    loading="lazy"
+                    className="mb-3 aspect-[4/3] w-full rounded-lg border border-border object-cover"
+                />
+            ) : (
+                <div
+                    className="mb-3 flex aspect-[4/3] w-full items-center justify-center rounded-lg border border-dashed border-border bg-muted text-sm text-muted-foreground"
+                    aria-label={`${product.name} belum memiliki foto`}
+                >
+                    Belum ada foto
+                </div>
+            )}
+            <h3 className="font-semibold break-words text-foreground">
+                {product.name}
+            </h3>
             <p className="mt-1 text-base font-semibold text-primary-strong">
                 {formatRupiah(product.price)}
                 <span className="text-sm font-normal text-muted-foreground">

@@ -20,6 +20,7 @@ export type SellerProduct = {
     price: number;
     unit: string;
     stock: number;
+    image_url: string | null;
 };
 
 export type SellerProductsPage = {

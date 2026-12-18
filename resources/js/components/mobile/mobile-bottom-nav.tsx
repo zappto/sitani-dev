@@ -1,10 +1,11 @@
 import { Link, usePage } from '@inertiajs/react';
-import { Home, Store, User, UserRound } from 'lucide-react';
+import { Home, Package, PackageSearch, Store, User } from 'lucide-react';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn } from '@/lib/utils';
 import { dashboard } from '@/routes';
-import { edit as editProfile } from '@/routes/profile';
+import { index as catalogIndex } from '@/routes/products';
 import { register as sellerRegister } from '@/routes/seller';
+import { index as sellerProducts } from '@/routes/seller/products';
 import type { Auth } from '@/types';
 
 type Props = {
@@ -13,9 +14,9 @@ type Props = {
 
 export function MobileBottomNav({ onOpenAccount }: Props) {
     const { auth } = usePage<{ auth: Auth }>().props;
-    const { isCurrentOrParentUrl } = useCurrentUrl();
+    const { currentUrl, isCurrentOrParentUrl } = useCurrentUrl();
 
-    if (!auth.user) {
+    if (!auth.user || /^\/products\/[^/]+$/.test(currentUrl)) {
         return null;
     }
 
@@ -27,17 +28,24 @@ export function MobileBottomNav({ onOpenAccount }: Props) {
             icon: Home,
         },
         {
-            key: 'jual',
-            title: 'Jual',
-            href: sellerRegister(),
-            icon: Store,
+            key: 'katalog',
+            title: 'Katalog',
+            href: catalogIndex(),
+            icon: PackageSearch,
         },
-        {
-            key: 'profil',
-            title: 'Profil',
-            href: editProfile(),
-            icon: UserRound,
-        },
+        auth.isSeller
+            ? {
+                  key: 'produk',
+                  title: 'Produk',
+                  href: sellerProducts(),
+                  icon: Package,
+              }
+            : {
+                  key: 'jual',
+                  title: 'Jual',
+                  href: sellerRegister(),
+                  icon: Store,
+              },
     ] as const;
 
     return (

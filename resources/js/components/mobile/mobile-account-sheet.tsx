@@ -1,5 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
-import { LogOut, ShieldCheck, UserRound } from 'lucide-react';
+import type { ComponentProps, ReactNode } from 'react';
+import { LogOut, ShieldCheck, Tags, UserRound } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import {
@@ -11,6 +12,7 @@ import {
 } from '@/components/ui/sheet';
 import { UserInfo } from '@/components/user-info';
 import { logout } from '@/routes';
+import { index as adminCategories } from '@/routes/admin/categories';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
 import type { Auth } from '@/types';
@@ -19,6 +21,27 @@ type Props = {
     open: boolean;
     onOpenChange: (open: boolean) => void;
 };
+
+type AccountLinkProps = {
+    href: NonNullable<ComponentProps<typeof Link>['href']>;
+    testId: string;
+    onNavigate: () => void;
+    children: ReactNode;
+};
+
+function AccountLink({ href, testId, onNavigate, children }: AccountLinkProps) {
+    return (
+        <Button
+            asChild
+            variant="ghost"
+            className="h-12 justify-start px-3 text-base"
+        >
+            <Link href={href} onClick={onNavigate} data-test={testId}>
+                {children}
+            </Link>
+        </Button>
+    );
+}
 
 export function MobileAccountSheet({ open, onOpenChange }: Props) {
     const { auth } = usePage<{ auth: Auth }>().props;
@@ -52,41 +75,38 @@ export function MobileAccountSheet({ open, onOpenChange }: Props) {
                 <Separator />
 
                 <nav aria-label="Menu akun" className="grid gap-1 p-3">
-                    <Button
-                        asChild
-                        variant="ghost"
-                        className="h-12 justify-start px-3 text-base"
+                    <AccountLink
+                        href={editProfile()}
+                        testId="mobile-account-profile"
+                        onNavigate={() => {
+                            onOpenChange(false);
+                        }}
                     >
-                        <Link
-                            href={editProfile()}
-                            onClick={() => {
+                        <UserRound className="size-5" aria-hidden="true" />
+                        Profil
+                    </AccountLink>
+                    <AccountLink
+                        href={editSecurity()}
+                        testId="mobile-account-security"
+                        onNavigate={() => {
+                            onOpenChange(false);
+                        }}
+                    >
+                        <ShieldCheck className="size-5" aria-hidden="true" />
+                        Keamanan
+                    </AccountLink>
+                    {auth.isAdmin && (
+                        <AccountLink
+                            href={adminCategories()}
+                            testId="mobile-account-categories"
+                            onNavigate={() => {
                                 onOpenChange(false);
                             }}
-                            data-test="mobile-account-profile"
                         >
-                            <UserRound className="size-5" aria-hidden="true" />
-                            Profil
-                        </Link>
-                    </Button>
-                    <Button
-                        asChild
-                        variant="ghost"
-                        className="h-12 justify-start px-3 text-base"
-                    >
-                        <Link
-                            href={editSecurity()}
-                            onClick={() => {
-                                onOpenChange(false);
-                            }}
-                            data-test="mobile-account-security"
-                        >
-                            <ShieldCheck
-                                className="size-5"
-                                aria-hidden="true"
-                            />
-                            Keamanan
-                        </Link>
-                    </Button>
+                            <Tags className="size-5" aria-hidden="true" />
+                            Kategori
+                        </AccountLink>
+                    )}
                 </nav>
 
                 <Separator />
