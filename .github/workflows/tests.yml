@@ -54,6 +54,9 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Audit Dependencies
+        run: composer audit --locked --no-interaction
+
       - name: Setup Application
         run: composer setup
 
