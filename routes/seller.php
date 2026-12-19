@@ -12,22 +12,22 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('seller/register', [SellerRegistrationController::class, 'create'])
         ->name('seller.register');
     Route::post('seller/register', [SellerRegistrationController::class, 'store'])
-        ->middleware('throttle:60,1')
+        ->middleware('throttle:global')
         ->name('seller.register.store');
     Route::get('seller/profile', [SellerProfileController::class, 'edit'])
         ->name('seller.profile.edit');
     Route::patch('seller/profile', [SellerProfileController::class, 'update'])
-        ->middleware('throttle:60,1')
+        ->middleware('throttle:global')
         ->name('seller.profile.update');
 });
 
 Route::middleware(['auth', 'verified', 'seller'])->prefix('seller/products')->name('seller.products.')->group(function () {
     Route::get('/', [ProductController::class, 'index'])->name('index');
     Route::get('create', [ProductController::class, 'create'])->name('create');
-    Route::post('/', [ProductController::class, 'store'])->middleware('throttle:30,1')->name('store');
+    Route::post('/', [ProductController::class, 'store'])->middleware('throttle:product-writes')->name('store');
     Route::get('{product}/edit', [ProductController::class, 'edit'])->name('edit');
-    Route::patch('{product}', [ProductController::class, 'update'])->middleware('throttle:30,1')->name('update');
-    Route::delete('{product}', [ProductController::class, 'destroy'])->middleware('throttle:30,1')->name('destroy');
+    Route::patch('{product}', [ProductController::class, 'update'])->middleware('throttle:product-writes')->name('update');
+    Route::delete('{product}', [ProductController::class, 'destroy'])->middleware('throttle:product-writes')->name('destroy');
 });
 
 Route::get('sellers/{sellerProfile}', [PublicSellerController::class, 'show'])

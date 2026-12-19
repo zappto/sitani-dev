@@ -94,3 +94,30 @@ test('password reset rejects unknown fields without changing the password', func
     $response->assertSessionHasErrors('role');
     expect(Hash::check('password', $user->refresh()->password))->toBeTrue();
 });
+
+test('password reset link requests are throttled', function () {
+    Notification::fake();
+
+    $user = User::factory()->create();
+
+    for ($attempt = 0; $attempt < 5; $attempt++) {
+        $this->post(route('password.email'), ['email' => $user->email]);
+    }
+
+    $this->post(route('password.email'), ['email' => $user->email])->assertTooManyRequests();
+});
+
+test('password reset submissions are throttled', function () {
+    $payload = [
+        'token' => 'invalid-token',
+        'email' => 'reset-throttle@example.com',
+        'password' => 'new-password',
+        'password_confirmation' => 'new-password',
+    ];
+
+    for ($attempt = 0; $attempt < 5; $attempt++) {
+        $this->post(route('password.update'), $payload);
+    }
+
+    $this->post(route('password.update'), $payload)->assertTooManyRequests();
+});

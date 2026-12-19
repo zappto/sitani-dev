@@ -124,3 +124,21 @@ test('correct password must be provided to delete account', function () {
 
     expect($user->fresh())->not->toBeNull();
 });
+
+test('profile updates are throttled per user and IP', function () {
+    $user = User::factory()->create();
+    $payload = [
+        'name' => $user->name,
+        'email' => $user->email,
+    ];
+
+    for ($attempt = 0; $attempt < 60; $attempt++) {
+        $this->actingAs($user)
+            ->patch(route('profile.update'), $payload)
+            ->assertRedirect(route('profile.edit'));
+    }
+
+    $this->actingAs($user)
+        ->patch(route('profile.update'), $payload)
+        ->assertTooManyRequests();
+});

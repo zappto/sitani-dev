@@ -12,6 +12,7 @@ use App\Policies\ProductPolicy;
 use App\Policies\SellerProfilePolicy;
 use App\Policies\UserPolicy;
 use Carbon\CarbonImmutable;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Console\ServeCommand;
 use Illuminate\Foundation\Http\FormRequest;
@@ -19,6 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Date;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Validation\Rules\Password;
 use Laravel\Passkeys\Contracts\PasskeyUser;
@@ -42,6 +44,7 @@ class AppServiceProvider extends ServiceProvider
     {
         $this->configureDefaults();
         $this->configureAuthorization();
+        $this->configureRateLimiting();
         $this->configureDevServerEnvironment();
         Passkeys::usePasskeyModel(Passkey::class);
         Passkeys::authorizeLoginUsing(
@@ -74,6 +77,21 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(SellerProfile::class, SellerProfilePolicy::class);
         Gate::policy(Product::class, ProductPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
+    }
+
+    protected function configureRateLimiting(): void
+    {
+        RateLimiter::for('global', fn (Request $request): Limit => Limit::perMinute(60)->by($this->rateLimitKey($request)));
+        RateLimiter::for('product-writes', fn (Request $request): Limit => Limit::perMinute(30)->by($this->rateLimitKey($request)));
+        RateLimiter::for('password-update', fn (Request $request): Limit => Limit::perMinute(6)->by($this->rateLimitKey($request)));
+    }
+
+    private function rateLimitKey(Request $request): string
+    {
+        $user = $request->user();
+        $identifier = $user instanceof User ? (string) $user->getKey() : 'guest';
+
+        return $identifier.'|'.$request->ip();
     }
 
     /**
