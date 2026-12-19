@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 use App\Enums\ProductStatus;
+use App\Enums\SellerStatus;
+use App\Enums\UserStatus;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\SellerProfile;
@@ -317,6 +319,47 @@ test('inactive products and unknown ids are not exposed on the public detail rou
 
     $this->get(route('products.show', '00000000-0000-7000-8000-000000000000'))
         ->assertNotFound();
+});
+
+test('catalog and detail hide active products from suspended seller profiles', function () {
+    $profile = ms04Seller(['status' => SellerStatus::Suspended]);
+    $product = ms04Product($profile, ['name' => 'Produk Seller Profil Suspended']);
+
+    $this->get(route('products.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('products.data', 0)
+            ->where('products.meta.total', 0),
+        );
+
+    $this->get(route('products.index', ['q' => 'Produk Seller Profil Suspended']))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('products.data', 0)
+            ->where('products.meta.total', 0),
+        );
+
+    $this->get(route('products.show', $product))
+        ->assertNotFound()
+        ->assertDontSee('Produk Seller Profil Suspended');
+});
+
+test('catalog and detail hide active products from suspended seller accounts', function () {
+    $profile = ms04Seller();
+    $product = ms04Product($profile, ['name' => 'Produk Seller Akun Suspended']);
+    $profile->user->status = UserStatus::Suspended;
+    $profile->user->save();
+
+    $this->get(route('products.index'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->has('products.data', 0)
+            ->where('products.meta.total', 0),
+        );
+
+    $this->get(route('products.show', $product))
+        ->assertNotFound()
+        ->assertDontSee('Produk Seller Akun Suspended');
 });
 
 test('catalog eager loads relations without n+1 queries', function () {

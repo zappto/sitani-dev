@@ -17,7 +17,7 @@ class PublicSellerController extends Controller
 {
     public function show(Request $request, SellerProfile $sellerProfile): Response
     {
-        abort_unless($sellerProfile->isActive(), 404);
+        abort_unless($sellerProfile->isActive() && $sellerProfile->user->isActive(), 404);
 
         $products = $sellerProfile->products()
             ->where('status', ProductStatus::Active)

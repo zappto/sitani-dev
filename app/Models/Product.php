@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\ProductStatus;
+use App\Enums\SellerStatus;
+use App\Enums\UserStatus;
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -62,6 +65,23 @@ class Product extends Model
     public function isOrderable(): bool
     {
         return $this->isActive() && $this->stock > 0;
+    }
+
+    /**
+     * @param  Builder<Product>  $query
+     */
+    public function scopeVisibleInCatalog(Builder $query): void
+    {
+        $query->where('status', ProductStatus::Active->value)
+            ->whereHas('seller', static function (Builder $sellerQuery): void {
+                $sellerQuery->where('status', UserStatus::Active->value)
+                    ->where(static function (Builder $sellerQuery): void {
+                        $sellerQuery->whereDoesntHave('sellerProfile')
+                            ->orWhereHas('sellerProfile', static function (Builder $profileQuery): void {
+                                $profileQuery->where('status', SellerStatus::Active->value);
+                            });
+                    });
+            });
     }
 
     public function imageUrl(): ?string

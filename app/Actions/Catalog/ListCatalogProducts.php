@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Actions\Catalog;
 
 use App\Data\CatalogSearchData;
-use App\Enums\ProductStatus;
 use App\Models\Product;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -22,6 +21,7 @@ final class ListCatalogProducts
         $pattern = $search->likePattern();
 
         return Product::query()
+            ->visibleInCatalog()
             ->select([
                 'id',
                 'seller_id',
@@ -35,7 +35,6 @@ final class ListCatalogProducts
                 'status',
                 'created_at',
             ])
-            ->where('status', ProductStatus::Active->value)
             ->when($pattern !== null, function (Builder $query) use ($pattern): void {
                 $query->where(function (Builder $query) use ($pattern): void {
                     $query->whereLike('name', $pattern, caseSensitive: false)

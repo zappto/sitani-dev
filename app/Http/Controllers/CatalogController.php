@@ -32,6 +32,7 @@ class CatalogController extends Controller
         abort_unless(Str::isUuid($product), 404);
 
         $model = Product::query()
+            ->visibleInCatalog()
             ->select([
                 'id',
                 'seller_id',
@@ -52,7 +53,7 @@ class CatalogController extends Controller
             ])
             ->find($product);
 
-        abort_unless($model instanceof Product && $model->isActive(), 404);
+        abort_unless($model instanceof Product, 404);
 
         return Inertia::render('products/show', [
             'product' => (new ProductDetailResource($model))->resolve($request),
