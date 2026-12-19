@@ -1,14 +1,8 @@
 import { Form } from '@inertiajs/react';
-import { REGEXP_ONLY_DIGITS } from 'input-otp';
 import type { RefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
-import InputError from '@/components/input-error';
+import { TwoFactorCodeInput } from '@/components/two-factor-code-input';
 import { Button } from '@/components/ui/button';
-import {
-    InputOTP,
-    InputOTPGroup,
-    InputOTPSlot,
-} from '@/components/ui/input-otp';
 import { OTP_MAX_LENGTH } from '@/hooks/use-two-factor-auth';
 import { confirm } from '@/routes/two-factor';
 
@@ -33,26 +27,18 @@ function VerificationFields({
     onBack,
     pinInputContainerRef,
 }: VerificationFieldsProps) {
+    const codeError = errors?.confirmTwoFactorAuthentication?.code;
+
     return (
         <div ref={pinInputContainerRef} className="relative w-full space-y-3">
-            <div className="flex w-full flex-col items-center space-y-3 py-2">
-                <InputOTP
+            <div className="py-2">
+                <TwoFactorCodeInput
                     id="otp"
                     name="code"
-                    maxLength={OTP_MAX_LENGTH}
-                    onChange={onCodeChange}
+                    label="Authentication code"
+                    error={codeError}
                     disabled={processing}
-                    pattern={REGEXP_ONLY_DIGITS}
-                    autoFocus
-                >
-                    <InputOTPGroup>
-                        {Array.from({ length: OTP_MAX_LENGTH }, (_, index) => (
-                            <InputOTPSlot key={index} index={index} />
-                        ))}
-                    </InputOTPGroup>
-                </InputOTP>
-                <InputError
-                    message={errors?.confirmTwoFactorAuthentication?.code}
+                    onChange={onCodeChange}
                 />
             </div>
 
@@ -89,9 +75,13 @@ export default function TwoFactorVerificationStep({
     const pinInputContainerRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
-        setTimeout(() => {
+        const timer = window.setTimeout(() => {
             pinInputContainerRef.current?.querySelector('input')?.focus();
         }, 0);
+
+        return () => {
+            window.clearTimeout(timer);
+        };
     }, []);
 
     return (

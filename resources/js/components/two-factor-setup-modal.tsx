@@ -13,6 +13,7 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
+import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import TwoFactorVerificationStep from '@/components/two-factor-verification-step';
 import { useAppearance } from '@/hooks/use-appearance';
@@ -32,30 +33,49 @@ function ManualSetupKey({
     const IconComponent = copiedText === manualSetupKey ? Check : Copy;
 
     return (
-        <div className="flex w-full space-x-2">
-            <div className="flex w-full items-stretch overflow-hidden rounded-xl border border-border">
-                {!manualSetupKey ? (
-                    <div className="flex h-full w-full items-center justify-center bg-muted p-3">
-                        <Spinner />
-                    </div>
-                ) : (
-                    <>
-                        <input
-                            type="text"
-                            readOnly
-                            value={manualSetupKey}
-                            className="h-full w-full bg-background p-3 text-foreground outline-none"
-                        />
-                        <button
-                            onClick={() => {
-                                onCopy(manualSetupKey);
-                            }}
-                            className="border-l border-border px-3 hover:bg-muted"
-                        >
-                            <IconComponent className="w-4" />
-                        </button>
-                    </>
-                )}
+        <div className="w-full space-y-2">
+            <Label
+                htmlFor="manual-setup-key"
+                className="text-xs text-muted-foreground"
+            >
+                Setup key
+            </Label>
+            <div className="flex w-full space-x-2">
+                <div className="flex w-full items-stretch overflow-hidden rounded-xl border border-border">
+                    {!manualSetupKey ? (
+                        <div className="flex h-full w-full items-center justify-center bg-muted p-3">
+                            <Spinner />
+                        </div>
+                    ) : (
+                        <>
+                            <input
+                                id="manual-setup-key"
+                                name="manual_setup_key"
+                                type="text"
+                                readOnly
+                                value={manualSetupKey}
+                                className="h-full w-full bg-background p-3 text-foreground outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:ring-inset"
+                            />
+                            <button
+                                type="button"
+                                aria-label={
+                                    copiedText === manualSetupKey
+                                        ? 'Setup key copied'
+                                        : 'Copy setup key'
+                                }
+                                onClick={() => {
+                                    onCopy(manualSetupKey);
+                                }}
+                                className="border-l border-border px-3 hover:bg-muted focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset"
+                            >
+                                <IconComponent
+                                    className="w-4"
+                                    aria-hidden="true"
+                                />
+                            </button>
+                        </>
+                    )}
+                </div>
             </div>
         </div>
     );

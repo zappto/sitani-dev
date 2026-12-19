@@ -92,8 +92,8 @@ function RecoveryCodesList({
             aria-label="Recovery codes"
         >
             {recoveryCodesList.length ? (
-                recoveryCodesList.map((code, index) => (
-                    <div key={index} role="listitem" className="select-text">
+                recoveryCodesList.map((code) => (
+                    <div key={code} role="listitem" className="select-text">
                         {code}
                     </div>
                 ))
@@ -101,7 +101,7 @@ function RecoveryCodesList({
                 <div className="space-y-2" aria-label="Loading recovery codes">
                     {Array.from({ length: 8 }, (_, index) => (
                         <div
-                            key={index}
+                            key={`skeleton-${String(index)}`}
                             className="h-4 animate-pulse rounded bg-muted-foreground/20"
                             aria-hidden="true"
                         />
@@ -187,6 +187,7 @@ export default function TwoFactorRecoveryCodes({
 }: Props) {
     const [codesAreVisible, setCodesAreVisible] = useState<boolean>(false);
     const codesSectionRef = useRef<HTMLDivElement | null>(null);
+    const scrollTimerRef = useRef<number | null>(null);
     const canRegenerateCodes = recoveryCodesList.length > 0 && codesAreVisible;
 
     const toggleCodesVisibility = useCallback(async () => {
@@ -197,14 +198,28 @@ export default function TwoFactorRecoveryCodes({
         setCodesAreVisible(!codesAreVisible);
 
         if (!codesAreVisible) {
-            setTimeout(() => {
+            if (scrollTimerRef.current !== null) {
+                window.clearTimeout(scrollTimerRef.current);
+            }
+
+            scrollTimerRef.current = window.setTimeout(() => {
                 codesSectionRef.current?.scrollIntoView({
                     behavior: 'smooth',
                     block: 'nearest',
                 });
+                scrollTimerRef.current = null;
             });
         }
     }, [codesAreVisible, recoveryCodesList.length, fetchRecoveryCodes]);
+
+    useEffect(
+        () => () => {
+            if (scrollTimerRef.current !== null) {
+                window.clearTimeout(scrollTimerRef.current);
+            }
+        },
+        [],
+    );
 
     useEffect(() => {
         if (!recoveryCodesList.length) {
