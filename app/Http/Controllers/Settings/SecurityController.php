@@ -16,6 +16,8 @@ use Laravel\Fortify\Features;
 
 class SecurityController extends Controller
 {
+    private const int PASSKEYS_LIMIT = 100;
+
     /**
      * Show the user's security settings page.
      */
@@ -29,6 +31,7 @@ class SecurityController extends Controller
                     ->passkeys()
                     ->select(['id', 'name', 'credential', 'created_at', 'last_used_at'])
                     ->latest()
+                    ->limit(self::PASSKEYS_LIMIT)
                     ->get()
                     ->map(fn ($passkey) => [
                         'id' => $passkey->id,

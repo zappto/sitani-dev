@@ -126,6 +126,19 @@ test('seller product forms expose active categories and current inactive categor
         );
 });
 
+test('seller product forms cap category options to one hundred', function () {
+    $seller = productSeller();
+    Category::factory()->count(105)->create();
+
+    $this->actingAs($seller)
+        ->get(route('seller.products.create'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('seller/products/create')
+            ->has('categories', 100),
+        );
+});
+
 test('product creation rejects invalid fields without persisting product or file', function (array $overrides, array $errorFields) {
     Storage::fake('public');
     $seller = productSeller();
