@@ -102,3 +102,22 @@ test('correct password must be provided to update password', function () {
         ->assertSessionHasErrors('current_password')
         ->assertRedirect(route('security.edit'));
 });
+
+test('password update rejects unknown fields without changing the password', function () {
+    $user = User::factory()->create();
+
+    $response = $this
+        ->actingAs($user)
+        ->from(route('security.edit'))
+        ->put(route('user-password.update'), [
+            'current_password' => 'password',
+            'password' => 'new-password',
+            'password_confirmation' => 'new-password',
+            'role' => 'admin',
+        ]);
+
+    $response
+        ->assertSessionHasErrors('role')
+        ->assertRedirect(route('security.edit'));
+    expect(Hash::check('password', $user->refresh()->password))->toBeTrue();
+});
