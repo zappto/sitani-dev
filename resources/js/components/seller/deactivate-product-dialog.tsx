@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Button } from '@/components/ui/button';
 import {
     Sheet,
@@ -23,7 +24,7 @@ export function DeactivateProductDialog({
     isProcessing,
     onOpenChange,
     onConfirm,
-}: DeactivateProductDialogProps) {
+}: DeactivateProductDialogProps): ReactElement {
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
             <SheetContent

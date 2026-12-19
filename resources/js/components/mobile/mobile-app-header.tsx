@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
@@ -11,7 +12,7 @@ type Props = {
     onOpenAccount: () => void;
 };
 
-export function MobileAppHeader({ title, onOpenAccount }: Props) {
+export function MobileAppHeader({ title, onOpenAccount }: Props): ReactElement {
     const { auth } = usePage<{ auth: Auth }>().props;
     const getInitials = useInitials();
 

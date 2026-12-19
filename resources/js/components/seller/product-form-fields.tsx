@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import InputError from '@/components/input-error';
 import { LocationPicker } from '@/components/location/location-picker';
 import { Input } from '@/components/ui/input';
@@ -335,7 +336,7 @@ function ProductLocationField({
     );
 }
 
-export function ProductFormFields(props: ProductFormFieldsProps) {
+export function ProductFormFields(props: ProductFormFieldsProps): ReactElement {
     const { defaultValues, categories, errors } = props;
 
     return (

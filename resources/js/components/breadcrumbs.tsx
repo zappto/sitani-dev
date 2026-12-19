@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Link } from '@inertiajs/react';
 import { Fragment } from 'react';
 import {
@@ -14,7 +15,7 @@ export function Breadcrumbs({
     breadcrumbs,
 }: {
     breadcrumbs: BreadcrumbItemType[];
-}) {
+}): ReactElement {
     return (
         <>
             {breadcrumbs.length > 0 && (

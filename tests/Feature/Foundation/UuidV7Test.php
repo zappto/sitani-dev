@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\Order;
 use App\Models\Passkey;
 use App\Models\Product;

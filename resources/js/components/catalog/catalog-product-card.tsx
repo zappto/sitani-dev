@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Link } from '@inertiajs/react';
 import { Badge } from '@/components/ui/badge';
 import { formatRupiah } from '@/lib/currency';
@@ -41,7 +42,7 @@ function ProductImage({
     );
 }
 
-export function CatalogProductCard({ product, isFirst }: Props) {
+export function CatalogProductCard({ product, isFirst }: Props): ReactElement {
     const stockLabel = product.is_orderable
         ? `Stok ${String(product.stock)} ${product.unit}`
         : 'Stok habis';

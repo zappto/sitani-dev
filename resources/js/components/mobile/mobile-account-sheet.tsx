@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Link, router, usePage } from '@inertiajs/react';
 import type { InertiaLinkProps } from '@inertiajs/react';
 import {
@@ -117,7 +118,9 @@ function AccountMenu({
     );
 }
 
-export function MobileAccountSheet(props: AccountSheetProps) {
+export function MobileAccountSheet(
+    props: AccountSheetProps,
+): ReactElement | null {
     const { auth } = usePage<{ auth: Auth }>().props;
 
     if (!auth.user) {

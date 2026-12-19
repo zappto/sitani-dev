@@ -1,7 +1,8 @@
+import type { ReactElement } from 'react';
 import { ScanLine } from 'lucide-react';
 import { Spinner } from '@/components/ui/spinner';
 
-export function GridScanIcon() {
+export function GridScanIcon(): ReactElement {
     return (
         <div className="mb-3 rounded-full border border-border bg-card p-0.5 shadow-sm">
             <div className="relative overflow-hidden rounded-full border border-border bg-muted p-2.5">
@@ -33,7 +34,7 @@ export function QrCodePreview({
 }: {
     qrCodeSvg: string | null;
     isDark: boolean;
-}) {
+}): ReactElement {
     return (
         <div className="mx-auto flex max-w-md overflow-hidden">
             <div className="mx-auto aspect-square w-64 rounded-lg border border-border">

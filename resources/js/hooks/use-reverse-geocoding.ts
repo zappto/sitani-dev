@@ -57,7 +57,12 @@ async function requestReverse(
     }
 }
 
-export function useReverseGeocoding() {
+export function useReverseGeocoding(): {
+    state: AddressLookupState;
+    lookup: (latitude: number, longitude: number) => Promise<string | null>;
+    cancel: () => void;
+    markSuccess: () => void;
+} {
     const [state, setState] = useState<AddressLookupState>(IDLE_STATE);
     const abortRef = useRef<AbortController | null>(null);
 
