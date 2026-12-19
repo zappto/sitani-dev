@@ -1,4 +1,4 @@
-import { Form, Head, Link, usePage } from '@inertiajs/react';
+import { Form, Head, Link } from '@inertiajs/react';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
@@ -9,10 +9,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/profile';
 import { send } from '@/routes/verification';
-import type { Auth } from '@/types';
+import type { ProfileUser } from '@/types';
 
 type PageProps = {
-    auth: Auth;
+    profile: ProfileUser;
+    mustVerifyEmail: boolean;
+    status?: string;
 };
 
 type ProfileInputProps = {
@@ -117,7 +119,7 @@ function ProfileEmailVerificationNotice({
 }
 
 type ProfileFieldsProps = {
-    user: NonNullable<Auth['user']>;
+    user: ProfileUser;
     errors: Record<string, string | undefined>;
     mustVerifyEmail: boolean;
     status: string | undefined;
@@ -190,19 +192,10 @@ function ProfileFields({
 }
 
 export default function Profile({
+    profile,
     mustVerifyEmail,
     status,
-}: {
-    mustVerifyEmail: boolean;
-    status?: string;
-}) {
-    const { auth } = usePage<PageProps>().props;
-    const user = auth.user;
-
-    if (user === null) {
-        return null;
-    }
-
+}: PageProps) {
     return (
         <>
             <Head title="Profile settings" />
@@ -226,7 +219,7 @@ export default function Profile({
                     {({ processing, errors }) => (
                         <>
                             <ProfileFields
-                                user={user}
+                                user={profile}
                                 errors={errors}
                                 mustVerifyEmail={mustVerifyEmail}
                                 status={status}

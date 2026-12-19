@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -38,12 +39,18 @@ class HandleInertiaRequests extends Middleware
     public function share(Request $request): array
     {
         $user = $request->user();
+        $authUser = $user instanceof User
+            ? [
+                'name' => $user->name,
+                'email' => $user->email,
+            ]
+            : null;
 
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $user,
+                'user' => $authUser,
                 'isSeller' => $user?->isSeller() ?? false,
                 'isAdmin' => $user?->isAdmin() ?? false,
             ],

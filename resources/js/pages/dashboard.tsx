@@ -89,7 +89,7 @@ export default function Dashboard() {
         return null;
     }
 
-    const isAdmin = user.role === 'admin';
+    const isAdmin = auth.isAdmin;
 
     return (
         <>
