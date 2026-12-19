@@ -1,33 +1,40 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Actions\Fortify;
 
 use App\Concerns\PasswordValidationRules;
 use App\Concerns\ProfileValidationRules;
+use App\Concerns\ValidatesFortifyInput;
+use App\Data\NewUserData;
 use App\Models\User;
-use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 class CreateNewUser implements CreatesNewUsers
 {
-    use PasswordValidationRules, ProfileValidationRules;
+    use PasswordValidationRules, ProfileValidationRules, ValidatesFortifyInput;
 
     /**
-     * Validate and create a newly registered user.
-     *
-     * @param  array<string, string>  $input
+     * @param  array<string, mixed>  $input
      */
+    #[\Override]
     public function create(array $input): User
     {
-        Validator::make($input, [
+        $validated = $this->validateFortifyInput($input, [
             ...$this->profileRules(),
             'password' => $this->passwordRules(),
-        ])->validate();
+        ], ['remember']);
+        $data = new NewUserData(
+            name: trim((string) $validated['name']),
+            email: trim((string) $validated['email']),
+            password: (string) $validated['password'],
+        );
 
         return User::create([
-            'name' => $input['name'],
-            'email' => $input['email'],
-            'password' => $input['password'],
+            'name' => $data->name,
+            'email' => $data->email,
+            'password' => $data->password,
         ]);
     }
 }

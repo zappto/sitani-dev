@@ -2,7 +2,9 @@
 
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
 use Laravel\Fortify\Features;
 
 beforeEach(function () {
@@ -75,4 +77,20 @@ test('password cannot be reset with invalid token', function () {
     ]);
 
     $response->assertSessionHasErrors('email');
+});
+
+test('password reset rejects unknown fields without changing the password', function () {
+    $user = User::factory()->create();
+    $token = Password::broker()->createToken($user);
+
+    $response = $this->post(route('password.update'), [
+        'token' => $token,
+        'email' => $user->email,
+        'password' => 'new-password',
+        'password_confirmation' => 'new-password',
+        'role' => 'admin',
+    ]);
+
+    $response->assertSessionHasErrors('role');
+    expect(Hash::check('password', $user->refresh()->password))->toBeTrue();
 });

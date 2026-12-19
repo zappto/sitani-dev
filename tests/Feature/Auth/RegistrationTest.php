@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\User;
 use Laravel\Fortify\Features;
 
 beforeEach(function () {
@@ -22,4 +23,18 @@ test('new users can register', function () {
 
     $this->assertAuthenticated();
     $response->assertRedirect(route('dashboard', absolute: false));
+});
+
+test('registration rejects unknown fields without creating a user', function () {
+    $response = $this->post(route('register.store'), [
+        'name' => 'Unknown Field User',
+        'email' => 'unknown-field@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+        'role' => 'admin',
+    ]);
+
+    $response->assertSessionHasErrors('role');
+    $this->assertGuest();
+    expect(User::where('email', 'unknown-field@example.com')->exists())->toBeFalse();
 });

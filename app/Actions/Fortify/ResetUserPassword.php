@@ -1,29 +1,31 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Actions\Fortify;
 
+use App\Actions\Security\UpdatePassword;
 use App\Concerns\PasswordValidationRules;
+use App\Concerns\ValidatesFortifyInput;
 use App\Models\User;
-use Illuminate\Support\Facades\Validator;
 use Laravel\Fortify\Contracts\ResetsUserPasswords;
 
 class ResetUserPassword implements ResetsUserPasswords
 {
-    use PasswordValidationRules;
+    use PasswordValidationRules, ValidatesFortifyInput;
+
+    public function __construct(
+        private readonly UpdatePassword $updatePassword,
+    ) {}
 
     /**
-     * Validate and reset the user's forgotten password.
-     *
-     * @param  array<string, string>  $input
+     * @param  array<string, mixed>  $input
      */
     public function reset(User $user, array $input): void
     {
-        Validator::make($input, [
+        $validated = $this->validateFortifyInput($input, [
             'password' => $this->passwordRules(),
-        ])->validate();
-
-        $user->forceFill([
-            'password' => $input['password'],
-        ])->save();
+        ], ['email', 'token']);
+        $this->updatePassword->handle($user, (string) $validated['password']);
     }
 }
