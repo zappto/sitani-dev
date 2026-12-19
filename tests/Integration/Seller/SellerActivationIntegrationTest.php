@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use App\Actions\Seller\ActivateSeller;
+use App\Data\SellerProfileData;
 use App\Enums\SellerStatus;
 use App\Enums\UserRole;
 use App\Enums\UserStatus;
@@ -123,6 +125,56 @@ test('repeat activation does not duplicate or modify an existing seller profile'
     expect(SellerProfile::query()->where('user_id', $user->id)->count())->toBe(1)
         ->and($profile->refresh()->seller_name)->toBe('Nama Awal')
         ->and($profile->status)->toBe(SellerStatus::Active);
+});
+
+test('activation action is idempotent for concurrent requests on the same user', function () {
+    $user = User::factory()->create();
+    $action = app(ActivateSeller::class);
+
+    $first = $action->handle($user, SellerProfileData::fromValidated([
+        'seller_name' => 'Kelompok Tani Pertama',
+        'description' => 'Sayuran segar',
+        'contact' => '081234567890',
+        'location' => 'Semarang',
+        'latitude' => '-6.9932',
+        'longitude' => '110.4203',
+    ]));
+
+    $second = $action->handle($user, SellerProfileData::fromValidated([
+        'seller_name' => 'Kelompok Tani Kedua',
+        'description' => 'Buah segar',
+        'contact' => '089999999999',
+        'location' => 'Kudus',
+        'latitude' => '-6.8048',
+        'longitude' => '110.8405',
+    ]));
+
+    expect($second->is($first))->toBeTrue()
+        ->and($second->seller_name)->toBe('Kelompok Tani Pertama')
+        ->and($second->contact)->toBe('081234567890')
+        ->and(SellerProfile::query()->where('user_id', $user->id)->count())->toBe(1);
+});
+
+test('activation action leaves an existing suspended profile unchanged', function () {
+    $user = User::factory()->create();
+    $profile = SellerProfile::factory()->suspended()->create([
+        'user_id' => $user->id,
+        'seller_name' => 'Seller Ditangguhkan',
+    ]);
+
+    $result = app(ActivateSeller::class)->handle($user, SellerProfileData::fromValidated([
+        'seller_name' => 'Coba Aktif Lagi',
+        'description' => 'Deskripsi baru',
+        'contact' => '089999999999',
+        'location' => 'Kudus',
+        'latitude' => '-6.8048',
+        'longitude' => '110.8405',
+    ]));
+
+    expect($result->is($profile))->toBeTrue()
+        ->and($result->refresh()->status)->toBe(SellerStatus::Suspended)
+        ->and($result->seller_name)->toBe('Seller Ditangguhkan')
+        ->and(SellerProfile::query()->where('user_id', $user->id)->count())->toBe(1);
 });
 
 test('suspended sellers cannot reactivate themselves through the registration endpoint', function () {
