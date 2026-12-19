@@ -16,6 +16,8 @@ CONTACT="081234567890"
 LOCATION_LABEL="Semarang, Jawa Tengah, Indonesia"
 export AGENT_BROWSER_SESSION="${AGENT_BROWSER_SESSION:-ms04-e2e-${RUN_ID}}"
 
+source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/verify-email.sh"
+
 close_browser() {
     agent-browser close >/dev/null 2>&1 || true
 }
@@ -134,6 +136,7 @@ agent-browser fill "#password_confirmation" "${PASSWORD}" >/dev/null
 agent-browser click "[data-test=register-user-button]" >/dev/null
 agent-browser wait --url "**/email/verify" >/dev/null
 agent-browser wait --load networkidle >/dev/null
+verify_email "${EMAIL}"
 
 agent-browser network route "**/locations/search*" --body "{\"results\":[{\"label\":\"${LOCATION_LABEL}\",\"latitude\":-6.9932,\"longitude\":110.4203}]}" >/dev/null
 
@@ -253,7 +256,7 @@ agent-browser wait --load networkidle >/dev/null
 agent-browser fill "#email" "${EMAIL}" >/dev/null
 agent-browser fill "#password" "${PASSWORD}" >/dev/null
 agent-browser click "[data-test=login-button]" >/dev/null
-agent-browser wait --url "**/email/verify" >/dev/null
+agent-browser wait --url "**/dashboard" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 
 agent-browser open "${DETAIL_URL}" >/dev/null

@@ -8,7 +8,7 @@ use App\Http\Controllers\Seller\SellerProfileController;
 use App\Http\Controllers\Seller\SellerRegistrationController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('seller/register', [SellerRegistrationController::class, 'create'])
         ->name('seller.register');
     Route::post('seller/register', [SellerRegistrationController::class, 'store'])
@@ -21,7 +21,7 @@ Route::middleware('auth')->group(function () {
         ->name('seller.profile.update');
 });
 
-Route::middleware(['auth', 'seller'])->prefix('seller/products')->name('seller.products.')->group(function () {
+Route::middleware(['auth', 'verified', 'seller'])->prefix('seller/products')->name('seller.products.')->group(function () {
     Route::get('/', [ProductController::class, 'index'])->name('index');
     Route::get('create', [ProductController::class, 'create'])->name('create');
     Route::post('/', [ProductController::class, 'store'])->middleware('throttle:30,1')->name('store');
