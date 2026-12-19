@@ -1,0 +1,17 @@
+{
+    "minTokens": 50,
+    "minLines": 5,
+    "mode": "mild",
+    "ignore": [
+        "**/node_modules/**",
+        "**/vendor/**",
+        "**/public/**",
+        "**/storage/**",
+        "**/bootstrap/**",
+        "**/resources/js/actions/**",
+        "**/resources/js/routes/**",
+        "**/resources/js/wayfinder/**",
+        "**/resources/js/components/ui/**"
+    ],
+    "reporters": ["console"]
+}
