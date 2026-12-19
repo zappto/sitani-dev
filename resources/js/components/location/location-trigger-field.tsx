@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { MapPin } from 'lucide-react';
 import InputError from '@/components/input-error';
 import { cn } from '@/lib/utils';
@@ -32,7 +33,7 @@ export function LocationTriggerField({
     valueId,
     onOpen,
     onClear,
-}: LocationTriggerFieldProps) {
+}: LocationTriggerFieldProps): ReactElement {
     const hasAddress = value.trim() !== '';
 
     return (

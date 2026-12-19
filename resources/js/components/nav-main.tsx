@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Link } from '@inertiajs/react';
 import {
     SidebarGroup,
@@ -9,7 +10,7 @@ import {
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import type { NavItem } from '@/types';
 
-export function NavMain({ items }: { items: NavItem[] }) {
+export function NavMain({ items }: { items: NavItem[] }): ReactElement {
     const { isCurrentUrl } = useCurrentUrl();
 
     return (

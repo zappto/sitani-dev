@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useState } from 'react';
 import { LocationSheet } from '@/components/location/location-sheet';
 import { LocationTriggerField } from '@/components/location/location-trigger-field';
@@ -63,7 +64,7 @@ export function LocationPicker({
     addressHint,
     defaultValues,
     errors,
-}: LocationPickerProps) {
+}: LocationPickerProps): ReactElement {
     const [values, setValues] = useState<LocationFormValues>(() =>
         toFormValues(defaultValues),
     );

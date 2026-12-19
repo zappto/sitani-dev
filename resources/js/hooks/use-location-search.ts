@@ -36,7 +36,12 @@ async function requestSearch(
 export function useLocationSearch(
     bias: CoordinateBias | null,
     initialQuery: string,
-) {
+): {
+    query: string;
+    state: LocationSearchState;
+    updateQuery: (value: string) => void;
+    setExternalValue: (label: string) => void;
+} {
     const [query, setQuery] = useState(initialQuery);
     const [state, setState] = useState<LocationSearchState>(IDLE_STATE);
     const abortRef = useRef<AbortController | null>(null);

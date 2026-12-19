@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { LocationMap } from '@/components/location/location-map';
 import type { MapViewport } from '@/components/ui/map';
 import type { AddressLookupState } from '@/hooks/use-reverse-geocoding';
@@ -18,7 +19,7 @@ export function LocationMapSection({
     addressLookup,
     onViewportChange,
     onSelect,
-}: LocationMapSectionProps) {
+}: LocationMapSectionProps): ReactElement {
     return (
         <div className="space-y-2">
             <p className="text-sm text-muted-foreground">

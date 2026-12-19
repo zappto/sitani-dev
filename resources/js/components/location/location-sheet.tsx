@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useState } from 'react';
 import type { ChangeEvent } from 'react';
 import InputError from '@/components/input-error';
@@ -288,7 +289,7 @@ export function LocationSheet({
     onOpenChange,
     defaultValues,
     onConfirm,
-}: LocationSheetProps) {
+}: LocationSheetProps): ReactElement {
     return (
         <Sheet open={open} onOpenChange={onOpenChange}>
             <SheetContent

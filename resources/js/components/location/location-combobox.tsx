@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useState } from 'react';
 import type {
     Dispatch,
@@ -258,7 +259,7 @@ export function LocationCombobox({
     state,
     onChange,
     onSelect,
-}: LocationComboboxProps) {
+}: LocationComboboxProps): ReactElement {
     const [isOpen, setIsOpen] = useState(false);
     const [activeIndex, setActiveIndex] = useState(-1);
     const results = state.status === 'success' ? state.results : [];

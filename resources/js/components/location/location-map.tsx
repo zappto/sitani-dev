@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useCallback, useEffect, useEffectEvent, useState } from 'react';
 import {
     Map,
@@ -22,7 +23,7 @@ export function LocationMap({
     viewport,
     onViewportChange,
     onSelect,
-}: LocationMapProps) {
+}: LocationMapProps): ReactElement {
     const [map, setMap] = useState<MapLibreMap | null>(null);
     const mapRef = useCallback((instance: MapLibreMap | null) => {
         setMap(instance);

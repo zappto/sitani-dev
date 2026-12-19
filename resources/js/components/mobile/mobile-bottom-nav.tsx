@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import { User } from 'lucide-react';
 import { useCurrentUrl } from '@/hooks/use-current-url';
@@ -9,7 +10,7 @@ type Props = {
     onOpenAccount: () => void;
 };
 
-export function MobileBottomNav({ onOpenAccount }: Props) {
+export function MobileBottomNav({ onOpenAccount }: Props): ReactElement | null {
     const { auth } = usePage<{ auth: Auth }>().props;
     const { isCurrentOrParentUrl, currentUrl } = useCurrentUrl();
 

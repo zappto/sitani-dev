@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Link, router } from '@inertiajs/react';
 import { LogOut, Settings } from 'lucide-react';
 import {
@@ -16,7 +17,7 @@ type Props = {
     user: User;
 };
 
-export function UserMenuContent({ user }: Props) {
+export function UserMenuContent({ user }: Props): ReactElement {
     const cleanup = useMobileNavigation();
 
     const handleLogout = () => {

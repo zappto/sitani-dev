@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import InputError from '@/components/input-error';
 import { LocationPicker } from '@/components/location/location-picker';
 import { Input } from '@/components/ui/input';
@@ -132,7 +133,7 @@ type SellerProfileFieldsProps = {
 export function SellerProfileFields({
     defaultValues,
     errors,
-}: SellerProfileFieldsProps) {
+}: SellerProfileFieldsProps): ReactElement {
     return (
         <>
             <SellerTextField

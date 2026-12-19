@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { Link, usePage } from '@inertiajs/react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
@@ -15,7 +16,7 @@ import { primaryNavigationItems } from '@/lib/app-navigation';
 import { dashboard } from '@/routes';
 import type { Auth } from '@/types';
 
-export function AppSidebar() {
+export function AppSidebar(): ReactElement {
     const { auth } = usePage<{ auth: Auth }>().props;
 
     return (

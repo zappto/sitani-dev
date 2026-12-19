@@ -21,24 +21,18 @@ final readonly class UpdateProfileData
     public static function fromValidated(array $validated): self
     {
         return new self(
-            name: trim((string) $validated['name']),
-            email: strtolower(trim((string) $validated['email'])),
-            phone: self::optionalString($validated['phone'] ?? null),
-            address: self::optionalString($validated['address'] ?? null),
+            name: (string) $validated['name'],
+            email: (string) $validated['email'],
+            phone: self::nullableString($validated['phone'] ?? null),
+            address: self::nullableString($validated['address'] ?? null),
             latitude: self::optionalFloat($validated['latitude'] ?? null),
             longitude: self::optionalFloat($validated['longitude'] ?? null),
         );
     }
 
-    private static function optionalString(mixed $value): ?string
+    private static function nullableString(mixed $value): ?string
     {
-        if ($value === null) {
-            return null;
-        }
-
-        $trimmed = trim((string) $value);
-
-        return $trimmed === '' ? null : $trimmed;
+        return is_string($value) && $value !== '' ? $value : null;
     }
 
     private static function optionalFloat(mixed $value): ?float

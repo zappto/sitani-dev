@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use App\Models\User;
 
 test('profile page is displayed', function () {
@@ -54,6 +56,29 @@ test('email is stored in lowercase so the user can still log in', function () {
     ]);
 
     $this->assertAuthenticatedAs($user);
+});
+
+test('profile input normalization stays at the request boundary', function () {
+    config(['fortify.lowercase_usernames' => false]);
+
+    $user = User::factory()->create(['email' => 'case@example.com']);
+
+    $this
+        ->actingAs($user)
+        ->patch(route('profile.update'), [
+            'name' => '  Test User  ',
+            'email' => '  Case@Example.com  ',
+            'phone' => ' 081234567890 ',
+            'address' => '  Semarang  ',
+        ])
+        ->assertSessionHasNoErrors();
+
+    $user->refresh();
+
+    expect($user->name)->toBe('Test User')
+        ->and($user->email)->toBe('Case@Example.com')
+        ->and($user->phone)->toBe('081234567890')
+        ->and($user->address)->toBe('Semarang');
 });
 
 test('email must be unique regardless of case', function () {

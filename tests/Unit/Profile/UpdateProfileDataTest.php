@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 use App\Data\UpdateProfileData;
 
-test('parses and normalizes validated profile data', function () {
+test('maps validated profile data', function () {
     $data = UpdateProfileData::fromValidated([
-        'name' => '  Siti Aminah  ',
-        'email' => '  SITI@Example.com ',
-        'phone' => ' 081234567890 ',
-        'address' => '  Semarang ',
+        'name' => 'Siti Aminah',
+        'email' => 'siti@example.com',
+        'phone' => '081234567890',
+        'address' => 'Semarang',
         'latitude' => '-6.9932',
         'longitude' => '110.4203',
     ]);
@@ -22,11 +22,11 @@ test('parses and normalizes validated profile data', function () {
         ->and($data->longitude)->toBe(110.4203);
 });
 
-test('converts blank optional profile values to null', function () {
+test('maps blank optional profile values to null', function () {
     $data = UpdateProfileData::fromValidated([
         'name' => 'Siti',
         'email' => 'siti@example.com',
-        'phone' => '   ',
+        'phone' => '',
         'address' => null,
         'latitude' => null,
         'longitude' => '',
