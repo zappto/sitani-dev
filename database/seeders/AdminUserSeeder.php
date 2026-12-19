@@ -11,6 +11,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class AdminUserSeeder extends Seeder
 {
@@ -22,11 +23,11 @@ class AdminUserSeeder extends Seeder
             : 'admin@sitani.test';
 
         $password = config('admin.password');
-        $generatedPassword = null;
 
         if (! is_string($password) || $password === '') {
-            $password = Str::password(16);
-            $generatedPassword = $password;
+            throw new RuntimeException(
+                'ADMIN_PASSWORD wajib diisi untuk membuat akun admin.',
+            );
         }
 
         $name = config('admin.name');
@@ -38,11 +39,6 @@ class AdminUserSeeder extends Seeder
         $user->email_verified_at ??= Carbon::now();
         $user->save();
 
-        if ($generatedPassword !== null) {
-            $this->command?->info("Akun admin dibuat atau diperbarui: {$email}");
-            $this->command?->warn("Kata sandi sementara: {$generatedPassword}");
-        } else {
-            $this->command?->info("Akun admin siap digunakan: {$email}");
-        }
+        $this->command?->info("Akun admin siap digunakan: {$email}");
     }
 }

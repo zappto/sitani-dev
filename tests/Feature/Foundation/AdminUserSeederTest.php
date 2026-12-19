@@ -4,7 +4,9 @@ use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Models\User;
 use Database\Seeders\AdminUserSeeder;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
+use RuntimeException;
 
 test('admin seeder creates an admin from configured credentials', function () {
     config()->set('admin.name', 'Admin SITANI');
@@ -27,18 +29,33 @@ test('admin seeder creates an admin from configured credentials', function () {
         ->and(Hash::check('secret-password', $admin->password))->toBeTrue();
 });
 
-test('admin seeder creates an admin with generated password when credentials are not configured', function () {
+test('admin seeder requires a configured password', function () {
     config()->set('admin.name', null);
     config()->set('admin.email', null);
     config()->set('admin.password', null);
 
-    $this->seed(AdminUserSeeder::class);
+    expect(fn () => $this->seed(AdminUserSeeder::class))
+        ->toThrow(
+            RuntimeException::class,
+            'ADMIN_PASSWORD wajib diisi untuk membuat akun admin.',
+        );
 
-    $admin = User::query()->where('email', 'admin@sitani.test')->firstOrFail();
+    expect(
+        User::query()->where('email', 'admin@sitani.test')->exists(),
+    )->toBeFalse();
+});
 
-    expect($admin->name)->toBe('SITANI Admin')
-        ->and($admin->role)->toBe(UserRole::Admin)
-        ->and($admin->status)->toBe(UserStatus::Active)
-        ->and($admin->email_verified_at)->not->toBeNull()
-        ->and($admin->password)->not->toBe('');
+test('admin seeder does not print the configured password', function () {
+    config()->set('admin.name', 'Admin SITANI');
+    config()->set('admin.email', 'admin@example.com');
+    config()->set('admin.password', 'secret-password');
+
+    $exitCode = Artisan::call('db:seed', [
+        '--class' => AdminUserSeeder::class,
+        '--force' => true,
+    ]);
+    $output = Artisan::output();
+
+    expect($exitCode)->toBe(0)
+        ->and($output)->not->toContain('secret-password');
 });
