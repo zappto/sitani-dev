@@ -1,23 +1,19 @@
 export type User = {
-    id: string;
     name: string;
     email: string;
-    role: 'buyer' | 'admin';
-    status: 'active' | 'suspended';
+    avatar?: string;
+};
+
+export type ProfileUser = User & {
     phone: string | null;
     address: string | null;
     latitude: string | null;
     longitude: string | null;
-    avatar?: string;
     email_verified_at: string | null;
-    two_factor_enabled?: boolean;
-    created_at: string;
-    updated_at: string;
-    [key: string]: unknown;
 };
 
 export type Auth = {
-    user: User;
+    user: User | null;
     isSeller: boolean;
     isAdmin: boolean;
 };

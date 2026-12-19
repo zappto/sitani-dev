@@ -22,10 +22,21 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): Response
     {
-        Gate::authorize('view', $request->user());
+        $user = $request->user();
+        Gate::authorize('view', $user);
+        $user->refresh();
 
         return Inertia::render('settings/profile', [
-            'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
+            'profile' => [
+                'name' => $user->name,
+                'email' => $user->email,
+                'phone' => $user->phone,
+                'address' => $user->address,
+                'latitude' => $user->latitude,
+                'longitude' => $user->longitude,
+                'email_verified_at' => $user->email_verified_at?->toISOString(),
+            ],
+            'mustVerifyEmail' => $user instanceof MustVerifyEmail,
             'status' => $request->session()->get('status'),
         ]);
     }

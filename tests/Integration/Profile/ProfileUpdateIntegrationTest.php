@@ -46,10 +46,17 @@ test('profile page exposes saved contact and location values', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('settings/profile')
-            ->where('auth.user.phone', '081234567890')
-            ->where('auth.user.address', 'Semarang')
-            ->where('auth.user.latitude', '-6.9932000')
-            ->where('auth.user.longitude', '110.4203000'),
+            ->where('profile.name', $user->name)
+            ->where('profile.email', $user->email)
+            ->where('profile.phone', '081234567890')
+            ->where('profile.address', 'Semarang')
+            ->where('profile.latitude', '-6.9932000')
+            ->where('profile.longitude', '110.4203000')
+            ->missing('auth.user.phone')
+            ->missing('auth.user.address')
+            ->missing('auth.user.latitude')
+            ->missing('auth.user.longitude')
+            ->missing('auth.user.email_verified_at'),
         );
 });
 
