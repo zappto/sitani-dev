@@ -20,6 +20,7 @@ class PublicSellerController extends Controller
         abort_unless($sellerProfile->isActive() && $sellerProfile->user->isActive(), 404);
 
         $products = $sellerProfile->products()
+            ->select(['id', 'name', 'price', 'unit', 'stock', 'image'])
             ->where('status', ProductStatus::Active)
             ->latest()
             ->paginate(12)

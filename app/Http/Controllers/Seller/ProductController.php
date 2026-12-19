@@ -27,13 +27,25 @@ use LogicException;
 
 class ProductController extends Controller
 {
+    private const int CATEGORY_OPTIONS_LIMIT = 100;
+
     public function index(Request $request): Response
     {
         Gate::authorize('seller');
 
         $products = $request->user()
             ->products()
-            ->with('category')
+            ->select([
+                'id',
+                'category_id',
+                'name',
+                'price',
+                'unit',
+                'stock',
+                'image',
+                'status',
+            ])
+            ->with('category:id,name')
             ->latest()
             ->paginate(12)
             ->withQueryString();
@@ -134,6 +146,7 @@ class ProductController extends Controller
                 }
             })
             ->orderBy('name')
+            ->limit(self::CATEGORY_OPTIONS_LIMIT)
             ->get(['id', 'name', 'status']);
 
         return CategoryOptionResource::collection($categories)->resolve($request);
