@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Enums\ProductStatus;
+use App\Enums\UserStatus;
 use App\Models\Product;
 use App\Models\SellerProfile;
 use App\Models\User;
@@ -76,6 +77,17 @@ test('suspended and unknown seller profiles are not public', function () {
 
     $this->get(route('sellers.show', $suspended))->assertNotFound();
     $this->get('/sellers/00000000-0000-7000-8000-000000000000')->assertNotFound();
+});
+
+test('suspended seller accounts are not public', function () {
+    $seller = User::factory()->create([
+        'status' => UserStatus::Suspended,
+    ]);
+    $profile = SellerProfile::factory()->create([
+        'user_id' => $seller->id,
+    ]);
+
+    $this->get(route('sellers.show', $profile))->assertNotFound();
 });
 
 test('seller public products are paginated by twelve', function () {
