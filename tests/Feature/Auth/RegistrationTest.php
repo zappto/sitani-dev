@@ -38,3 +38,18 @@ test('registration rejects unknown fields without creating a user', function () 
     $this->assertGuest();
     expect(User::where('email', 'unknown-field@example.com')->exists())->toBeFalse();
 });
+
+test('registration is throttled after repeated attempts from the same email and IP', function () {
+    $payload = [
+        'name' => 'Throttle User',
+        'email' => 'register-throttle@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+    ];
+
+    for ($attempt = 0; $attempt < 5; $attempt++) {
+        $this->post(route('register.store'), $payload);
+    }
+
+    $this->post(route('register.store'), $payload)->assertTooManyRequests();
+});

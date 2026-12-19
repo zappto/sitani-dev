@@ -98,5 +98,20 @@ class FortifyServiceProvider extends ServiceProvider
                 ($request->input('credential.id') ?: $request->session()->getId()).'|'.$request->ip(),
             );
         });
+
+        /**
+         * @return array<int, Limit>
+         */
+        $guestLimiter = static function (Request $request, string $usernameField): array {
+            $username = Str::transliterate(Str::lower((string) $request->input($usernameField)));
+
+            return [
+                Limit::perMinute(5)->by($username.'|'.$request->ip()),
+                Limit::perMinute(20)->by($request->ip()),
+            ];
+        };
+
+        RateLimiter::for('register', static fn (Request $request): array => $guestLimiter($request, Fortify::username()));
+        RateLimiter::for('password-reset', static fn (Request $request): array => $guestLimiter($request, Fortify::email()));
     }
 }
