@@ -12,6 +12,7 @@ use App\Policies\ProductPolicy;
 use App\Policies\SellerProfilePolicy;
 use App\Policies\UserPolicy;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Console\ServeCommand;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Request;
@@ -82,6 +83,7 @@ class AppServiceProvider extends ServiceProvider
     {
         Date::use(CarbonImmutable::class);
         FormRequest::failOnUnknownFields();
+        Model::shouldBeStrict(! app()->isProduction());
 
         DB::prohibitDestructiveCommands(
             app()->isProduction(),
