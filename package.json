@@ -12,8 +12,10 @@
         "lint": "eslint .",
         "format": "vp fmt --check",
         "format:fix": "vp fmt",
-        "check": "vp fmt --check && eslint .",
+        "check": "vp fmt --check && eslint . && bun run knip && bun run jscpd",
         "check:fix": "vp fmt && eslint . --fix",
+        "knip": "knip",
+        "jscpd": "jscpd app resources/js --config .jscpd.json --baseline .jscpd-baseline.json --fail-on-new-clones --new-only",
         "types:check": "tsc --noEmit",
         "test:e2e": "bash tests/E2E/ms-01-auth-profile.sh && bash tests/E2E/ms-02-seller-profile.sh && bash tests/E2E/ms-05-location-picker.sh && bash tests/E2E/ms-03-product-management.sh && bash tests/E2E/ms-04-catalog-discovery.sh && bash tests/E2E/ms-10-mobile-first.sh",
         "test:e2e:ms-01": "bash tests/E2E/ms-01-auth-profile.sh",
@@ -24,6 +26,7 @@
         "test:e2e:ms-04": "bash tests/E2E/ms-04-catalog-discovery.sh"
     },
     "dependencies": {
+        "@inertiajs/core": "^3.0.0",
         "@inertiajs/react": "^3.0.0",
         "@inertiajs/vite": "^3.0.0",
         "@laravel/passkeys": "^0.2.0",
@@ -46,7 +49,6 @@
         "@vitejs/plugin-react": "^6.2.0",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
-        "concurrently": "^10.0.3",
         "input-otp": "^1.4.2",
         "laravel-vite-plugin": "^3.0.0",
         "lucide-react": "^0.475.0",
@@ -67,6 +69,8 @@
         "@types/node": "^22.13.5",
         "eslint": "10.17.0",
         "eslint-plugin-react-hooks": "7.1.1",
+        "jscpd": "^5.4.4",
+        "knip": "^6.56.2",
         "oxc-transform-react": "^0.156.0",
         "typescript-eslint": "8.76.0",
         "vite-plus": "1.8.0"
