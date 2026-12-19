@@ -20,6 +20,9 @@ final class SellerProfileResource extends JsonResource
     {
         /** @var SellerProfile $seller */
         $seller = $this->resource;
+        $coordinates = $request->user()?->id === $seller->user_id
+            ? ['latitude' => $seller->latitude, 'longitude' => $seller->longitude]
+            : [];
 
         return [
             'id' => $seller->id,
@@ -27,8 +30,7 @@ final class SellerProfileResource extends JsonResource
             'description' => $seller->description,
             'contact' => $seller->contact,
             'location' => $seller->location,
-            'latitude' => $seller->latitude,
-            'longitude' => $seller->longitude,
+            ...$coordinates,
             'status' => $seller->status->value,
         ];
     }

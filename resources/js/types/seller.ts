@@ -14,6 +14,8 @@ export type SellerProfile = SellerProfileFieldValues & {
     status: SellerProfileStatus;
 };
 
+export type PublicSellerProfile = Omit<SellerProfile, 'latitude' | 'longitude'>;
+
 export type SellerProduct = {
     id: string;
     name: string;

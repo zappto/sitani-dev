@@ -68,6 +68,30 @@ test('password can be reset with valid token', function () {
     });
 });
 
+test('password reset invalidates sessions with the old password hash', function () {
+    $user = User::factory()->create();
+    $oldPasswordHash = $user->password;
+    $token = Password::broker()->createToken($user);
+
+    $this->post(route('password.update'), [
+        'token' => $token,
+        'email' => $user->email,
+        'password' => 'new-password',
+        'password_confirmation' => 'new-password',
+    ])
+        ->assertSessionHasNoErrors()
+        ->assertRedirect(route('login'));
+
+    $user->refresh();
+
+    $this->actingAs($user)
+        ->withSession(['password_hash_web' => $oldPasswordHash])
+        ->get(route('dashboard'))
+        ->assertRedirect(route('login'));
+
+    $this->assertGuest();
+});
+
 test('password cannot be reset with invalid token', function () {
     $user = User::factory()->create();
 

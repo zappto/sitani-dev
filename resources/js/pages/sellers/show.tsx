@@ -1,9 +1,13 @@
 import { Head, Link } from '@inertiajs/react';
 import { formatRupiah } from '@/lib/currency';
-import type { SellerProduct, SellerProfile, SellerProductsPage } from '@/types';
+import type {
+    PublicSellerProfile,
+    SellerProduct,
+    SellerProductsPage,
+} from '@/types';
 
 type Props = {
-    seller: SellerProfile;
+    seller: PublicSellerProfile;
     products: SellerProductsPage;
 };
 
@@ -44,7 +48,7 @@ function ProductItem({ product }: { product: SellerProduct }) {
     );
 }
 
-function SellerInformation({ seller }: { seller: SellerProfile }) {
+function SellerInformation({ seller }: { seller: PublicSellerProfile }) {
     return (
         <section className="min-w-0 space-y-3 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5">
             <h2 className="text-lg font-semibold tracking-tight">
