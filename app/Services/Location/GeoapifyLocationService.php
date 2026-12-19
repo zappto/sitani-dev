@@ -110,6 +110,7 @@ final class GeoapifyLocationService
         try {
             $response = Http::connectTimeout(3)
                 ->timeout(5)
+                ->withoutRedirecting()
                 ->acceptJson()
                 ->get(self::BASE_URL.$path, $params);
         } catch (ConnectionException) {

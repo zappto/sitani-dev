@@ -53,6 +53,8 @@ test('guests can view an active seller public profile and only active product da
             ->where('seller.contact', '081234567890')
             ->where('seller.location', 'Semarang')
             ->where('seller.status', 'active')
+            ->missing('seller.latitude')
+            ->missing('seller.longitude')
             ->missing('seller.user_id')
             ->missing('seller.email')
             ->missing('seller.private_phone')

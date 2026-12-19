@@ -234,6 +234,27 @@ test('upstream failures return generic service unavailable without leaking the a
         ->and($response->getContent())->not->toContain('api.geoapify.com');
 })->with(['connection', 'invalid json', 'http 500']);
 
+test('upstream redirects are not followed', function () {
+    Http::fake([
+        'https://api.geoapify.com/v1/geocode/autocomplete*' => Http::response('', 302, [
+            'Location' => 'https://redirected.example/location',
+        ]),
+        'https://redirected.example/*' => Http::response([
+            'features' => [geoapifyFeature('Redirected', -6.9932, 110.4203)],
+        ]),
+    ]);
+
+    $response = $this->actingAs(User::factory()->create())
+        ->getJson(route('locations.search', ['q' => 'Semarang']));
+
+    $response
+        ->assertStatus(503)
+        ->assertExactJson(['message' => 'Layanan pencarian lokasi sedang tidak tersedia.']);
+
+    Http::assertSentCount(1);
+    Http::assertNotSent(fn (ClientRequest $request): bool => str_contains($request->url(), 'redirected.example'));
+});
+
 test('location endpoints are throttled', function () {
     Http::fake([
         'https://api.geoapify.com/v1/geocode/reverse*' => Http::response(['features' => []]),

@@ -90,7 +90,9 @@ class FortifyServiceProvider extends ServiceProvider
         });
 
         RateLimiter::for('login', function (Request $request) {
-            $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
+            $username = $request->input(Fortify::username());
+            $normalized = is_string($username) ? Str::lower($username) : '';
+            $throttleKey = Str::transliterate($normalized.'|'.$request->ip());
 
             return Limit::perMinute(5)->by($throttleKey);
         });
@@ -105,10 +107,11 @@ class FortifyServiceProvider extends ServiceProvider
          * @return array<int, Limit>
          */
         $guestLimiter = static function (Request $request, string $usernameField): array {
-            $username = Str::transliterate(Str::lower((string) $request->input($usernameField)));
+            $username = $request->input($usernameField);
+            $normalized = is_string($username) ? Str::transliterate(Str::lower($username)) : '';
 
             return [
-                Limit::perMinute(5)->by($username.'|'.$request->ip()),
+                Limit::perMinute(5)->by($normalized.'|'.$request->ip()),
                 Limit::perMinute(20)->by($request->ip()),
             ];
         };
