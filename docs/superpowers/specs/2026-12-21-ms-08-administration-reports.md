@@ -1,6 +1,6 @@
 # Spec MS-08 - Administration & Reports
 
-Status: Rencana implementasi
+Status: Selesai diimplementasikan
 Milestone: MS-08 (Administration & Reports, P0/P1)
 Referensi PRD: FR-ADMIN-01, FR-ADMIN-02, FR-ADMIN-03, FR-ADMIN-04, FR-SELLER-01, FR-PROD-03, FR-PROD-05, NFR-SEC-01..07
 Referensi aturan: `AGENTS.md`, `docs/rules/laravel-rules.md`, `docs/rules/typescript-rules.md`, `docs/rules/react-rules.md`, `docs/design-tokens.md`
@@ -48,55 +48,55 @@ Definisi selesai:
 
 ## Keputusan Desain (MVP MS-08)
 
-| Keputusan | Nilai | Alasan |
-| --- | --- | --- |
-| Aksi status pengguna | Admin dapat mengubah `active <-> suspended` untuk akun selain dirinya. | Mengikuti usulan milestone; mencegah Admin mengunci diri sendiri. Admin lain tetap dapat ditangguhkan agar tidak ada akun yang kebal. |
-| Efek akun suspended | Perilaku MS-00/MS-01 tetap berlaku: `EnsureUserIsActive` mengakhiri sesi; produk Seller suspended tidak terlihat di katalog; route privat tertolak. | Reuse aturan yang sudah diuji; tidak ada logika duplikat. |
-| Aksi status Seller | Admin dapat mengubah `seller_profiles.status` `active <-> suspended`. Status akun user tidak berubah. | OQ-01 aktivasi otomatis dan OQ-10 tanpa verifikasi manual; suspend Seller adalah kewenangan Admin. |
-| Efek Seller suspended | `isSeller()` false; katalog/profil publik 404; penjual tidak dapat mengakses route produk/pesanan Seller; data produk/pesanan tetap tersimpan. | Scope dan gate existing sudah membaca `seller_profiles.status`. |
-| Moderasi produk | Takedown hanya mengubah produk `active -> inactive`; idempotent (produk sudah inactive tidak menghasilkan audit baru). Admin tidak mengaktifkan kembali produk. | Sesuai milestone "moderasi/takedown"; reaktivasi bukan wewenang yang diminta dan berisiko melawan kehendak Seller. |
-| Status produk | Nilai enum tetap `active`/`inactive`; label UI `Aktif`/`Nonaktif`. | Reuse `ProductStatus` dan semantik "hapus = nonaktifkan" MS-03. |
-| Target laporan | Laporan selalu terhadap produk; menyimpan snapshot `product_name` dan referensi produk nullable. | Sesuai FR-ADMIN-02 (produk dilaporkan) dan menjaga riwayat bila produk/akun dihapus. |
-| Pelapor | Pengguna terautentikasi dan terverifikasi yang bukan pemilik produk; produk harus tampil di katalog. Satu pengguna boleh mengirim lebih dari satu laporan selama lolos rate limit `throttle:global`. | Role matrix: Guest tidak dapat melapor, Buyer/Seller dapat melapor. Menolak self-report mencegah penyalahgunaan. |
-| Alasan laporan | Enum `ReportReason`: `not_as_described`, `prohibited`, `other` dengan label Indonesia. `details` opsional, string maksimal 500 karakter; spasi saja menjadi `null`. | Alasan umum untuk produk pertanian; detail memberi konteks tanpa field kondisional. |
-| Status laporan | Enum `ReportStatus`: `open`, `resolved`, `dismissed`. Hanya `open` yang dapat ditangani; target Admin `resolved` atau `dismissed`. | State machine sederhana; status terminal mencegah penanganan ganda. |
-| Penanganan laporan | `PATCH` menerima `status` target dan `admin_note` opsional maksimal 500 karakter; `handled_by` dan `handled_at` diisi server. | Memenuhi "status dan catatan penanganan" tanpa mewajibkan catatan. |
-| Audit | Tabel `audit_logs` mencatat `actor_id`, `action`, `subject_type`, `subject_id`, `metadata` JSON, timestamp. Dicatat hanya saat status benar-benar berubah dan di dalam `DB::transaction` + `lockForUpdate()` bersama perubahan target. | Memenuhi "setiap tindakan penting dapat dicatat" dan konsistensi transaksi. |
-| Isi metadata audit | Hanya status sebelum/sesudah, ID/ nama produk publik, dan ID subjek. Tidak memuat email, telepon, alamat, password, token, atau data pribadi lain. | Meminimalkan data sensitif (NFR-SEC-06) dan menjaga audit ringkas. |
-| Urutan daftar | Semua daftar Admin dipaginasi 15 item, diurutkan `created_at` terbaru lalu `id` menurun. | Konsisten dengan halaman existing dan mencegah memuat seluruh tabel. |
-| Query daftar | Endpoint daftar Admin menerima hanya `page` (integer 1..1000); query asing ditolak 422. | Validasi eksplisit dan mencegah parameter tak terduga. |
+| Keputusan             | Nilai                                                                                                                                                                                                                                  | Alasan                                                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Aksi status pengguna  | Admin dapat mengubah `active <-> suspended` untuk akun selain dirinya.                                                                                                                                                                 | Mengikuti usulan milestone; mencegah Admin mengunci diri sendiri. Admin lain tetap dapat ditangguhkan agar tidak ada akun yang kebal. |
+| Efek akun suspended   | Perilaku MS-00/MS-01 tetap berlaku: `EnsureUserIsActive` mengakhiri sesi; produk Seller suspended tidak terlihat di katalog; route privat tertolak.                                                                                    | Reuse aturan yang sudah diuji; tidak ada logika duplikat.                                                                             |
+| Aksi status Seller    | Admin dapat mengubah `seller_profiles.status` `active <-> suspended`. Status akun user tidak berubah.                                                                                                                                  | OQ-01 aktivasi otomatis dan OQ-10 tanpa verifikasi manual; suspend Seller adalah kewenangan Admin.                                    |
+| Efek Seller suspended | `isSeller()` false; katalog/profil publik 404; penjual tidak dapat mengakses route produk/pesanan Seller; data produk/pesanan tetap tersimpan.                                                                                         | Scope dan gate existing sudah membaca `seller_profiles.status`.                                                                       |
+| Moderasi produk       | Takedown hanya mengubah produk `active -> inactive`; idempotent (produk sudah inactive tidak menghasilkan audit baru). Admin tidak mengaktifkan kembali produk.                                                                        | Sesuai milestone "moderasi/takedown"; reaktivasi bukan wewenang yang diminta dan berisiko melawan kehendak Seller.                    |
+| Status produk         | Nilai enum tetap `active`/`inactive`; label UI `Aktif`/`Nonaktif`.                                                                                                                                                                     | Reuse `ProductStatus` dan semantik "hapus = nonaktifkan" MS-03.                                                                       |
+| Target laporan        | Laporan selalu terhadap produk; menyimpan snapshot `product_name` dan referensi produk nullable.                                                                                                                                       | Sesuai FR-ADMIN-02 (produk dilaporkan) dan menjaga riwayat bila produk/akun dihapus.                                                  |
+| Pelapor               | Pengguna terautentikasi dan terverifikasi yang bukan pemilik produk; produk harus tampil di katalog. Satu pengguna boleh mengirim lebih dari satu laporan selama lolos rate limit `throttle:global`.                                   | Role matrix: Guest tidak dapat melapor, Buyer/Seller dapat melapor. Menolak self-report mencegah penyalahgunaan.                      |
+| Alasan laporan        | Enum `ReportReason`: `not_as_described`, `prohibited`, `other` dengan label Indonesia. `details` opsional, string maksimal 500 karakter; spasi saja menjadi `null`.                                                                    | Alasan umum untuk produk pertanian; detail memberi konteks tanpa field kondisional.                                                   |
+| Status laporan        | Enum `ReportStatus`: `open`, `resolved`, `dismissed`. Hanya `open` yang dapat ditangani; target Admin `resolved` atau `dismissed`.                                                                                                     | State machine sederhana; status terminal mencegah penanganan ganda.                                                                   |
+| Penanganan laporan    | `PATCH` menerima `status` target dan `admin_note` opsional maksimal 500 karakter; `handled_by` dan `handled_at` diisi server.                                                                                                          | Memenuhi "status dan catatan penanganan" tanpa mewajibkan catatan.                                                                    |
+| Audit                 | Tabel `audit_logs` mencatat `actor_id`, `action`, `subject_type`, `subject_id`, `metadata` JSON, timestamp. Dicatat hanya saat status benar-benar berubah dan di dalam `DB::transaction` + `lockForUpdate()` bersama perubahan target. | Memenuhi "setiap tindakan penting dapat dicatat" dan konsistensi transaksi.                                                           |
+| Isi metadata audit    | Hanya status sebelum/sesudah, ID/ nama produk publik, dan ID subjek. Tidak memuat email, telepon, alamat, password, token, atau data pribadi lain.                                                                                     | Meminimalkan data sensitif (NFR-SEC-06) dan menjaga audit ringkas.                                                                    |
+| Urutan daftar         | Semua daftar Admin dipaginasi 15 item, diurutkan `created_at` terbaru lalu `id` menurun.                                                                                                                                               | Konsisten dengan halaman existing dan mencegah memuat seluruh tabel.                                                                  |
+| Query daftar          | Endpoint daftar Admin menerima hanya `page` (integer 1..1000); query asing ditolak 422.                                                                                                                                                | Validasi eksplisit dan mencegah parameter tak terduga.                                                                                |
 
 ## Data dan Kontrak
 
 ### Tabel `reports`
 
-| Field | Tipe | Aturan |
-| --- | --- | --- |
-| `id` | uuid primary | Dibuat server |
-| `reporter_id` | uuid FK `users.id` nullable | `nullOnDelete`; diisi dari user login |
-| `product_id` | uuid FK `products.id` nullable | `nullOnDelete`; diisi dari route binding produk |
-| `product_name` | string | Snapshot nama produk saat laporan dibuat; diisi server |
-| `reason` | string(32) | Backed enum `ReportReason` |
-| `details` | text nullable | Maksimal 500 karakter setelah trim; blank menjadi null |
-| `status` | string(16) | Backed enum `ReportStatus`, default `open` |
-| `admin_note` | text nullable | Maksimal 500 karakter setelah trim; blank menjadi null |
-| `handled_by` | uuid FK `users.id` nullable | `nullOnDelete`; diisi server |
-| `handled_at` | timestamp nullable | Diisi server |
-| `created_at`, `updated_at` | timestamp | Standar Eloquent |
+| Field                      | Tipe                           | Aturan                                                 |
+| -------------------------- | ------------------------------ | ------------------------------------------------------ |
+| `id`                       | uuid primary                   | Dibuat server                                          |
+| `reporter_id`              | uuid FK `users.id` nullable    | `nullOnDelete`; diisi dari user login                  |
+| `product_id`               | uuid FK `products.id` nullable | `nullOnDelete`; diisi dari route binding produk        |
+| `product_name`             | string                         | Snapshot nama produk saat laporan dibuat; diisi server |
+| `reason`                   | string(32)                     | Backed enum `ReportReason`                             |
+| `details`                  | text nullable                  | Maksimal 500 karakter setelah trim; blank menjadi null |
+| `status`                   | string(16)                     | Backed enum `ReportStatus`, default `open`             |
+| `admin_note`               | text nullable                  | Maksimal 500 karakter setelah trim; blank menjadi null |
+| `handled_by`               | uuid FK `users.id` nullable    | `nullOnDelete`; diisi server                           |
+| `handled_at`               | timestamp nullable             | Diisi server                                           |
+| `created_at`, `updated_at` | timestamp                      | Standar Eloquent                                       |
 
 Index: `reporter_id`, `product_id`, `status`, `handled_by`, `created_at`.
 
 ### Tabel `audit_logs`
 
-| Field | Tipe | Aturan |
-| --- | --- | --- |
-| `id` | uuid primary | Dibuat server |
-| `actor_id` | uuid FK `users.id` nullable | `nullOnDelete`; Admin pelaku |
-| `action` | string(40) | Backed enum `AuditAction` |
-| `subject_type` | string(32) | Backed enum `AuditSubject` |
-| `subject_id` | string(36) | UUID subjek |
-| `metadata` | json nullable | Hanya status/ID publik; tanpa data pribadi |
-| `created_at`, `updated_at` | timestamp | Standar Eloquent |
+| Field                      | Tipe                        | Aturan                                     |
+| -------------------------- | --------------------------- | ------------------------------------------ |
+| `id`                       | uuid primary                | Dibuat server                              |
+| `actor_id`                 | uuid FK `users.id` nullable | `nullOnDelete`; Admin pelaku               |
+| `action`                   | string(40)                  | Backed enum `AuditAction`                  |
+| `subject_type`             | string(32)                  | Backed enum `AuditSubject`                 |
+| `subject_id`               | string(36)                  | UUID subjek                                |
+| `metadata`                 | json nullable               | Hanya status/ID publik; tanpa data pribadi |
+| `created_at`, `updated_at` | timestamp                   | Standar Eloquent                           |
 
 Index: `actor_id`, `action`, `(subject_type, subject_id)`, `created_at`.
 
@@ -120,31 +120,31 @@ Index: `actor_id`, `action`, `(subject_type, subject_id)`, `created_at`.
 
 Semua route admin memakai middleware `['auth', 'verified', 'admin']`, prefix `/admin`, dan `Gate::authorize('admin')` di controller. Write memakai `throttle:global`.
 
-| Method | Path | Name | Body | Handler |
-| --- | --- | --- | --- | --- |
-| GET | `/admin` | `admin.dashboard` | - | `Admin\DashboardController@index` |
-| GET | `/admin/users` | `admin.users.index` | query `page` opsional | `Admin\UserController@index` |
-| GET | `/admin/users/{user}` | `admin.users.show` | - | `Admin\UserController@show` |
-| PATCH | `/admin/users/{user}/status` | `admin.users.update-status` | `status` required enum `UserStatus` | `Admin\UserController@updateStatus` |
-| GET | `/admin/sellers` | `admin.sellers.index` | query `page` opsional | `Admin\SellerController@index` |
-| PATCH | `/admin/sellers/{sellerProfile}/status` | `admin.sellers.update-status` | `status` required enum `SellerStatus` | `Admin\SellerController@updateStatus` |
-| GET | `/admin/products` | `admin.products.index` | query `page` opsional | `Admin\ProductController@index` |
-| PATCH | `/admin/products/{product}/takedown` | `admin.products.takedown` | tanpa body | `Admin\ProductController@takedown` |
-| GET | `/admin/reports` | `admin.reports.index` | query `page` opsional | `Admin\ReportController@index` |
-| GET | `/admin/reports/{report}` | `admin.reports.show` | - | `Admin\ReportController@show` |
-| PATCH | `/admin/reports/{report}` | `admin.reports.update` | `status` required `resolved`/`dismissed`; `admin_note` nullable string max 500 | `Admin\ReportController@update` |
-| GET | `/products/{product}/report` | `reports.create` | - | `ReportController@create` |
-| POST | `/products/{product}/report` | `reports.store` | `reason` required enum `ReportReason`; `details` nullable string max 500 | `ReportController@store` |
+| Method | Path                                    | Name                          | Body                                                                           | Handler                               |
+| ------ | --------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------ | ------------------------------------- |
+| GET    | `/admin`                                | `admin.dashboard`             | -                                                                              | `Admin\DashboardController@index`     |
+| GET    | `/admin/users`                          | `admin.users.index`           | query `page` opsional                                                          | `Admin\UserController@index`          |
+| GET    | `/admin/users/{user}`                   | `admin.users.show`            | -                                                                              | `Admin\UserController@show`           |
+| PATCH  | `/admin/users/{user}/status`            | `admin.users.update-status`   | `status` required enum `UserStatus`                                            | `Admin\UserController@updateStatus`   |
+| GET    | `/admin/sellers`                        | `admin.sellers.index`         | query `page` opsional                                                          | `Admin\SellerController@index`        |
+| PATCH  | `/admin/sellers/{sellerProfile}/status` | `admin.sellers.update-status` | `status` required enum `SellerStatus`                                          | `Admin\SellerController@updateStatus` |
+| GET    | `/admin/products`                       | `admin.products.index`        | query `page` opsional                                                          | `Admin\ProductController@index`       |
+| PATCH  | `/admin/products/{product}/takedown`    | `admin.products.takedown`     | tanpa body                                                                     | `Admin\ProductController@takedown`    |
+| GET    | `/admin/reports`                        | `admin.reports.index`         | query `page` opsional                                                          | `Admin\ReportController@index`        |
+| GET    | `/admin/reports/{report}`               | `admin.reports.show`          | -                                                                              | `Admin\ReportController@show`         |
+| PATCH  | `/admin/reports/{report}`               | `admin.reports.update`        | `status` required `resolved`/`dismissed`; `admin_note` nullable string max 500 | `Admin\ReportController@update`       |
+| GET    | `/products/{product}/report`            | `reports.create`              | -                                                                              | `ReportController@create`             |
+| POST   | `/products/{product}/report`            | `reports.store`               | `reason` required enum `ReportReason`; `details` nullable string max 500       | `ReportController@store`              |
 
 Route kategori existing `/admin/categories/*` tidak berubah.
 
 ### Props Inertia (Resource)
 
 - `admin/dashboard`: `summary: { users, active_sellers, active_products, open_reports }`. Nilai:
-  - `users`: total seluruh akun.
-  - `active_sellers`: SellerProfile `active` milik User `active`.
-  - `active_products`: produk yang lolos `visibleInCatalog()`.
-  - `open_reports`: laporan `open`.
+    - `users`: total seluruh akun.
+    - `active_sellers`: SellerProfile `active` milik User `active`.
+    - `active_products`: produk yang lolos `visibleInCatalog()`.
+    - `open_reports`: laporan `open`.
 - `admin/users/index`: `users` (paginator 15) tiap item `AdminUserSummary`: `id`, `name`, `email`, `role`, `role_label`, `status`, `status_label`, `created_at`.
 - `admin/users/show`: `user: AdminUserDetail` berisi field ringkasan + `phone`, `address`, `latitude`, `longitude`, `email_verified_at`, `seller: { id, seller_name, description, contact, location, status, status_label } | null`; prop terpisah `can_update_status: bool` (`Gate::allows('manageStatus', $user)`). Tidak pernah memuat password, 2FA, remember token, token passkey.
 - `admin/sellers/index`: `sellers` (paginator 15) tiap item `AdminSeller`: `id`, `user_id`, `seller_name`, `description`, `contact`, `location`, `status`, `status_label`, `created_at`, `user: { id, name, email, status, status_label }`.
@@ -175,7 +175,7 @@ Route kategori existing `/admin/categories/*` tidak berubah.
 - `admin/sellers/index`: baris `admin-seller-row`, badge `admin-seller-status`, tombol `admin-seller-status-button`, konfirmasi `confirm-seller-status-button`, empty state.
 - `admin/products/index`: baris `admin-product-row`, badge `admin-product-status`, nama Seller `admin-product-seller-name`, tombol `admin-product-takedown-button`, konfirmasi `confirm-product-takedown-button`, empty state.
 - `admin/reports/index`: baris `admin-report-row`, badge `admin-report-status`, tautan `admin-report-detail-link`, empty state.
-- `admin/reports/show`: wadah `admin-report-detail`, label alasan, detail, status, catatan; form penanganan (`admin-report-handling-form`, `admin-report-status`, `admin-report-note`, `submit-report-handling-button`).
+- `admin/reports/show`: wadah `admin-report-detail`, label alasan, detail, status, catatan; form penanganan (`admin-report-handling-form`, `admin-report-status-select`, `admin-report-note`, `submit-report-handling-button`).
 - `reports/create`: produk (`report-product-name`), select alasan (`report-reason`), textarea detail (`report-details`), tombol submit (`submit-report-button`), tautan kembali (`report-back-link`).
 - `products/show`: tautan `report-product-link` hanya muncul bila `product.can_report` true.
 - Navigasi: tautan Admin di sidebar (`nav-admin-dashboard`, `nav-admin-users`, `nav-admin-sellers`, `nav-admin-products`, `nav-admin-categories`, `nav-admin-reports`) dan di sheet akun mobile (`mobile-account-admin-*`).
@@ -196,12 +196,12 @@ Route kategori existing `/admin/categories/*` tidak berubah.
 
 ## Seam Pengujian
 
-| Seam | Jenis | Yang ditangkap | Yang tidak ditangkap |
-| --- | --- | --- | --- |
-| Enum laporan/status, DTO `ReportData`/`ReportHandlingData`, label status/role | Unit (Pest) | Label Indonesia, target status Admin, normalisasi trim/blank, parsing enum | Database, route, rendering |
-| Route dan Action Admin + laporan produk | Integration (Pest, PostgreSQL `sitani_test`) | Akses guest/buyer/seller/admin, validasi 422, field asing, pagination, transaksi status, audit, snapshot, filter, penanganan ganda, visibilitas katalog | Interaksi browser |
-| Perilaku MS-01..MS-07 terdampak | Regression (Pest) | Katalog/produk/pesanan/kategori/auth tetap; suspend Seller/akun berefek konsisten; `can_report` dan privasi | UI nyata |
-| Alur Admin dan pelaporan di browser | E2E (bash + agent-browser) | Dashboard, navigasi, suspend/aktifkan user, suspend/aktifkan Seller + produk hilang/kembali, takedown, lapor produk, tangani laporan, mobile 390px, no page error | Semua kombinasi input invalid dan screen reader nyata |
+| Seam                                                                          | Jenis                                        | Yang ditangkap                                                                                                                                                    | Yang tidak ditangkap                                  |
+| ----------------------------------------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Enum laporan/status, DTO `ReportData`/`ReportHandlingData`, label status/role | Unit (Pest)                                  | Label Indonesia, target status Admin, normalisasi trim/blank, parsing enum                                                                                        | Database, route, rendering                            |
+| Route dan Action Admin + laporan produk                                       | Integration (Pest, PostgreSQL `sitani_test`) | Akses guest/buyer/seller/admin, validasi 422, field asing, pagination, transaksi status, audit, snapshot, filter, penanganan ganda, visibilitas katalog           | Interaksi browser                                     |
+| Perilaku MS-01..MS-07 terdampak                                               | Regression (Pest)                            | Katalog/produk/pesanan/kategori/auth tetap; suspend Seller/akun berefek konsisten; `can_report` dan privasi                                                       | UI nyata                                              |
+| Alur Admin dan pelaporan di browser                                           | E2E (bash + agent-browser)                   | Dashboard, navigasi, suspend/aktifkan user, suspend/aktifkan Seller + produk hilang/kembali, takedown, lapor produk, tangani laporan, mobile 390px, no page error | Semua kombinasi input invalid dan screen reader nyata |
 
 Perintah verifikasi:
 
