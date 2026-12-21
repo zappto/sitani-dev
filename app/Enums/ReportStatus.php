@@ -32,17 +32,15 @@ enum ReportStatus: string
         return [self::Resolved, self::Dismissed];
     }
 
-    /**
-     * @return list<array{value: string, label: string}>
-     */
+    /** @return list<array{value: string, label: string}> */
     public static function options(): array
     {
-        return array_map(
-            static fn (self $status): array => [
-                'value' => $status->value,
-                'label' => $status->label(),
-            ],
-            self::cases(),
-        );
+        $result = [];
+
+        foreach (self::cases() as $status) {
+            $result[] = ['value' => $status->value, 'label' => $status->label()];
+        }
+
+        return $result;
     }
 }

@@ -5,23 +5,20 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Models\SellerProfile;
-use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
+use LogicException;
 
-/**
- * @mixin SellerProfile
- */
-final class AdminSellerResource extends JsonResource
+final class AdminSellerResource extends AdminResource
 {
-    /**
-     * @return array<string, mixed>
-     */
-    public function toArray(Request $request): array
+    /** @return array<string, mixed> */
+    protected function payload(Request $request): array
     {
-        /** @var SellerProfile $seller */
         $seller = $this->resource;
-        /** @var User $user */
+
+        if (! $seller instanceof SellerProfile) {
+            throw new LogicException('Admin seller resource requires a seller profile.');
+        }
+
         $user = $seller->user;
 
         return [

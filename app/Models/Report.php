@@ -6,11 +6,11 @@ namespace App\Models;
 
 use App\Enums\ReportReason;
 use App\Enums\ReportStatus;
+use Carbon\CarbonImmutable;
 use Database\Factories\ReportFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Carbon;
 
 /**
  * @property string $id
@@ -22,9 +22,9 @@ use Illuminate\Support\Carbon;
  * @property ReportStatus $status
  * @property string|null $admin_note
  * @property string|null $handled_by
- * @property Carbon|null $handled_at
- * @property Carbon|null $created_at
- * @property Carbon|null $updated_at
+ * @property CarbonImmutable|null $handled_at
+ * @property CarbonImmutable|null $created_at
+ * @property CarbonImmutable|null $updated_at
  * @property-read User|null $reporter
  * @property-read Product|null $product
  * @property-read User|null $handledBy
@@ -59,15 +59,13 @@ class Report extends UuidModel
         return $this->belongsTo(User::class, 'handled_by');
     }
 
-    /**
-     * @return array<string, string>
-     */
+    /** @return array<string, string> */
     protected function casts(): array
     {
-        return [
-            'reason' => ReportReason::class,
-            'status' => ReportStatus::class,
-            'handled_at' => 'datetime',
-        ];
+        $casts = ['handled_at' => 'datetime'];
+        $casts['reason'] = ReportReason::class;
+        $casts['status'] = ReportStatus::class;
+
+        return $casts;
     }
 }

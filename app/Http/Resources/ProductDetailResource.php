@@ -27,6 +27,9 @@ final class ProductDetailResource extends JsonResource
         $category = $product->category;
         $seller = $product->seller->sellerProfile;
         $viewer = $request->user();
+        $categoryPayload = $category instanceof Category
+            ? ['id' => $category->id, 'name' => $category->name]
+            : null;
 
         return [
             'id' => $product->id,
@@ -39,9 +42,7 @@ final class ProductDetailResource extends JsonResource
             'can_report' => $viewer instanceof User && $viewer->id !== $product->seller_id,
             'image_url' => $product->imageUrl(),
             'location' => $product->location,
-            'category' => $category instanceof Category
-                ? ['id' => $category->id, 'name' => $category->name]
-                : null,
+            'category' => $categoryPayload,
             'seller' => $seller instanceof SellerProfile
                 ? [
                     'id' => $seller->id,

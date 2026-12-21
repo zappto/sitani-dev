@@ -14,18 +14,16 @@ final readonly class ReportData
         public ?string $details,
     ) {}
 
-    /**
-     * @param  array<string, mixed>  $validated
-     */
+    /** @param array<string, mixed> $validated */
     public static function fromValidated(array $validated): self
     {
         $reason = $validated['reason'] ?? null;
 
         return new self(
-            reason: $reason instanceof ReportReason
+            $reason instanceof ReportReason
                 ? $reason
                 : ReportReason::from((string) $reason),
-            details: OptionalValue::string($validated['details'] ?? null),
+            OptionalValue::string($validated['details'] ?? null),
         );
     }
 }

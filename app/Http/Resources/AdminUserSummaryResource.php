@@ -6,17 +6,11 @@ namespace App\Http\Resources;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
 
-/**
- * @mixin User
- */
-class AdminUserSummaryResource extends JsonResource
+class AdminUserSummaryResource extends AdminResource
 {
-    /**
-     * @return array<string, mixed>
-     */
-    public function toArray(Request $request): array
+    /** @return array<string, mixed> */
+    protected function payload(Request $request): array
     {
         /** @var User $user */
         $user = $this->resource;

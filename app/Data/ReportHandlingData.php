@@ -9,23 +9,26 @@ use App\Enums\ReportStatus;
 
 final readonly class ReportHandlingData
 {
-    public function __construct(
-        public ReportStatus $status,
-        public ?string $note,
-    ) {}
-
-    /**
-     * @param  array<string, mixed>  $validated
-     */
+    /** @param array<string, mixed> $validated */
     public static function fromValidated(array $validated): self
     {
-        $status = $validated['status'] ?? null;
-
         return new self(
-            status: $status instanceof ReportStatus
-                ? $status
-                : ReportStatus::from((string) $status),
-            note: OptionalValue::string($validated['admin_note'] ?? null),
+            self::parseStatus($validated['status'] ?? null),
+            OptionalValue::string($validated['admin_note'] ?? null),
         );
+    }
+
+    public function __construct(public ReportStatus $status, public ?string $note) {}
+
+    public function isResolved(): bool
+    {
+        return $this->status === ReportStatus::Resolved;
+    }
+
+    private static function parseStatus(mixed $value): ReportStatus
+    {
+        return $value instanceof ReportStatus
+            ? $value
+            : ReportStatus::from((string) $value);
     }
 }

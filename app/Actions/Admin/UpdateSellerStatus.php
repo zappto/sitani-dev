@@ -18,13 +18,16 @@ final class UpdateSellerStatus
     public function handle(User $actor, SellerProfile $seller, SellerStatus $status): void
     {
         DB::transaction(function () use ($actor, $seller, $status): void {
-            $locked = SellerProfile::query()->lockForUpdate()->findOrFail($seller->id);
+            $locked = SellerProfile::query()
+                ->whereKey($seller->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+            $previous = $locked->status;
 
-            if ($locked->status === $status) {
+            if ($previous === $status) {
                 return;
             }
 
-            $previous = $locked->status;
             $locked->status = $status;
             $locked->save();
 

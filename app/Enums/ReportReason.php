@@ -10,6 +10,18 @@ enum ReportReason: string
     case Prohibited = 'prohibited';
     case Other = 'other';
 
+    /** @return list<array{value: string, label: string}> */
+    public static function options(): array
+    {
+        return array_map(self::toOption(...), self::cases());
+    }
+
+    /** @return array{value: string, label: string} */
+    private static function toOption(self $reason): array
+    {
+        return ['value' => $reason->value, 'label' => $reason->label()];
+    }
+
     public function label(): string
     {
         return match ($this) {
@@ -17,19 +29,5 @@ enum ReportReason: string
             self::Prohibited => 'Melanggar ketentuan',
             self::Other => 'Lainnya',
         };
-    }
-
-    /**
-     * @return list<array{value: string, label: string}>
-     */
-    public static function options(): array
-    {
-        return array_map(
-            static fn (self $reason): array => [
-                'value' => $reason->value,
-                'label' => $reason->label(),
-            ],
-            self::cases(),
-        );
     }
 }

@@ -43,7 +43,7 @@ final class HandleReport
 
             $this->recordAuditLog->handle(
                 $actor,
-                $data->status === ReportStatus::Resolved
+                $data->isResolved()
                     ? AuditAction::ReportResolved
                     : AuditAction::ReportDismissed,
                 AuditSubject::Report,

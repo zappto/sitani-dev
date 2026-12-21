@@ -7,23 +7,24 @@ namespace App\Http\Resources;
 use App\Models\SellerProfile;
 use App\Models\User;
 use Illuminate\Http\Request;
+use LogicException;
 
-/**
- * @mixin User
- */
-final class AdminUserDetailResource extends AdminUserSummaryResource
+final class AdminUserDetailResource extends AdminResource
 {
-    /**
-     * @return array<string, mixed>
-     */
-    public function toArray(Request $request): array
+    /** @return array<string, mixed> */
+    protected function payload(Request $request): array
     {
-        /** @var User $user */
         $user = $this->resource;
+
+        if (! $user instanceof User) {
+            throw new LogicException('Admin user detail resource requires a user.');
+        }
+
         $profile = $user->sellerProfile;
+        $summary = (new AdminUserSummaryResource($user))->resolve($request);
 
         return [
-            ...parent::toArray($request),
+            ...$summary,
             'phone' => $user->phone,
             'address' => $user->address,
             'latitude' => $user->latitude,

@@ -5,16 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Requests\Admin;
 
 use App\Enums\ReportStatus;
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class HandleReportRequest extends FormRequest
+class HandleReportRequest extends AdminFormRequest
 {
-    public function authorize(): bool
-    {
-        return $this->user()?->isAdmin() ?? false;
-    }
-
     protected function prepareForValidation(): void
     {
         $note = $this->input('admin_note');
@@ -25,9 +19,7 @@ class HandleReportRequest extends FormRequest
         }
     }
 
-    /**
-     * @return array<string, array<int, mixed>>
-     */
+    /** @return array<string, list<mixed>> */
     public function rules(): array
     {
         return [

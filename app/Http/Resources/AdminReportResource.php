@@ -9,25 +9,23 @@ use App\Models\Report;
 use App\Models\SellerProfile;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
+use LogicException;
 
-/**
- * @mixin Report
- */
-final class AdminReportResource extends JsonResource
+final class AdminReportResource extends AdminResource
 {
-    /**
-     * @return array<string, mixed>
-     */
-    public function toArray(Request $request): array
+    /** @return array<string, mixed> */
+    protected function payload(Request $request): array
     {
-        /** @var Report $report */
         $report = $this->resource;
+
+        if (! $report instanceof Report) {
+            throw new LogicException('Admin report resource requires a report.');
+        }
+
         $reporter = $report->reporter;
         $product = $report->product;
         $handledBy = $report->handledBy;
-        $seller = $product instanceof Product ? $product->seller : null;
-        $profile = $seller instanceof User ? $seller->sellerProfile : null;
+        $profile = $product instanceof Product ? $product->seller->sellerProfile : null;
 
         return [
             'id' => $report->id,
@@ -47,13 +45,13 @@ final class AdminReportResource extends JsonResource
                     'email' => $reporter->email,
                 ]
                 : null,
-            'product' => $product instanceof Product && $seller instanceof User
+            'product' => $product instanceof Product
                 ? [
                     'id' => $product->id,
                     'name' => $product->name,
                     'status' => $product->status->value,
                     'status_label' => $product->status->label(),
-                    'seller_name' => $profile instanceof SellerProfile ? $profile->seller_name : $seller->name,
+                    'seller_name' => $profile instanceof SellerProfile ? $profile->seller_name : $product->seller->name,
                 ]
                 : null,
             'handled_by' => $handledBy instanceof User

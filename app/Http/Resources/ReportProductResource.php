@@ -7,17 +7,13 @@ namespace App\Http\Resources;
 use App\Models\Product;
 use App\Models\SellerProfile;
 use Illuminate\Http\Request;
-use Illuminate\Http\Resources\Json\JsonResource;
 
-/**
- * @mixin Product
- */
-final class ReportProductResource extends JsonResource
+final class ReportProductResource extends AdminResource
 {
     /**
      * @return array<string, mixed>
      */
-    public function toArray(Request $request): array
+    protected function payload(Request $request): array
     {
         /** @var Product $product */
         $product = $this->resource;
