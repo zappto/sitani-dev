@@ -263,10 +263,10 @@ agent-browser open "${DETAIL_URL}" >/dev/null
 agent-browser wait --load networkidle >/dev/null
 agent-browser wait "[data-test=product-detail]" >/dev/null
 
-WHATSAPP_LINKS_VALID="$(agent-browser eval "(() => { const order = document.querySelector('[data-test=order-product-link]'); const contact = document.querySelector('[data-test=whatsapp-contact-link]'); if (!(order instanceof HTMLAnchorElement) || !(contact instanceof HTMLAnchorElement)) return false; const orderValid = order.href.startsWith('https://wa.me/6281234567890') && decodeURIComponent(order.href).includes(${PRODUCT_NAME@Q}) && order.target === '_blank' && order.rel.includes('noopener'); const contactValid = contact.href.startsWith('https://wa.me/6281234567890') && decodeURIComponent(contact.href).includes(${PRODUCT_NAME@Q}) && contact.target === '_blank' && contact.rel.includes('noopener'); return orderValid && contactValid; })()" 2>/dev/null)"
+DETAIL_LINKS_VALID="$(agent-browser eval "(() => { const order = document.querySelector('[data-test=order-product-link]'); const contact = document.querySelector('[data-test=whatsapp-contact-link]'); if (!(order instanceof HTMLAnchorElement) || !(contact instanceof HTMLAnchorElement)) return false; let orderValid = false; try { const url = new URL(order.href); orderValid = url.pathname.startsWith('/products/') && url.pathname.endsWith('/order') && order.target !== '_blank'; } catch {} const contactValid = contact.href.startsWith('https://wa.me/6281234567890') && decodeURIComponent(contact.href).includes(${PRODUCT_NAME@Q}) && contact.target === '_blank' && contact.rel.includes('noopener'); return orderValid && contactValid; })()" 2>/dev/null)"
 
-if [ "$WHATSAPP_LINKS_VALID" != "true" ]; then
-    fail "authenticated WhatsApp links invalid"
+if [ "$DETAIL_LINKS_VALID" != "true" ]; then
+    fail "authenticated product detail links invalid"
 fi
 
 agent-browser open "${BASE_URL}/seller/products" >/dev/null

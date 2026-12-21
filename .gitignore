@@ -56,3 +56,5 @@ yarn-error.log
 /docs/plan
 /docs/specs
 /.worktrees/
+/.playwright-mcp/
+/task.md

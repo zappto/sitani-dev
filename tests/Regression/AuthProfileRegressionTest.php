@@ -38,7 +38,7 @@ test('logout clears the session and private routes redirect to login', function 
 
     $this->actingAs($user)
         ->post(route('logout'))
-        ->assertRedirect(route('home'));
+        ->assertRedirect(route('login'));
 
     $this->assertGuest();
 

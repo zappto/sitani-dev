@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import inertia from '@inertiajs/vite';
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import tailwindcss from '@tailwindcss/vite';
@@ -5,6 +6,30 @@ import react from '@vitejs/plugin-react';
 import laravel from 'laravel-vite-plugin';
 import { bunny } from 'laravel-vite-plugin/fonts';
 import { defineConfig, lazyPlugins } from 'vite-plus';
+
+function resolveWayfinderCommand(): string {
+    const configured = process.env['WAYFINDER_COMMAND'];
+
+    if (configured !== undefined && configured.trim() !== '') {
+        return configured;
+    }
+
+    if (spawnSync('php', ['-v'], { stdio: 'ignore' }).status === 0) {
+        return 'php artisan wayfinder:generate';
+    }
+
+    const container = process.env['WAYFINDER_CONTAINER'] ?? 'sitani-dev_app_1';
+
+    if (
+        spawnSync('podman', ['exec', container, 'php', '-v'], {
+            stdio: 'ignore',
+        }).status === 0
+    ) {
+        return `podman exec ${container} php artisan wayfinder:generate`;
+    }
+
+    return 'php artisan wayfinder:generate';
+}
 
 export default defineConfig({
     plugins: lazyPlugins(() => [
@@ -21,6 +46,7 @@ export default defineConfig({
         react({ compiler: true }),
         tailwindcss(),
         wayfinder({
+            command: resolveWayfinderCommand(),
             formVariants: true,
         }),
     ]),

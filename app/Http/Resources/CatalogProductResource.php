@@ -23,6 +23,7 @@ final class CatalogProductResource extends JsonResource
         $product = $this->resource;
         $category = $product->category;
         $sellerProfile = $product->seller->sellerProfile;
+        $distance = $product->getAttributes()['distance_km'] ?? null;
 
         return [
             'id' => $product->id,
@@ -37,6 +38,7 @@ final class CatalogProductResource extends JsonResource
                 ? ['id' => $category->id, 'name' => $category->name]
                 : null,
             'seller_name' => $sellerProfile?->seller_name,
+            'distance_km' => is_numeric($distance) ? round((float) $distance, 2) : null,
         ];
     }
 }

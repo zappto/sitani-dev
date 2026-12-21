@@ -1,5 +1,11 @@
 import { Head, Link, usePage } from '@inertiajs/react';
-import { ShieldCheck, Store, UserRound } from 'lucide-react';
+import {
+    ClipboardList,
+    Inbox,
+    ShieldCheck,
+    Store,
+    UserRound,
+} from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
@@ -10,12 +16,60 @@ import {
     CardTitle,
 } from '@/components/ui/card';
 import { dashboard } from '@/routes';
+import { index as ordersIndex } from '@/routes/orders';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
 import { register as sellerRegister } from '@/routes/seller';
+import { index as sellerOrdersIndex } from '@/routes/seller/orders';
 import type { Auth } from '@/types';
 
+function OrdersShortcuts({ auth }: { auth: Auth }) {
+    return (
+        <Card className="sm:col-span-2">
+            <CardHeader>
+                <CardTitle className="text-base">Pesanan</CardTitle>
+                <CardDescription>
+                    Pantau pesanan pembelian dan pesanan masuk untuk produk
+                    Anda.
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+                <Button
+                    asChild
+                    variant="outline"
+                    className="h-12 w-full text-[15px] font-semibold sm:w-auto"
+                >
+                    <Link
+                        href={ordersIndex()}
+                        data-test="dashboard-orders-link"
+                    >
+                        <ClipboardList className="size-4" aria-hidden="true" />
+                        Pesanan Saya
+                    </Link>
+                </Button>
+                {auth.isSeller && (
+                    <Button
+                        asChild
+                        variant="outline"
+                        className="h-12 w-full text-[15px] font-semibold sm:w-auto"
+                    >
+                        <Link
+                            href={sellerOrdersIndex()}
+                            data-test="dashboard-seller-orders-link"
+                        >
+                            <Inbox className="size-4" aria-hidden="true" />
+                            Pesanan Masuk
+                        </Link>
+                    </Button>
+                )}
+            </CardContent>
+        </Card>
+    );
+}
+
 function DashboardShortcuts() {
+    const { auth } = usePage<{ auth: Auth }>().props;
+
     return (
         <div className="grid gap-4 sm:grid-cols-2">
             <Card>
@@ -77,6 +131,8 @@ function DashboardShortcuts() {
                     </Button>
                 </CardContent>
             </Card>
+
+            <OrdersShortcuts auth={auth} />
         </div>
     );
 }

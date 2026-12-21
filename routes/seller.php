@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\Seller\OrderController;
 use App\Http\Controllers\Seller\ProductController;
 use App\Http\Controllers\Seller\PublicSellerController;
 use App\Http\Controllers\Seller\SellerProfileController;
@@ -28,6 +29,13 @@ Route::middleware(['auth', 'verified', 'seller'])->prefix('seller/products')->na
     Route::get('{product}/edit', [ProductController::class, 'edit'])->name('edit');
     Route::patch('{product}', [ProductController::class, 'update'])->middleware('throttle:product-writes')->name('update');
     Route::delete('{product}', [ProductController::class, 'destroy'])->middleware('throttle:product-writes')->name('destroy');
+});
+
+Route::middleware(['auth', 'verified', 'seller'])->prefix('seller/orders')->name('seller.orders.')->group(function () {
+    Route::get('/', [OrderController::class, 'index'])->name('index');
+    Route::get('{order}', [OrderController::class, 'show'])->name('show');
+    Route::patch('{order}/status', [OrderController::class, 'updateStatus'])->middleware('throttle:global')->name('update-status');
+    Route::patch('{order}/payment', [OrderController::class, 'updatePaymentStatus'])->middleware('throttle:global')->name('update-payment');
 });
 
 Route::get('sellers/{sellerProfile}', [PublicSellerController::class, 'show'])

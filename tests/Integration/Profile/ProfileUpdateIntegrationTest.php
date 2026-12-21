@@ -207,7 +207,7 @@ test('register login update profile and logout flow works end to end', function 
 
     $this->assertAuthenticated();
 
-    $this->post(route('logout'))->assertRedirect(route('home'));
+    $this->post(route('logout'))->assertRedirect(route('login'));
     $this->assertGuest();
 
     $this->post(route('login.store'), [
@@ -238,7 +238,7 @@ test('register login update profile and logout flow works end to end', function 
         ->and($user->phone)->toBe('081234567890')
         ->and($user->latitude)->toBe('-6.9932000');
 
-    $this->post(route('logout'))->assertRedirect(route('home'));
+    $this->post(route('logout'))->assertRedirect(route('login'));
     $this->assertGuest();
 
     $this->post(route('login.store'), [

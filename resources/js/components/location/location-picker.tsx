@@ -20,6 +20,7 @@ type LocationPickerProps = {
     addressHint?: string;
     defaultValues: LocationPickerValues;
     errors: LocationPickerErrors;
+    onChange?: (values: LocationPickerValues) => void;
 };
 
 function toFormValues(values: LocationPickerValues): LocationFormValues {
@@ -64,6 +65,7 @@ export function LocationPicker({
     addressHint,
     defaultValues,
     errors,
+    onChange,
 }: LocationPickerProps): ReactElement {
     const [values, setValues] = useState<LocationFormValues>(() =>
         toFormValues(defaultValues),
@@ -92,6 +94,11 @@ export function LocationPicker({
                 }}
                 onClear={() => {
                     setValues({ address: '', latitude: '', longitude: '' });
+                    onChange?.({
+                        address: null,
+                        latitude: null,
+                        longitude: null,
+                    });
                 }}
             />
 
@@ -120,6 +127,7 @@ export function LocationPicker({
                 defaultValues={values}
                 onConfirm={(nextValues) => {
                     setValues(toFormValues(nextValues));
+                    onChange?.(nextValues);
                 }}
             />
         </div>

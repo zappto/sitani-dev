@@ -14,6 +14,16 @@ export type CatalogProduct = {
     location: string;
     category: CatalogCategory | null;
     seller_name: string | null;
+    distance_km: number | null;
+};
+
+export type CatalogFilters = {
+    category_id: string | null;
+    min_price: number | null;
+    max_price: number | null;
+    address: string | null;
+    latitude: number | null;
+    longitude: number | null;
 };
 
 export type CatalogProductPage = {

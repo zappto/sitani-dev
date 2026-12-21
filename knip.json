@@ -4,5 +4,6 @@
         "resources/js/pages/**/*.tsx",
         "resources/js/components/ui/**/*.{ts,tsx}"
     ],
+    "ignoreBinaries": ["php", "podman"],
     "ignoreExportsUsedInFile": true
 }

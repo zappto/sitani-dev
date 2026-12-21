@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/currency';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { login } from '@/routes';
+import { create as createOrder } from '@/routes/orders';
 import { index } from '@/routes/products';
 import type { ProductDetail, ProductSeller } from '@/types';
 
@@ -37,20 +38,8 @@ function ProductImage({ product }: { product: ProductDetail }) {
     );
 }
 
-function orderMessage(product: ProductDetail): string {
-    return `Halo, saya ingin memesan ${product.name} (${formatRupiah(product.price)} / ${product.unit}) yang saya lihat di SITANI.`;
-}
-
 function contactMessage(product: ProductDetail): string {
     return `Halo, saya ingin bertanya tentang ${product.name} di SITANI.`;
-}
-
-function buildOrderUrl(product: ProductDetail): string | null {
-    const contact = product.seller?.contact ?? null;
-
-    return contact !== null
-        ? buildWhatsAppUrl(contact, orderMessage(product))
-        : null;
 }
 
 function buildContactUrl(product: ProductDetail): string | null {
@@ -99,25 +88,22 @@ function GuestActions({ product }: { product: ProductDetail }) {
 }
 
 function AuthenticatedActions({ product }: { product: ProductDetail }) {
-    const orderUrl = buildOrderUrl(product);
     const contactUrl = buildContactUrl(product);
 
     return (
         <div className="space-y-3">
             <div className="flex gap-2 sm:flex-wrap sm:gap-3">
-                {product.is_orderable && orderUrl !== null && (
+                {product.is_orderable && (
                     <Button
                         asChild
                         className="h-12 min-w-0 flex-1 basis-0 px-2 text-sm font-semibold sm:h-11 sm:flex-none sm:basis-auto sm:px-4"
                     >
-                        <a
-                            href={orderUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
+                        <Link
+                            href={createOrder(product.id)}
                             data-test="order-product-link"
                         >
                             Pesan Produk
-                        </a>
+                        </Link>
                     </Button>
                 )}
                 {contactUrl !== null && (

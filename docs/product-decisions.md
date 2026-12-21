@@ -1,4 +1,4 @@
-# Keputusan Produk MVP (OQ-01 s.d. OQ-08)
+# Keputusan Produk MVP (OQ-01 s.d. OQ-09)
 
 Dokumen ini mencatat keputusan default untuk pertanyaan terbuka PRD yang menahan MS-00. Keputusan dapat direvisi oleh pemilik produk sebelum fitur terkait selesai; perubahan wajib memperbarui dokumen ini dan milestone terkait.
 
@@ -12,6 +12,7 @@ Dokumen ini mencatat keputusan default untuk pertanyaan terbuka PRD yang menahan
 | OQ-06 | Kebijakan stok saat order dibuat             | Stok dikurangi saat order dibuat di dalam `DB::transaction` dengan `lockForUpdate()`. Stok dikembalikan saat order Rejected atau Cancelled.                                                                   | Mencegah overselling dan memenuhi NFR-REL-05. Harga dan nama produk disimpan sebagai snapshot di `order_items`.                        |
 | OQ-07 | Pihak dan status yang dapat membatalkan      | Seller dapat Reject pada Pending. Buyer dapat Cancel pada Pending atau Accepted. Seller dapat Cancel pada Pending atau Accepted. Setelah Processing tidak ada pembatalan otomatis.                            | Alur jelas sebelum barang diproses. Sengketa setelah Processing ditangani di luar sistem pada MVP.                                     |
 | OQ-08 | Kriteria pesanan selesai                     | Seller menandai Completed dari Processing atau ReadyForPickup. Buyer memantau status dan tidak mengubah status.                                                                                               | Sesuai FR-ORDER-03: Seller memperbarui status, Buyer melihat status terbaru.                                                           |
+| OQ-09 | Biaya pengiriman dicatat atau tidak          | Tidak ada field biaya pengiriman terpisah pada MVP. Metode dan biaya pengiriman atau pengambilan disepakati langsung di luar platform dan dapat dituliskan pada `orders.notes`.                               | Menghindari aturan biaya yang belum ditetapkan; catatan pesanan tetap tersedia untuk kesepakatan Seller dan Buyer.                     |
 
 ## Keputusan tambahan per milestone
 
@@ -27,6 +28,13 @@ Dokumen ini mencatat keputusan default untuk pertanyaan terbuka PRD yang menahan
 - Status pesanan direpresentasikan sebagai backed enum pada MS-06, dengan transisi divalidasi di server.
 - Perubahan stok hanya dilakukan di Action/Service dalam transaksi database, bukan di controller atau client.
 - Semua perubahan status dicatat di `order_status_histories` dengan pelaku dan waktu.
-- Keputusan OQ-09 dan OQ-13/OQ-14 berada di luar MS-00/MS-02/MS-03 dan ditetapkan sebelum milestone terkait dimulai. OQ-11 dan OQ-12 ditetapkan pada MS-03.
+- Keputusan OQ-09 ditetapkan pada MS-06. Keputusan OQ-13/OQ-14 berada di luar MS-00/MS-02/MS-03 dan ditetapkan sebelum milestone terkait dimulai. OQ-11 dan OQ-12 ditetapkan pada MS-03.
 - Foto produk wajib saat membuat produk, opsional saat mengubah (kosong berarti mempertahankan foto lama). Format JPG/PNG/WebP, maksimal 2 MB, dimensi maksimal 4096 px; file disimpan di disk `public` folder `products` dengan nama dibuat server. `php artisan storage:link` dijalankan pada setup/deployment.
 - "Hapus produk" berarti menonaktifkan produk (`status = inactive`) agar snapshot pesanan historis tetap aman; tidak ada hard delete.
+- MS-06: satu order terkait satu Seller dan satu produk; `order_items` tetap mendukung banyak item. Total pesanan = harga snapshot × jumlah; jumlah dibatasi 1..1.000.000.
+- MS-06: `order_number` berbentuk `STN-` + ULID uppercase. Idempotency memakai `idempotency_key` UUID unik per `buyer_id`; pengulangan mengembalikan order pertama tanpa mengurangi stok lagi.
+- MS-06: stok dikurangi saat order dibuat dan dikembalikan satu kali saat order menjadi `rejected` atau `cancelled`, di dalam transaksi dengan `lockForUpdate()`.
+- MS-06: status pesanan memakai enum `OrderStatus` (`pending`, `accepted`, `processing`, `ready_for_pickup`, `completed`, `rejected`, `cancelled`) dan transisi divalidasi di Action `TransitionOrderStatus`.
+- MS-06: status pembayaran sederhana disimpan di `orders.payment_status` (`unpaid`/`paid`), terpisah dari status pesanan; Seller dapat mengubahnya selama order tidak `rejected`/`cancelled`. Tidak ada payment gateway atau Escrow.
+- MS-06: `available_actions` dihitung server pada detail pesanan; UI hanya merender aksi yang diberikan. Riwayat status dicatat di `order_status_histories` dengan pelaku dan waktu.
+- MS-06: tombol `Pesan Produk` untuk pengguna login pada detail produk mengarah ke checkout internal (`/products/{product}/order`); Guest diarahkan ke login, tombol WhatsApp tetap untuk kontak penjual.

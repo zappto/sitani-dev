@@ -1,4 +1,6 @@
 import {
+    ClipboardList,
+    Inbox,
     LayoutGrid,
     LogIn,
     Package,
@@ -9,7 +11,9 @@ import {
 } from 'lucide-react';
 import { dashboard, login, register } from '@/routes';
 import { index as adminCategories } from '@/routes/admin/categories';
+import { index as ordersIndex } from '@/routes/orders';
 import { index as catalogIndex } from '@/routes/products';
+import { index as sellerOrdersIndex } from '@/routes/seller/orders';
 import { register as sellerRegister } from '@/routes/seller';
 import { index as sellerProducts } from '@/routes/seller/products';
 import type { Auth, NavItem } from '@/types';
@@ -49,20 +53,37 @@ export function primaryNavigationItems(auth: Auth): AppNavItem[] {
             icon: LayoutGrid,
             testId: 'nav-dashboard',
         },
-        auth.isSeller
-            ? {
-                  title: 'Produk Saya',
-                  href: sellerProducts(),
-                  icon: Package,
-                  testId: 'nav-seller-products',
-              }
-            : {
-                  title: 'Jual di SITANI',
-                  href: sellerRegister(),
-                  icon: Store,
-                  testId: 'nav-seller-register',
-              },
+        {
+            title: 'Pesanan Saya',
+            href: ordersIndex(),
+            icon: ClipboardList,
+            testId: 'nav-orders',
+        },
     ];
+
+    if (auth.isSeller) {
+        items.push(
+            {
+                title: 'Produk Saya',
+                href: sellerProducts(),
+                icon: Package,
+                testId: 'nav-seller-products',
+            },
+            {
+                title: 'Pesanan Masuk',
+                href: sellerOrdersIndex(),
+                icon: Inbox,
+                testId: 'nav-seller-orders',
+            },
+        );
+    } else {
+        items.push({
+            title: 'Jual di SITANI',
+            href: sellerRegister(),
+            icon: Store,
+            testId: 'nav-seller-register',
+        });
+    }
 
     if (auth.isAdmin) {
         items.push({

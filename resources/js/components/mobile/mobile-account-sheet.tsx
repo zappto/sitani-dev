@@ -2,6 +2,8 @@ import type { ReactElement } from 'react';
 import { Link, router, usePage } from '@inertiajs/react';
 import type { InertiaLinkProps } from '@inertiajs/react';
 import {
+    ClipboardList,
+    Inbox,
     LogOut,
     Package,
     ShieldCheck,
@@ -22,9 +24,11 @@ import {
 import { UserInfo } from '@/components/user-info';
 import { logout } from '@/routes';
 import { index as adminCategories } from '@/routes/admin/categories';
+import { index as ordersIndex } from '@/routes/orders';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
 import { register as sellerRegister } from '@/routes/seller';
+import { index as sellerOrdersIndex } from '@/routes/seller/orders';
 import { index as sellerProducts } from '@/routes/seller/products';
 import type { Auth } from '@/types';
 
@@ -85,15 +89,33 @@ function AccountMenu({
             >
                 <ShieldCheck className="size-5" aria-hidden="true" />
             </AccountLink>
+            <AccountLink
+                href={ordersIndex()}
+                label="Pesanan Saya"
+                testId="mobile-account-orders"
+                onNavigate={onNavigate}
+            >
+                <ClipboardList className="size-5" aria-hidden="true" />
+            </AccountLink>
             {auth.isSeller ? (
-                <AccountLink
-                    href={sellerProducts()}
-                    label="Produk Saya"
-                    testId="mobile-account-seller-products"
-                    onNavigate={onNavigate}
-                >
-                    <Package className="size-5" aria-hidden="true" />
-                </AccountLink>
+                <>
+                    <AccountLink
+                        href={sellerProducts()}
+                        label="Produk Saya"
+                        testId="mobile-account-seller-products"
+                        onNavigate={onNavigate}
+                    >
+                        <Package className="size-5" aria-hidden="true" />
+                    </AccountLink>
+                    <AccountLink
+                        href={sellerOrdersIndex()}
+                        label="Pesanan Masuk"
+                        testId="mobile-account-seller-orders"
+                        onNavigate={onNavigate}
+                    >
+                        <Inbox className="size-5" aria-hidden="true" />
+                    </AccountLink>
+                </>
             ) : (
                 <AccountLink
                     href={sellerRegister()}

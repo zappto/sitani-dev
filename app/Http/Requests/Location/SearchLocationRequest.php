@@ -34,7 +34,7 @@ class SearchLocationRequest extends FormRequest
     }
 
     /**
-     * @return array<string, array<int, ValidationRule|string>>
+     * @return array<string, list<ValidationRule|string>>
      */
     public function rules(): array
     {

@@ -63,6 +63,7 @@ export function LocationTriggerField({
                 aria-haspopup="dialog"
                 aria-labelledby={`${labelId} ${valueId}`}
                 aria-describedby={describedBy}
+                aria-invalid={error !== undefined}
                 onClick={onOpen}
                 className={cn(
                     'flex min-h-12 w-full cursor-pointer items-center justify-between gap-3 rounded-lg border border-input bg-background px-3 py-2 text-left text-base shadow-xs transition-colors hover:bg-muted focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-none',

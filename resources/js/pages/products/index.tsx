@@ -1,80 +1,56 @@
-import { Form, Head, Link } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
+import type { ReactElement } from 'react';
+import { CatalogFilterForm } from '@/components/catalog/catalog-filter-form';
 import { CatalogProductCard } from '@/components/catalog/catalog-product-card';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { index } from '@/routes/products';
-import type { CatalogProductPage } from '@/types';
+import type {
+    CatalogFilters,
+    CatalogProductPage,
+    CategoryOption,
+} from '@/types';
 
 type Props = {
     q: string | null;
+    filters: CatalogFilters;
+    categories: CategoryOption[];
     products: CatalogProductPage;
 };
 
-function CatalogSearchForm({ q }: { q: string | null }) {
+function hasActiveFilters(q: string | null, filters: CatalogFilters): boolean {
     return (
-        <search aria-label="Pencarian produk">
-            <Form
-                action={index.url()}
-                method="get"
-                options={{ preserveScroll: true }}
-                className="flex flex-col gap-3 sm:flex-row sm:items-end"
-                data-test="catalog-search-form"
-            >
-                <div className="grid flex-1 gap-2">
-                    <Label htmlFor="q">Cari produk</Label>
-                    <Input
-                        id="q"
-                        name="q"
-                        type="search"
-                        defaultValue={q ?? ''}
-                        maxLength={100}
-                        placeholder="Contoh: beras, bayam, jagung"
-                        autoComplete="off"
-                        autoCorrect="off"
-                        autoCapitalize="none"
-                        spellCheck={false}
-                        enterKeyHint="search"
-                        className="h-12 w-full text-base sm:h-11"
-                        data-test="catalog-search-input"
-                    />
-                </div>
-
-                <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
-                    <Button
-                        type="submit"
-                        className="h-12 w-full font-semibold sm:h-11 sm:w-auto"
-                        data-test="catalog-search-button"
-                    >
-                        Cari
-                    </Button>
-                    {q !== null && (
-                        <Button
-                            variant="outline"
-                            asChild
-                            className="h-12 w-full sm:h-11 sm:w-auto"
-                        >
-                            <Link
-                                href={index()}
-                                data-test="catalog-clear-search"
-                            >
-                                Hapus pencarian
-                            </Link>
-                        </Button>
-                    )}
-                </div>
-            </Form>
-        </search>
+        q !== null ||
+        filters.category_id !== null ||
+        filters.min_price !== null ||
+        filters.max_price !== null ||
+        filters.address !== null ||
+        filters.latitude !== null ||
+        filters.longitude !== null
     );
 }
 
-function CatalogSummary({ q, total }: { q: string | null; total: number }) {
+function CatalogSummary({
+    q,
+    total,
+    hasFilters,
+}: {
+    q: string | null;
+    total: number;
+    hasFilters: boolean;
+}): ReactElement {
     if (q !== null) {
         return (
             <p className="text-sm text-muted-foreground" role="status">
                 Hasil pencarian untuk{' '}
                 <span className="font-medium text-foreground">"{q}"</span>:{' '}
                 {String(total)} produk.
+            </p>
+        );
+    }
+
+    if (hasFilters) {
+        return (
+            <p className="text-sm text-muted-foreground" role="status">
+                {String(total)} produk sesuai filter yang dipilih.
             </p>
         );
     }
@@ -86,7 +62,13 @@ function CatalogSummary({ q, total }: { q: string | null; total: number }) {
     );
 }
 
-function EmptyCatalog({ q }: { q: string | null }) {
+function EmptyCatalog({
+    q,
+    hasFilters,
+}: {
+    q: string | null;
+    hasFilters: boolean;
+}): ReactElement {
     if (q !== null) {
         return (
             <div
@@ -106,6 +88,25 @@ function EmptyCatalog({ q }: { q: string | null }) {
         );
     }
 
+    if (hasFilters) {
+        return (
+            <div
+                className="space-y-3 rounded-lg border border-dashed border-border bg-muted px-4 py-8 text-center"
+                data-test="catalog-empty-state"
+            >
+                <p className="text-sm text-muted-foreground">
+                    Tidak ada produk yang cocok dengan filter yang dipilih.
+                </p>
+                <Link
+                    href={index()}
+                    className="text-sm font-medium text-primary-strong underline underline-offset-4"
+                >
+                    Reset filter
+                </Link>
+            </div>
+        );
+    }
+
     return (
         <p
             className="rounded-lg border border-dashed border-border bg-muted px-4 py-8 text-center text-sm text-muted-foreground"
@@ -116,7 +117,11 @@ function EmptyCatalog({ q }: { q: string | null }) {
     );
 }
 
-function CatalogPagination({ products }: { products: CatalogProductPage }) {
+function CatalogPagination({
+    products,
+}: {
+    products: CatalogProductPage;
+}): ReactElement | null {
     if (products.meta.last_page <= 1) {
         return null;
     }
@@ -162,10 +167,25 @@ function CatalogPagination({ products }: { products: CatalogProductPage }) {
     );
 }
 
-export default function ProductsIndex({ q, products }: Props) {
+export default function ProductsIndex({
+    q,
+    filters,
+    categories,
+    products,
+}: Props): ReactElement {
+    const hasFilters = hasActiveFilters(q, filters);
+
     return (
         <>
-            <Head title={q !== null ? `Cari "${q}"` : 'Katalog Produk'} />
+            <Head
+                title={
+                    q !== null
+                        ? `Cari "${q}"`
+                        : hasFilters
+                          ? 'Filter Produk'
+                          : 'Katalog Produk'
+                }
+            />
 
             <div className="px-4 py-5 sm:px-6 sm:py-6">
                 <div className="mx-auto max-w-5xl min-w-0 space-y-5 sm:space-y-6">
@@ -179,12 +199,22 @@ export default function ProductsIndex({ q, products }: Props) {
                         </p>
                     </header>
 
-                    <CatalogSearchForm q={q} />
+                    <CatalogFilterForm
+                        key={`${q ?? ''}-${JSON.stringify(filters)}`}
+                        q={q}
+                        filters={filters}
+                        categories={categories}
+                        hasFilters={hasFilters}
+                    />
 
-                    <CatalogSummary q={q} total={products.meta.total} />
+                    <CatalogSummary
+                        q={q}
+                        total={products.meta.total}
+                        hasFilters={hasFilters}
+                    />
 
                     {products.data.length === 0 ? (
-                        <EmptyCatalog q={q} />
+                        <EmptyCatalog q={q} hasFilters={hasFilters} />
                     ) : (
                         <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
                             {products.data.map((product, index) => (

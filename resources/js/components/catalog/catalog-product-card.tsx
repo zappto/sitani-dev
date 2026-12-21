@@ -10,6 +10,14 @@ type Props = {
     isFirst: boolean;
 };
 
+const distanceFormatter = new Intl.NumberFormat('id-ID', {
+    maximumFractionDigits: 1,
+});
+
+function formatDistance(distanceKm: number): string {
+    return distanceFormatter.format(distanceKm);
+}
+
 function ProductImage({
     product,
     isFirst,
@@ -80,6 +88,15 @@ export function CatalogProductCard({ product, isFirst }: Props): ReactElement {
                 </p>
 
                 <div className="mt-auto space-y-1 text-xs text-muted-foreground sm:text-sm">
+                    {product.distance_km !== null && (
+                        <p
+                            className="font-medium break-words text-primary-strong"
+                            data-test="catalog-product-distance"
+                        >
+                            ± {formatDistance(product.distance_km)} km dari
+                            lokasi Anda
+                        </p>
+                    )}
                     <p className="break-words">Lokasi: {product.location}</p>
                     {product.seller_name !== null && (
                         <p className="break-words">

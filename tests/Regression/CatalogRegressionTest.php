@@ -145,7 +145,7 @@ test('product management still creates and deactivates products consistently acr
         ->assertDontSee($name);
 });
 
-test('existing home and auth redirects stay while catalog is public', function () {
+test('home redirects guests and authenticated users to the public catalog', function () {
     $profile = catalogRegressionSeller();
     $product = Product::factory()->create([
         'seller_id' => $profile->user_id,
@@ -154,13 +154,13 @@ test('existing home and auth redirects stay while catalog is public', function (
     ]);
     $user = User::factory()->create();
 
-    $this->get(route('home'))->assertRedirect(route('login'));
+    $this->get(route('home'))->assertRedirect(route('products.index'));
     $this->get(route('products.index'))->assertOk();
     $this->get(route('products.show', $product))->assertOk();
 
     $this->actingAs($user)
         ->get(route('home'))
-        ->assertRedirect(route('dashboard'));
+        ->assertRedirect(route('products.index'));
 });
 
 test('inactive category does not hide an active product from catalog or detail', function () {

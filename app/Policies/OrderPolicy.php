@@ -14,6 +14,16 @@ class OrderPolicy
         return $order->buyer_id === $user->id || $order->seller_id === $user->id;
     }
 
+    public function viewAsBuyer(User $user, Order $order): bool
+    {
+        return $order->buyer_id === $user->id;
+    }
+
+    public function viewAsSeller(User $user, Order $order): bool
+    {
+        return $order->seller_id === $user->id;
+    }
+
     public function updateStatus(User $user, Order $order): bool
     {
         return $order->seller_id === $user->id;
@@ -22,5 +32,15 @@ class OrderPolicy
     public function cancel(User $user, Order $order): bool
     {
         return $order->buyer_id === $user->id || $order->seller_id === $user->id;
+    }
+
+    public function cancelAsBuyer(User $user, Order $order): bool
+    {
+        return $order->buyer_id === $user->id;
+    }
+
+    public function updatePaymentStatus(User $user, Order $order): bool
+    {
+        return $order->seller_id === $user->id;
     }
 }

@@ -98,11 +98,11 @@ Definition of done: Buyer dapat menemukan produk aktif lewat katalog dan kata ku
 
 Ref: FR-SEARCH-03..04, BR-13..14, FR-PROD-02/05.
 
-- [ ] Filter kategori dan rentang harga (P1), state filter di URL, reset filter.
-- [~] Pencarian lokasi: input koordinat manual/GPS atau map picker mapcn; simpan `latitude`/`longitude`. (map picker + Geoapify sudah tersedia di profil, Seller, dan form produk; katalog MS-04 siap, pencarian lokasi katalog belum)
-- [ ] Urutkan produk berdasarkan jarak terdekat (Haversine) di backend; fallback menampilkan wilayah lain bila hasil lokal kosong; produk tanpa koordinat di urutan akhir.
+- [x] Filter kategori dan rentang harga (P1), state filter di URL, reset filter.
+- [x] Pencarian lokasi: input koordinat manual/GPS atau map picker mapcn; simpan `latitude`/`longitude`. (map picker + Geoapify sudah tersedia di profil, Seller, dan form produk; pencarian lokasi katalog selesai)
+- [x] Urutkan produk berdasarkan jarak terdekat (Haversine) di backend; fallback menampilkan wilayah lain bila hasil lokal kosong; produk tanpa koordinat di urutan akhir.
 - [x] Halaman/profil Seller dan editor lokasi produk/seller memakai peta atau input alamat + koordinat. (profil, Seller, dan editor produk selesai)
-- [ ] Test: perhitungan jarak, fallback wilayah lain, filter, input koordinat tidak valid, dan kasus koordinat kosong.
+- [x] Test: perhitungan jarak, fallback wilayah lain, filter, input koordinat tidak valid, dan kasus koordinat kosong.
 - [x] Keputusan OQ-02 (sumber lokasi) dan OQ-03 (mode radius vs urutan jarak).
 
 Definition of done: Buyer dapat mencari produk dari lokasi terdekat tanpa marketplace dibatasi ke satu wilayah; filter kategori/harga berfungsi (P1).
@@ -111,17 +111,17 @@ Definition of done: Buyer dapat mencari produk dari lokasi terdekat tanpa market
 
 Ref: FR-ORDER-01..05, FR-PAY-01, BR-01, BR-08..12, BR-15..20, NFR-REL-05.
 
-- [ ] Tabel `orders`, `order_items`, `order_status_histories`; snapshot nama, unit, harga, subtotal produk.
-- [ ] Checkout Buyer: pilih produk, jumlah > 0, cek stok, kurangi stok dalam `DB::transaction` + `lockForUpdate()`, buat `order_number` unik, status awal Pending.
-- [ ] Daftar dan detail pesanan Buyer: hanya pesanan miliknya.
-- [ ] Daftar dan detail pesanan Seller: hanya pesanan produknya.
-- [ ] State machine pesanan di server: Pending, Accepted, Processing, ReadyForPickup (opsional), Completed, Rejected, Cancelled; transisi tidak valid ditolak.
-- [ ] Seller dapat menerima/menolak/memproses/menyelesaikan; Buyer melihat status terbaru; riwayat perubahan tercatat di `order_status_histories`.
-- [ ] Pembatalan (P1): status yang diizinkan, pelaku/waktu tercatat, stok dikembalikan konsisten.
-- [ ] Riwayat pesanan (P1): tetap ada walau produk dinonaktifkan; filter status selesai/dibatalkan/ditolak.
-- [ ] Info pembayaran (P1): pencatatan sederhana status pembayaran tanpa payment gateway; pembayaran tetap kesepakatan di luar platform.
-- [ ] Idempotency key untuk create order; test overselling, akses lintas Buyer/Seller, transisi status, pembatalan, dan transaksi stok.
-- [ ] Keputusan OQ-04 (single seller), OQ-06 (kebijakan stok), OQ-07 (pembatalan), OQ-08 (kriteria selesai), OQ-09 (biaya kirim).
+- [x] Tabel `orders`, `order_items`, `order_status_histories`; snapshot nama, unit, harga, subtotal produk.
+- [x] Checkout Buyer: pilih produk, jumlah > 0, cek stok, kurangi stok dalam `DB::transaction` + `lockForUpdate()`, buat `order_number` unik, status awal Pending.
+- [x] Daftar dan detail pesanan Buyer: hanya pesanan miliknya.
+- [x] Daftar dan detail pesanan Seller: hanya pesanan produknya.
+- [x] State machine pesanan di server: Pending, Accepted, Processing, ReadyForPickup (opsional), Completed, Rejected, Cancelled; transisi tidak valid ditolak.
+- [x] Seller dapat menerima/menolak/memproses/menyelesaikan; Buyer melihat status terbaru; riwayat perubahan tercatat di `order_status_histories`.
+- [x] Pembatalan (P1): status yang diizinkan, pelaku/waktu tercatat, stok dikembalikan konsisten.
+- [x] Riwayat pesanan (P1): tetap ada walau produk dinonaktifkan; filter status selesai/dibatalkan/ditolak.
+- [x] Info pembayaran (P1): pencatatan sederhana status pembayaran tanpa payment gateway; pembayaran tetap kesepakatan di luar platform.
+- [x] Idempotency key untuk create order; test overselling, akses lintas Buyer/Seller, transisi status, pembatalan, dan transaksi stok.
+- [x] Keputusan OQ-04 (single seller), OQ-06 (kebijakan stok), OQ-07 (pembatalan), OQ-08 (kriteria selesai), OQ-09 (biaya kirim).
 
 Definition of done: alur Buyer membuat pesanan sampai Seller menyelesaikan/menolak berjalan konsisten; stok dan status tidak dapat dimanipulasi dari client.
 

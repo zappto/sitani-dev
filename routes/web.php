@@ -6,7 +6,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function (): RedirectResponse {
-    return auth()->check() ? to_route('dashboard') : to_route('login');
+    return to_route('products.index');
 })->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -18,3 +18,4 @@ require __DIR__.'/seller.php';
 require __DIR__.'/admin.php';
 require __DIR__.'/locations.php';
 require __DIR__.'/catalog.php';
+require __DIR__.'/orders.php';
