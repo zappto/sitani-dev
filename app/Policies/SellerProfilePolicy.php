@@ -13,4 +13,9 @@ class SellerProfilePolicy
     {
         return $sellerProfile->user_id === $actor->id;
     }
+
+    public function manageStatus(User $actor, SellerProfile $sellerProfile): bool
+    {
+        return $actor->isAdmin();
+    }
 }

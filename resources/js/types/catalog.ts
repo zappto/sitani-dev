@@ -59,6 +59,7 @@ export type ProductDetail = {
     unit: string;
     stock: number;
     is_orderable: boolean;
+    can_report: boolean;
     image_url: string | null;
     location: string;
     category: CatalogCategory | null;

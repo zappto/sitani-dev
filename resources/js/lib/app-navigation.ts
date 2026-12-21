@@ -1,6 +1,8 @@
 import {
     ClipboardList,
+    Flag,
     Inbox,
+    LayoutDashboard,
     LayoutGrid,
     LogIn,
     Package,
@@ -8,9 +10,10 @@ import {
     Store,
     Tags,
     UserPlus,
+    Users,
 } from 'lucide-react';
 import { dashboard, login, register } from '@/routes';
-import { index as adminCategories } from '@/routes/admin/categories';
+import admin from '@/routes/admin';
 import { index as ordersIndex } from '@/routes/orders';
 import { index as catalogIndex } from '@/routes/products';
 import { index as sellerOrdersIndex } from '@/routes/seller/orders';
@@ -21,6 +24,47 @@ import type { Auth, NavItem } from '@/types';
 export type AppNavItem = NavItem & {
     testId: string;
 };
+
+export function adminNavigationItems(): AppNavItem[] {
+    return [
+        {
+            title: 'Dashboard Admin',
+            href: admin.dashboard(),
+            icon: LayoutDashboard,
+            testId: 'nav-admin-dashboard',
+        },
+        {
+            title: 'Pengguna',
+            href: admin.users.index(),
+            icon: Users,
+            testId: 'nav-admin-users',
+        },
+        {
+            title: 'Seller',
+            href: admin.sellers.index(),
+            icon: Store,
+            testId: 'nav-admin-sellers',
+        },
+        {
+            title: 'Produk',
+            href: admin.products.index(),
+            icon: Package,
+            testId: 'nav-admin-products',
+        },
+        {
+            title: 'Kategori',
+            href: admin.categories.index(),
+            icon: Tags,
+            testId: 'nav-admin-categories',
+        },
+        {
+            title: 'Laporan',
+            href: admin.reports.index(),
+            icon: Flag,
+            testId: 'nav-admin-reports',
+        },
+    ];
+}
 
 export function primaryNavigationItems(auth: Auth): AppNavItem[] {
     if (!auth.user) {
@@ -86,12 +130,7 @@ export function primaryNavigationItems(auth: Auth): AppNavItem[] {
     }
 
     if (auth.isAdmin) {
-        items.push({
-            title: 'Kategori',
-            href: adminCategories(),
-            icon: Tags,
-            testId: 'nav-admin-categories',
-        });
+        items.push(...adminNavigationItems());
     }
 
     return items;

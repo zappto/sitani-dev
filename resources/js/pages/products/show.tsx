@@ -1,10 +1,12 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import type { ReactElement } from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/currency';
 import { login } from '@/routes';
 import { create as createOrder } from '@/routes/orders';
 import { index } from '@/routes/products';
+import { create as createReport } from '@/routes/reports';
 import type { ProductDetail, ProductSeller } from '@/types';
 
 type Props = {
@@ -192,7 +194,46 @@ function SellerInformation({ seller }: { seller: ProductSeller | null }) {
     );
 }
 
+function ProductDescription({
+    product,
+    canReport,
+}: {
+    product: ProductDetail;
+    canReport: boolean;
+}): ReactElement {
+    return (
+        <section
+            className="min-w-0 space-y-3 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5"
+            aria-labelledby="description-heading"
+        >
+            <h2
+                id="description-heading"
+                className="text-lg font-semibold tracking-tight"
+            >
+                Deskripsi Produk
+            </h2>
+            <p
+                className="text-sm break-words whitespace-pre-line text-muted-foreground"
+                data-test="product-detail-description"
+            >
+                {product.description ?? 'Belum ada deskripsi produk.'}
+            </p>
+            {canReport && (
+                <Link
+                    href={createReport(product.id)}
+                    className="inline-flex min-h-11 items-center text-sm font-medium text-primary-strong underline underline-offset-4"
+                    data-test="report-product-link"
+                >
+                    Laporkan Produk
+                </Link>
+            )}
+        </section>
+    );
+}
+
 export default function ProductShow({ product }: Props) {
+    const { auth } = usePage().props;
+    const canReport = auth.user !== null && product.can_report;
     const stockLabel = product.is_orderable
         ? `Stok ${String(product.stock)} ${product.unit}`
         : 'Stok habis';
@@ -269,25 +310,10 @@ export default function ProductShow({ product }: Props) {
                     </div>
 
                     <div className="grid gap-5 lg:grid-cols-2 lg:gap-6">
-                        <section
-                            className="min-w-0 space-y-3 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5"
-                            aria-labelledby="description-heading"
-                        >
-                            <h2
-                                id="description-heading"
-                                className="text-lg font-semibold tracking-tight"
-                            >
-                                Deskripsi Produk
-                            </h2>
-                            <p
-                                className="text-sm break-words whitespace-pre-line text-muted-foreground"
-                                data-test="product-detail-description"
-                            >
-                                {product.description ??
-                                    'Belum ada deskripsi produk.'}
-                            </p>
-                        </section>
-
+                        <ProductDescription
+                            product={product}
+                            canReport={canReport}
+                        />
                         <SellerInformation seller={product.seller} />
                     </div>
                 </div>

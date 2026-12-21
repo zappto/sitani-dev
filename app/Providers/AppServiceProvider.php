@@ -7,10 +7,12 @@ namespace App\Providers;
 use App\Models\Order;
 use App\Models\Passkey;
 use App\Models\Product;
+use App\Models\Report;
 use App\Models\SellerProfile;
 use App\Models\User;
 use App\Policies\OrderPolicy;
 use App\Policies\ProductPolicy;
+use App\Policies\ReportPolicy;
 use App\Policies\SellerProfilePolicy;
 use App\Policies\UserPolicy;
 use Carbon\CarbonImmutable;
@@ -79,6 +81,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(SellerProfile::class, SellerProfilePolicy::class);
         Gate::policy(Product::class, ProductPolicy::class);
         Gate::policy(Order::class, OrderPolicy::class);
+        Gate::policy(Report::class, ReportPolicy::class);
     }
 
     protected function configureRateLimiting(): void

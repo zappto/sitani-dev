@@ -141,13 +141,13 @@ Definition of done: Buyer dapat menghubungi Seller dan Seller dapat merespons se
 
 Ref: FR-ADMIN-01..04.
 
-- [ ] Dashboard Admin.
-- [ ] Manajemen pengguna (P0): daftar, detail, aksi pengelolaan akun (usulan: suspend/aktifkan), pencatatan tindakan penting.
-- [ ] Manajemen Seller: daftar/status Seller, tindakan suspend/aktivasi (mengikuti OQ-01).
-- [ ] Manajemen produk (P1): daftar produk, informasi Seller, moderasi/takedown, pencatatan tindakan.
-- [ ] Manajemen kategori (P1): tambah, ubah, nonaktifkan kategori.
-- [ ] Laporan (P1): tabel `reports`, form lapor Buyer/Seller, daftar dan penanganan laporan Admin, status dan catatan penanganan.
-- [ ] Test otorisasi admin, audit tindakan, dan moderasi.
+- [x] Dashboard Admin.
+- [x] Manajemen pengguna (P0): daftar, detail, aksi pengelolaan akun (usulan: suspend/aktifkan), pencatatan tindakan penting.
+- [x] Manajemen Seller: daftar/status Seller, tindakan suspend/aktivasi (mengikuti OQ-01).
+- [x] Manajemen produk (P1): daftar produk, informasi Seller, moderasi/takedown, pencatatan tindakan.
+- [x] Manajemen kategori (P1): tambah, ubah, nonaktifkan kategori.
+- [x] Laporan (P1): tabel `reports`, form lapor Buyer/Seller, daftar dan penanganan laporan Admin, status dan catatan penanganan.
+- [x] Test otorisasi admin, audit tindakan, dan moderasi.
 
 Definition of done: Admin dapat mengelola pengguna, Seller, produk, kategori, dan laporan sesuai kewenangan; seluruh aksi sensitif tercatat.
 

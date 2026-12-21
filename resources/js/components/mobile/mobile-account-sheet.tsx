@@ -3,13 +3,16 @@ import { Link, router, usePage } from '@inertiajs/react';
 import type { InertiaLinkProps } from '@inertiajs/react';
 import {
     ClipboardList,
+    Flag,
     Inbox,
+    LayoutDashboard,
     LogOut,
     Package,
     ShieldCheck,
     Store,
     Tags,
     UserRound,
+    Users,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
@@ -23,7 +26,7 @@ import {
 } from '@/components/ui/sheet';
 import { UserInfo } from '@/components/user-info';
 import { logout } from '@/routes';
-import { index as adminCategories } from '@/routes/admin/categories';
+import admin from '@/routes/admin';
 import { index as ordersIndex } from '@/routes/orders';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
@@ -127,15 +130,67 @@ function AccountMenu({
                 </AccountLink>
             )}
             {auth.isAdmin ? (
-                <AccountLink
-                    href={adminCategories()}
-                    label="Kategori"
-                    testId="mobile-account-admin-categories"
-                    onNavigate={onNavigate}
-                >
-                    <Tags className="size-5" aria-hidden="true" />
-                </AccountLink>
+                <AdminAccountLinks onNavigate={onNavigate} />
             ) : null}
+        </>
+    );
+}
+
+function AdminAccountLinks({
+    onNavigate,
+}: {
+    onNavigate: () => void;
+}): ReactElement {
+    return (
+        <>
+            <AccountLink
+                href={admin.dashboard()}
+                label="Dashboard Admin"
+                testId="mobile-account-admin-dashboard"
+                onNavigate={onNavigate}
+            >
+                <LayoutDashboard className="size-5" aria-hidden="true" />
+            </AccountLink>
+            <AccountLink
+                href={admin.users.index()}
+                label="Pengguna"
+                testId="mobile-account-admin-users"
+                onNavigate={onNavigate}
+            >
+                <Users className="size-5" aria-hidden="true" />
+            </AccountLink>
+            <AccountLink
+                href={admin.sellers.index()}
+                label="Seller"
+                testId="mobile-account-admin-sellers"
+                onNavigate={onNavigate}
+            >
+                <Store className="size-5" aria-hidden="true" />
+            </AccountLink>
+            <AccountLink
+                href={admin.products.index()}
+                label="Produk"
+                testId="mobile-account-admin-products"
+                onNavigate={onNavigate}
+            >
+                <Package className="size-5" aria-hidden="true" />
+            </AccountLink>
+            <AccountLink
+                href={admin.categories.index()}
+                label="Kategori"
+                testId="mobile-account-admin-categories"
+                onNavigate={onNavigate}
+            >
+                <Tags className="size-5" aria-hidden="true" />
+            </AccountLink>
+            <AccountLink
+                href={admin.reports.index()}
+                label="Laporan"
+                testId="mobile-account-admin-reports"
+                onNavigate={onNavigate}
+            >
+                <Flag className="size-5" aria-hidden="true" />
+            </AccountLink>
         </>
     );
 }
@@ -158,7 +213,7 @@ export function MobileAccountSheet(
             <SheetContent
                 side="bottom"
                 data-test="account-sheet"
-                className="gap-0 rounded-t-2xl px-0 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
+                className="max-h-[85dvh] gap-0 overflow-y-auto rounded-t-2xl px-0 pb-[calc(0.75rem+env(safe-area-inset-bottom))]"
             >
                 <div
                     aria-hidden="true"
