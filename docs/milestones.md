@@ -155,15 +155,15 @@ Definition of done: Admin dapat mengelola pengguna, Seller, produk, kategori, da
 
 Ref: MVP acceptance Bab 9.3, completion/release criteria Bab 17, NFR.
 
-- [ ] Dashboard Buyer dan Seller (ringkasan pesanan/produk; data dari props Inertia, tanpa query berat).
-- [ ] Notifikasi aktivitas (P1): pesanan baru dan perubahan status; desain setelah keputusan kanal notifikasi.
-- [ ] Loading, empty, error state di semua tampilan data; error boundary per area utama dengan retry.
-- [ ] Responsif mobile/desktop, aksesibilitas (label, keyboard, alt, fokus, kontras), toast feedback.
-- [ ] Security hardening: rate limit login/reset/upload/write, validasi server, policy ownership, sanitasi upload, tidak ada secret di client.
-- [ ] Performance: indexing, pagination server, eager loading terbatas, ukur p75 LCP/INP/CLS, bundle size.
-- [ ] Backup/recovery dan penanganan error dasar terdokumentasi.
-- [ ] Uji acceptance matrix Bab 17.2: P0 test, hak akses, konsistensi stok/pesanan, desktop/mobile.
-- [ ] Release readiness Bab 17.3: alur registrasi sampai pemesanan dapat diuji calon pengguna.
+- [x] Dashboard Buyer dan Seller (ringkasan pesanan/produk; data dari props Inertia, tanpa query berat).
+- [x] Notifikasi aktivitas (P1): pesanan baru dan perubahan status; desain setelah keputusan kanal notifikasi.
+- [x] Loading, empty, error state di semua tampilan data; error boundary per area utama dengan retry.
+- [x] Responsif mobile/desktop, aksesibilitas (label, keyboard, alt, fokus, kontras), toast feedback.
+- [x] Security hardening: rate limit login/reset/upload/write, validasi server, policy ownership, sanitasi upload, tidak ada secret di client.
+- [x] Performance: indexing, pagination server, eager loading terbatas, ukur p75 LCP/INP/CLS, bundle size.
+- [x] Backup/recovery dan penanganan error dasar terdokumentasi.
+- [x] Uji acceptance matrix Bab 17.2: P0 test, hak akses, konsistensi stok/pesanan, desktop/mobile.
+- [x] Release readiness Bab 17.3: alur registrasi sampai pemesanan dapat diuji calon pengguna.
 
 Definition of done: seluruh FR P0 memiliki test dan lulus; acceptance criteria Bab 9.3/17 terpenuhi; tidak ada bug kritis pada alur utama.
 
