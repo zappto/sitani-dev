@@ -15,6 +15,7 @@ type Props = {
     title: string;
     description: string;
     confirmLabel: string;
+    confirmVariant?: 'destructive' | 'default';
     isProcessing: boolean;
     sheetTestId: string;
     cancelTestId: string;
@@ -28,6 +29,7 @@ export function ConfirmActionSheet({
     title,
     description,
     confirmLabel,
+    confirmVariant = 'destructive',
     isProcessing,
     sheetTestId,
     cancelTestId,
@@ -67,7 +69,7 @@ export function ConfirmActionSheet({
                     </Button>
                     <Button
                         type="button"
-                        variant="destructive"
+                        variant={confirmVariant}
                         className="h-12 w-full text-base font-semibold sm:h-11 sm:flex-1 sm:text-sm"
                         disabled={isProcessing}
                         onClick={onConfirm}

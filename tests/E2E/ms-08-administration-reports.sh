@@ -181,6 +181,7 @@ confirm_status_change() {
     local confirm_selector="[data-test=confirm-${sheet_key}-button]"
 
     agent-browser wait "[data-test=${sheet_key}-sheet]" >/dev/null
+    agent-browser wait 350 >/dev/null
     agent-browser click "${confirm_selector}" >/dev/null
     agent-browser wait --fn "!document.querySelector('[data-test=${sheet_key}-sheet]')" >/dev/null
 }
@@ -374,7 +375,7 @@ assert_text_contains "[data-test=admin-report-detail]" "Tidak sesuai deskripsi"
 assert_text_contains "[data-test=admin-report-detail]" "${REPORT_DETAILS}"
 assert_row_text "[data-test=admin-report-detail]" "${PRODUCT_NAME}" "[data-test=admin-report-status]" "Menunggu"
 
-select_option_by_label "[data-test=admin-report-status]" "Selesai"
+select_option_by_label "[data-test=admin-report-status-select]" "Selesai"
 agent-browser fill "[data-test=admin-report-note]" "${HANDLING_NOTE}" >/dev/null
 agent-browser scrollintoview "[data-test=submit-report-handling-button]" >/dev/null
 agent-browser click "[data-test=submit-report-handling-button]" >/dev/null
