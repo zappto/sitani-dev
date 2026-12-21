@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 
 type ErrorBoundaryProps = {
     children: ReactNode;
+    resetKey?: string;
 };
 
 type ErrorBoundaryState = {
@@ -18,6 +19,12 @@ export class ErrorBoundary extends Component<
 
     static getDerivedStateFromError(): ErrorBoundaryState {
         return { hasError: true };
+    }
+
+    override componentDidUpdate(prevProps: ErrorBoundaryProps): void {
+        if (prevProps.resetKey !== this.props.resetKey && this.state.hasError) {
+            this.setState({ hasError: false });
+        }
     }
 
     private handleRetry = (): void => {
