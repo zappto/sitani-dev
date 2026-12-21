@@ -9,8 +9,10 @@ use App\Models\Order;
 use App\Models\OrderStatusHistory;
 use App\Models\Product;
 use App\Models\User;
+use App\Notifications\OrderStatusChangedNotification;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\ValidationException;
 
 final class TransitionOrderStatus
@@ -53,6 +55,25 @@ final class TransitionOrderStatus
 
             if ($target === OrderStatus::Rejected || $target === OrderStatus::Cancelled) {
                 $this->restoreStock($lockedOrder);
+            }
+
+            $recipientId = $isSeller ? $lockedOrder->buyer_id : $lockedOrder->seller_id;
+
+            if ($recipientId !== $actor->id) {
+                $recipient = User::query()->findOrFail($recipientId);
+                $notification = $isSeller
+                    ? OrderStatusChangedNotification::forBuyer(
+                        $lockedOrder->id,
+                        $lockedOrder->order_number,
+                        $target,
+                    )
+                    : OrderStatusChangedNotification::forSeller(
+                        $lockedOrder->id,
+                        $lockedOrder->order_number,
+                        $target,
+                    );
+
+                Notification::send($recipient, $notification);
             }
         });
     }

@@ -54,6 +54,9 @@ class HandleInertiaRequests extends Middleware
                 'isSeller' => $user?->isSeller() ?? false,
                 'isAdmin' => $user?->isAdmin() ?? false,
             ],
+            'unreadNotificationsCount' => $user instanceof User
+                ? $user->unreadNotifications()->count()
+                : 0,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }

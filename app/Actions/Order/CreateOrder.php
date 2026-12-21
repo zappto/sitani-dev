@@ -12,7 +12,9 @@ use App\Models\OrderItem;
 use App\Models\OrderStatusHistory;
 use App\Models\Product;
 use App\Models\User;
+use App\Notifications\NewOrderNotification;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -87,6 +89,17 @@ final class CreateOrder
             $history->changed_by = $buyer->id;
             $history->note = null;
             $history->save();
+
+            if ($product->seller_id !== $buyer->id) {
+                $seller = User::query()->findOrFail($product->seller_id);
+
+                Notification::send($seller, new NewOrderNotification(
+                    $order->id,
+                    $order->order_number,
+                    $product->name,
+                    $subtotal,
+                ));
+            }
 
             return $order;
         });
