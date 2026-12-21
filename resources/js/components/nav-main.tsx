@@ -27,6 +27,15 @@ export function NavMain({ items }: { items: NavItem[] }): ReactElement {
                             <Link href={item.href} prefetch>
                                 {item.icon && <item.icon />}
                                 <span>{item.title}</span>
+                                {item.badge !== undefined && item.badge > 0 && (
+                                    <span
+                                        className="ml-auto min-w-5 rounded-full bg-primary px-1.5 text-center text-xs font-semibold text-primary-foreground"
+                                        aria-label={`${String(item.badge)} notifikasi belum dibaca`}
+                                        data-test="nav-notification-badge"
+                                    >
+                                        {String(item.badge)}
+                                    </span>
+                                )}
                             </Link>
                         </SidebarMenuButton>
                     </SidebarMenuItem>

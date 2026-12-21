@@ -2,6 +2,7 @@ import type { ReactElement } from 'react';
 import { Link, router, usePage } from '@inertiajs/react';
 import type { InertiaLinkProps } from '@inertiajs/react';
 import {
+    Bell,
     ClipboardList,
     Flag,
     Inbox,
@@ -27,6 +28,7 @@ import {
 import { UserInfo } from '@/components/user-info';
 import { logout } from '@/routes';
 import admin from '@/routes/admin';
+import { index as notificationsIndex } from '@/routes/notifications';
 import { index as ordersIndex } from '@/routes/orders';
 import { edit as editProfile } from '@/routes/profile';
 import { edit as editSecurity } from '@/routes/security';
@@ -99,6 +101,14 @@ function AccountMenu({
                 onNavigate={onNavigate}
             >
                 <ClipboardList className="size-5" aria-hidden="true" />
+            </AccountLink>
+            <AccountLink
+                href={notificationsIndex()}
+                label="Notifikasi"
+                testId="mobile-account-notifications"
+                onNavigate={onNavigate}
+            >
+                <Bell className="size-5" aria-hidden="true" />
             </AccountLink>
             {auth.isSeller ? (
                 <>

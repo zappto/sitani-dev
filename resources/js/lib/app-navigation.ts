@@ -1,4 +1,5 @@
 import {
+    Bell,
     ClipboardList,
     Flag,
     Inbox,
@@ -14,6 +15,7 @@ import {
 } from 'lucide-react';
 import { dashboard, login, register } from '@/routes';
 import admin from '@/routes/admin';
+import { index as notificationsIndex } from '@/routes/notifications';
 import { index as ordersIndex } from '@/routes/orders';
 import { index as catalogIndex } from '@/routes/products';
 import { index as sellerOrdersIndex } from '@/routes/seller/orders';
@@ -66,7 +68,10 @@ export function adminNavigationItems(): AppNavItem[] {
     ];
 }
 
-export function primaryNavigationItems(auth: Auth): AppNavItem[] {
+export function primaryNavigationItems(
+    auth: Auth,
+    unreadNotificationsCount: number = 0,
+): AppNavItem[] {
     if (!auth.user) {
         return [
             {
@@ -96,6 +101,16 @@ export function primaryNavigationItems(auth: Auth): AppNavItem[] {
             href: dashboard(),
             icon: LayoutGrid,
             testId: 'nav-dashboard',
+        },
+        {
+            title: 'Notifikasi',
+            href: notificationsIndex(),
+            icon: Bell,
+            testId: 'nav-notifications',
+            badge:
+                unreadNotificationsCount > 0
+                    ? unreadNotificationsCount
+                    : undefined,
         },
         {
             title: 'Pesanan Saya',

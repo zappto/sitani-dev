@@ -4,6 +4,7 @@ import { AppContent } from '@/components/app-content';
 import { AppShell } from '@/components/app-shell';
 import { AppSidebar } from '@/components/app-sidebar';
 import { AppSidebarHeader } from '@/components/app-sidebar-header';
+import { ErrorBoundary } from '@/components/error-boundary';
 import { MobileAccountSheet } from '@/components/mobile/mobile-account-sheet';
 import { MobileAppHeader } from '@/components/mobile/mobile-app-header';
 import { MobileBottomNav } from '@/components/mobile/mobile-bottom-nav';
@@ -14,7 +15,8 @@ export default function AppSidebarLayout({
     breadcrumbs = [],
 }: AppLayoutProps) {
     const [accountOpen, setAccountOpen] = useState(false);
-    const { auth } = usePage<{ auth: Auth }>().props;
+    const page = usePage<{ auth: Auth }>();
+    const { auth } = page.props;
     const lastBreadcrumb = breadcrumbs[breadcrumbs.length - 1];
     const title = lastBreadcrumb?.title ?? 'Beranda';
     const contentPadding = auth.user
@@ -37,7 +39,7 @@ export default function AppSidebarLayout({
                 <div className="hidden lg:block">
                     <AppSidebarHeader breadcrumbs={breadcrumbs} />
                 </div>
-                {children}
+                <ErrorBoundary resetKey={page.url}>{children}</ErrorBoundary>
             </AppContent>
             <MobileAccountSheet
                 open={accountOpen}

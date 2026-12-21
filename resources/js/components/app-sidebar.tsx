@@ -17,7 +17,10 @@ import { dashboard } from '@/routes';
 import type { Auth } from '@/types';
 
 export function AppSidebar(): ReactElement {
-    const { auth } = usePage<{ auth: Auth }>().props;
+    const { auth, unreadNotificationsCount } = usePage<{
+        auth: Auth;
+        unreadNotificationsCount: number;
+    }>().props;
 
     return (
         <Sidebar collapsible="icon" variant="inset">
@@ -34,7 +37,12 @@ export function AppSidebar(): ReactElement {
             </SidebarHeader>
 
             <SidebarContent>
-                <NavMain items={primaryNavigationItems(auth)} />
+                <NavMain
+                    items={primaryNavigationItems(
+                        auth,
+                        unreadNotificationsCount,
+                    )}
+                />
             </SidebarContent>
 
             <SidebarFooter>
