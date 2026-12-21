@@ -129,11 +129,11 @@ Definition of done: alur Buyer membuat pesanan sampai Seller menyelesaikan/menol
 
 Ref: FR-COMM-01.
 
-- [ ] Tentukan implementasi OQ-05: WhatsApp deep link dari kontak Seller atau in-app chat.
-- [ ] Tombol komunikasi di detail produk dan halaman Seller; pesan awal dapat memuat nama produk.
-- [ ] Kontak Seller tampil sesuai kebijakan privasi; tidak mengekspos kontak Buyer tanpa persetujuan.
-- [ ] Jika opsi WhatsApp: validasi format nomor dan sanitasi URL; jika in-app chat: tabel conversation/messages, otorisasi peserta, polling/notifikasi, moderasi.
-- [ ] Test: tombol hanya untuk user yang berhak, URL/nomor valid, akses percakapan ditolak untuk non-peserta.
+- [x] Tentukan implementasi OQ-05: WhatsApp deep link dari kontak Seller atau in-app chat.
+- [x] Tombol komunikasi di detail produk dan halaman Seller; pesan awal dapat memuat nama produk.
+- [x] Kontak Seller tampil sesuai kebijakan privasi; tidak mengekspos kontak Buyer tanpa persetujuan.
+- [x] Jika opsi WhatsApp: validasi format nomor dan sanitasi URL; jika in-app chat: tabel conversation/messages, otorisasi peserta, polling/notifikasi, moderasi.
+- [x] Test: tombol hanya untuk user yang berhak, URL/nomor valid, akses percakapan ditolak untuk non-peserta.
 
 Definition of done: Buyer dapat menghubungi Seller dan Seller dapat merespons sesuai mekanisme yang dipilih, tanpa membocorkan data pribadi berlebih.
 

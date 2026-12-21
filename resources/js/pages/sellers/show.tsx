@@ -1,5 +1,7 @@
-import { Head, Link } from '@inertiajs/react';
+import { Head, Link, usePage } from '@inertiajs/react';
+import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/currency';
+import { login } from '@/routes';
 import type {
     PublicSellerProfile,
     SellerProduct,
@@ -48,6 +50,53 @@ function ProductItem({ product }: { product: SellerProduct }) {
     );
 }
 
+function SellerContactAction({ seller }: { seller: PublicSellerProfile }) {
+    const { auth } = usePage().props;
+    const whatsappUrl = seller.whatsapp_url;
+
+    if (whatsappUrl === null) {
+        return (
+            <p
+                className="text-sm text-muted-foreground"
+                data-test="seller-contact-unavailable"
+            >
+                Kontak penjual belum tersedia.
+            </p>
+        );
+    }
+
+    if (auth.user === null) {
+        return (
+            <Button
+                variant="outline"
+                asChild
+                className="h-12 w-full text-sm font-semibold sm:h-11 sm:w-auto sm:px-4"
+            >
+                <Link href={login()} data-test="seller-whatsapp-contact-link">
+                    Hubungi Penjual
+                </Link>
+            </Button>
+        );
+    }
+
+    return (
+        <Button
+            variant="outline"
+            asChild
+            className="h-12 w-full text-sm font-semibold sm:h-11 sm:w-auto sm:px-4"
+        >
+            <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-test="seller-whatsapp-contact-link"
+            >
+                Hubungi Penjual
+            </a>
+        </Button>
+    );
+}
+
 function SellerInformation({ seller }: { seller: PublicSellerProfile }) {
     return (
         <section className="min-w-0 space-y-3 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5">
@@ -62,7 +111,10 @@ function SellerInformation({ seller }: { seller: PublicSellerProfile }) {
             <dl className="grid min-w-0 gap-2 text-sm sm:grid-cols-2">
                 <div>
                     <dt className="text-muted-foreground">Kontak</dt>
-                    <dd className="font-medium text-foreground">
+                    <dd
+                        className="font-medium text-foreground"
+                        data-test="seller-public-contact"
+                    >
                         {seller.contact}
                     </dd>
                 </div>
@@ -73,6 +125,7 @@ function SellerInformation({ seller }: { seller: PublicSellerProfile }) {
                     </dd>
                 </div>
             </dl>
+            <SellerContactAction seller={seller} />
         </section>
     );
 }
