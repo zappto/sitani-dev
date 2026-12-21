@@ -22,4 +22,9 @@ class UserPolicy
     {
         return $actor->is($target);
     }
+
+    public function manageStatus(User $actor, User $target): bool
+    {
+        return $actor->isAdmin() && ! $actor->is($target);
+    }
 }

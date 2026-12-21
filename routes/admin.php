@@ -3,7 +3,21 @@
 declare(strict_types=1);
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
+
+Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::prefix('users')->name('users.')->group(function () {
+        Route::get('/', [UserController::class, 'index'])->name('index');
+        Route::get('{user}', [UserController::class, 'show'])->name('show');
+        Route::patch('{user}/status', [UserController::class, 'updateStatus'])
+            ->middleware('throttle:global')
+            ->name('update-status');
+    });
+});
 
 Route::middleware(['auth', 'verified', 'admin'])->prefix('admin/categories')->name('admin.categories.')->group(function () {
     Route::get('/', [CategoryController::class, 'index'])->name('index');
