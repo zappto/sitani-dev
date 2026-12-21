@@ -23,4 +23,9 @@ class ProductPolicy
     {
         return $product->seller_id !== $user->id;
     }
+
+    public function moderate(User $user, Product $product): bool
+    {
+        return $user->isAdmin();
+    }
 }
