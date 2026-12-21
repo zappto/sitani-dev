@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\SellerController;
 use App\Http\Controllers\Admin\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -14,6 +15,13 @@ Route::middleware(['auth', 'verified', 'admin'])->prefix('admin')->name('admin.'
         Route::get('/', [UserController::class, 'index'])->name('index');
         Route::get('{user}', [UserController::class, 'show'])->name('show');
         Route::patch('{user}/status', [UserController::class, 'updateStatus'])
+            ->middleware('throttle:global')
+            ->name('update-status');
+    });
+
+    Route::prefix('sellers')->name('sellers.')->group(function () {
+        Route::get('/', [SellerController::class, 'index'])->name('index');
+        Route::patch('{sellerProfile}/status', [SellerController::class, 'updateStatus'])
             ->middleware('throttle:global')
             ->name('update-status');
     });
