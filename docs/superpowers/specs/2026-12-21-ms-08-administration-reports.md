@@ -225,6 +225,17 @@ Perintah verifikasi:
 10. UI Admin dan form laporan memenuhi data-test, menampilkan error/empty state, tidak overflow 390px, target sentuh utama minimal 44px, dan tidak menghasilkan page error.
 11. Semua test Unit, Regression, Integration, E2E lulus tanpa suppression; quality gate lulus.
 
+## Hasil Verifikasi (21 Desember 2026)
+
+- Unit: `php artisan test --compact tests/Unit/Admin` (container PHP 8.4 + PostgreSQL 19) -> 8 test lulus, 30 assertion.
+- Integration: `php artisan test --compact tests/Integration/Admin` -> seluruh test lulus tanpa kegagalan (termasuk ReportSubmission, Dashboard/Users, Seller, Product Moderation, Report Management).
+- Regression: `php artisan test --compact tests/Regression/AdminRegressionTest.php` -> 4 test lulus.
+- Suite PHP penuh: `composer test` di container -> exit 0, 467 test dijalankan (55 passed tanpa warning, 412 warnings `file_get_contents(/app/.env)` karena `.env` tidak dibuat di worktree; 0 failure, 5278 assertions). `vendor/bin/pint --test` lulus 256 file dan `vendor/phpstan/phpstan/phpstan analyse` lulus tanpa error.
+- Frontend: `bun run check` lulus (format, ESLint, knip, jscpd 0 clone baru), `bun run types:check` lulus, `bun run build` lulus.
+- E2E: `BASE_URL=http://127.0.0.1:8001 bash tests/E2E/ms-08-administration-reports.sh` lulus; regresi `ms-04-catalog-discovery.sh`, `ms-02-seller-profile.sh`, `ms-07-communication.sh`, dan `ms-10-mobile-first.sh` lulus (setelah database dev di-seed `DatabaseSeeder` untuk akun `test@example.com`).
+- Security diff review (`security-audit` mode diff review, base `origin/dev-zapp`): gate exit 0, 0 findings.
+- Catatan lingkungan: `composer ci:check` utuh tidak dijalankan sebagai satu perintah karena image test PHP tidak memiliki `bun`; komponen backend (`composer test`) dan frontend (`bun run check`, `bun run types:check`, `bun run build`) dijalankan terpisah. PHP CLI host tidak tersedia sehingga test PHP dan server E2E memakai container.
+
 ## Asumsi dan Risiko
 
 - Admin E2E membutuhkan akun admin dari `AdminUserSeeder` dengan kredensial env `E2E_ADMIN_EMAIL`/`E2E_ADMIN_PASSWORD` (default `admin@sitani.test`/`password`); server E2E membutuhkan database dev ter-migrate dan storage link.
