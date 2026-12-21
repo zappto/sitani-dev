@@ -7,6 +7,7 @@ namespace App\Http\Resources;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\SellerProfile;
+use App\Support\WhatsAppLink;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -46,6 +47,10 @@ final class ProductDetailResource extends JsonResource
                     'contact' => $seller->contact,
                     'location' => $seller->location,
                     'profile_url' => route('sellers.show', $seller),
+                    'whatsapp_url' => WhatsAppLink::build(
+                        $seller->contact,
+                        "Halo, saya ingin bertanya tentang {$product->name} di SITANI.",
+                    ),
                 ]
                 : null,
         ];

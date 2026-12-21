@@ -48,6 +48,7 @@ export type ProductSeller = {
     contact: string;
     location: string;
     profile_url: string;
+    whatsapp_url: string | null;
 };
 
 export type ProductDetail = {

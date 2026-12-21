@@ -2,7 +2,6 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/currency';
-import { buildWhatsAppUrl } from '@/lib/whatsapp';
 import { login } from '@/routes';
 import { create as createOrder } from '@/routes/orders';
 import { index } from '@/routes/products';
@@ -36,18 +35,6 @@ function ProductImage({ product }: { product: ProductDetail }) {
             data-test="product-detail-image"
         />
     );
-}
-
-function contactMessage(product: ProductDetail): string {
-    return `Halo, saya ingin bertanya tentang ${product.name} di SITANI.`;
-}
-
-function buildContactUrl(product: ProductDetail): string | null {
-    const contact = product.seller?.contact ?? null;
-
-    return contact !== null
-        ? buildWhatsAppUrl(contact, contactMessage(product))
-        : null;
 }
 
 function StockUnavailableNotice() {
@@ -88,7 +75,7 @@ function GuestActions({ product }: { product: ProductDetail }) {
 }
 
 function AuthenticatedActions({ product }: { product: ProductDetail }) {
-    const contactUrl = buildContactUrl(product);
+    const contactUrl = product.seller?.whatsapp_url ?? null;
 
     return (
         <div className="space-y-3">

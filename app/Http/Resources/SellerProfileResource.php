@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Models\SellerProfile;
+use App\Support\WhatsAppLink;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -30,6 +31,10 @@ final class SellerProfileResource extends JsonResource
             'description' => $seller->description,
             'contact' => $seller->contact,
             'location' => $seller->location,
+            'whatsapp_url' => WhatsAppLink::build(
+                $seller->contact,
+                'Halo, saya ingin bertanya tentang produk Anda di SITANI.',
+            ),
             ...$coordinates,
             'status' => $seller->status->value,
         ];

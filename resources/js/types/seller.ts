@@ -12,6 +12,7 @@ export type SellerProfileStatus = 'active' | 'suspended';
 export type SellerProfile = SellerProfileFieldValues & {
     id: string;
     status: SellerProfileStatus;
+    whatsapp_url: string | null;
 };
 
 export type PublicSellerProfile = Omit<SellerProfile, 'latitude' | 'longitude'>;
