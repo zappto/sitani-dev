@@ -7,6 +7,7 @@ namespace App\Http\Resources;
 use App\Models\Category;
 use App\Models\Product;
 use App\Models\SellerProfile;
+use App\Models\User;
 use App\Support\WhatsAppLink;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -25,6 +26,7 @@ final class ProductDetailResource extends JsonResource
         $product = $this->resource;
         $category = $product->category;
         $seller = $product->seller->sellerProfile;
+        $viewer = $request->user();
 
         return [
             'id' => $product->id,
@@ -34,6 +36,7 @@ final class ProductDetailResource extends JsonResource
             'unit' => $product->unit,
             'stock' => $product->stock,
             'is_orderable' => $product->isOrderable(),
+            'can_report' => $viewer instanceof User && $viewer->id !== $product->seller_id,
             'image_url' => $product->imageUrl(),
             'location' => $product->location,
             'category' => $category instanceof Category

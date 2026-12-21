@@ -18,4 +18,9 @@ class ProductPolicy
     {
         return $product->seller_id === $user->id;
     }
+
+    public function report(User $user, Product $product): bool
+    {
+        return $product->seller_id !== $user->id;
+    }
 }
