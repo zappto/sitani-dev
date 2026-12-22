@@ -330,16 +330,17 @@ assert_text_contains "[data-test=admin-review-row]" "${PRODUCT_NAME}"
 assert_text_contains "[data-test=admin-review-row]" "${REVIEW_BODY}"
 assert_text_contains "[data-test=admin-review-row]" "${BUYER_NAME}"
 assert_text_contains "[data-test=admin-review-row]" "Tampil"
-agent-browser click "[data-test=admin-review-takedown-button]" >/dev/null
-agent-browser wait "[data-test=review-takedown-sheet]" >/dev/null
-agent-browser wait 250 >/dev/null
-agent-browser click "[data-test=confirm-review-takedown-button]" >/dev/null
-agent-browser wait --fn "document.querySelector('[data-test=admin-review-status]')?.textContent?.trim() === 'Disembunyikan'" >/dev/null
 
 agent-browser set viewport 390 844 >/dev/null
 assert_no_horizontal_overflow "admin reviews mobile"
 assert_min_target_height "[data-test=admin-review-takedown-button]" "admin reviews mobile"
 agent-browser set viewport 1280 900 >/dev/null
+
+agent-browser click "[data-test=admin-review-takedown-button]" >/dev/null
+agent-browser wait "[data-test=review-takedown-sheet]" >/dev/null
+agent-browser wait 250 >/dev/null
+agent-browser click "[data-test=confirm-review-takedown-button]" >/dev/null
+agent-browser wait --fn "document.querySelector('[data-test=admin-review-status]')?.textContent?.trim() === 'Disembunyikan'" >/dev/null
 
 agent-browser open "${DETAIL_URL}" >/dev/null
 agent-browser wait --load networkidle >/dev/null
