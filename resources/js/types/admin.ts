@@ -1,4 +1,5 @@
 import type { ProductStatus } from './product';
+import type { ReviewStatus } from './review';
 
 export type UserRole = 'buyer' | 'admin';
 export type UserStatus = 'active' | 'suspended';
@@ -143,7 +144,28 @@ export type ReportProduct = {
     seller_name: string | null;
 };
 
+export type AdminReview = {
+    id: string;
+    rating: number;
+    body: string | null;
+    status: ReviewStatus;
+    status_label: string;
+    created_at: string | null;
+    buyer: {
+        name: string;
+    } | null;
+    product: {
+        id: string;
+        name: string;
+    } | null;
+    seller: {
+        id: string;
+        seller_name: string;
+    } | null;
+};
+
 export type AdminUsersPage = Paginated<AdminUserSummary>;
 export type AdminSellersPage = Paginated<AdminSeller>;
 export type AdminProductsPage = Paginated<AdminProduct>;
 export type AdminReportsPage = Paginated<AdminReport>;
+export type AdminReviewsPage = Paginated<AdminReview>;

@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
@@ -89,6 +90,20 @@ class Product extends Model
         return $this->image !== null ? Storage::disk('public')->url($this->image) : null;
     }
 
+    public function ratingAverage(): ?float
+    {
+        $value = $this->getAttributes()['rating_average'] ?? null;
+
+        return is_numeric($value) ? round((float) $value, 2) : null;
+    }
+
+    public function ratingCount(): int
+    {
+        $value = $this->getAttributes()['rating_count'] ?? 0;
+
+        return is_numeric($value) ? (int) $value : 0;
+    }
+
     /**
      * @return BelongsTo<User, $this>
      */
@@ -103,6 +118,14 @@ class Product extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    /**
+     * @return HasMany<Review, $this>
+     */
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(Review::class);
     }
 
     /**

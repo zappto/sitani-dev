@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Resources;
 
 use App\Models\SellerProfile;
+use App\Support\ReviewSummary;
 use App\Support\WhatsAppLink;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -21,9 +22,7 @@ final class SellerProfileResource extends JsonResource
     {
         /** @var SellerProfile $seller */
         $seller = $this->resource;
-        $coordinates = $request->user()?->id === $seller->user_id
-            ? ['latitude' => $seller->latitude, 'longitude' => $seller->longitude]
-            : [];
+        $coordinates = $this->coordinates($request, $seller);
 
         return [
             'id' => $seller->id,
@@ -36,7 +35,20 @@ final class SellerProfileResource extends JsonResource
                 'Halo, saya ingin bertanya tentang produk Anda di SITANI.',
             ),
             ...$coordinates,
+            ...ReviewSummary::forSeller($seller->user_id),
             'status' => $seller->status->value,
         ];
+    }
+
+    /**
+     * @return array{latitude: string|null, longitude: string|null}|array{}
+     */
+    private function coordinates(Request $request, SellerProfile $seller): array
+    {
+        if ($request->user()?->id !== $seller->user_id) {
+            return [];
+        }
+
+        return ['latitude' => $seller->latitude, 'longitude' => $seller->longitude];
     }
 }

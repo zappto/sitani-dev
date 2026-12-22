@@ -8,6 +8,7 @@ use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Models\OrderStatusHistory;
+use App\Models\Review;
 use App\Models\SellerProfile;
 use Illuminate\Http\Request;
 
@@ -21,7 +22,7 @@ final class OrderDetailResource extends OrderResource
         $isBuyer = $this->viewerIsBuyer($request, $order);
         $sellerProfile = $isBuyer ? $order->seller->sellerProfile : null;
 
-        return [
+        $payload = [
             ...$this->orderHeader($order),
             'notes' => $order->notes,
             'created_at' => $order->created_at?->toIso8601String(),
@@ -44,6 +45,21 @@ final class OrderDetailResource extends OrderResource
                 ]
                 : null,
         ];
+
+        if ($isBuyer) {
+            $payload['can_review'] = $order->status === OrderStatus::Completed && $order->review === null;
+            $payload['review'] = $order->review instanceof Review
+                ? [
+                    'rating' => $order->review->rating,
+                    'body' => $order->review->body,
+                    'status' => $order->review->status->value,
+                    'status_label' => $order->review->status->label(),
+                    'created_at' => $order->review->created_at?->toIso8601String(),
+                ]
+                : null;
+        }
+
+        return $payload;
     }
 
     /**

@@ -14,6 +14,8 @@ use Illuminate\Http\Resources\Json\JsonResource;
  */
 final class CatalogProductResource extends JsonResource
 {
+    private const int DISTANCE_PRECISION = 2;
+
     /**
      * @return array<string, mixed>
      */
@@ -38,7 +40,11 @@ final class CatalogProductResource extends JsonResource
                 ? ['id' => $category->id, 'name' => $category->name]
                 : null,
             'seller_name' => $sellerProfile?->seller_name,
-            'distance_km' => is_numeric($distance) ? round((float) $distance, 2) : null,
+            'distance_km' => is_numeric($distance)
+                ? round((float) $distance, self::DISTANCE_PRECISION)
+                : null,
+            'rating_average' => $product->ratingAverage(),
+            'rating_count' => $product->ratingCount(),
         ];
     }
 }

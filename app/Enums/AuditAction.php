@@ -13,4 +13,5 @@ enum AuditAction: string
     case ProductTakenDown = 'product_taken_down';
     case ReportResolved = 'report_resolved';
     case ReportDismissed = 'report_dismissed';
+    case ReviewTakenDown = 'review_taken_down';
 }

@@ -28,6 +28,8 @@ final class ProductSummaryResource extends JsonResource
             'unit' => $product->unit,
             'stock' => $product->stock,
             'image_url' => $product->imageUrl(),
+            'rating_average' => $product->ratingAverage(),
+            'rating_count' => $product->ratingCount(),
         ];
     }
 }

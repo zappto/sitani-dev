@@ -6,6 +6,7 @@ namespace App\Actions\Catalog;
 
 use App\Data\CatalogSearchData;
 use App\Models\Product;
+use App\Support\ProductReviewQuery;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 
@@ -39,13 +40,16 @@ final class ListCatalogProducts
                 'location',
                 'status',
                 'created_at',
-            ])
-            ->when($pattern !== null, function (Builder $query) use ($pattern): void {
-                $query->where(function (Builder $query) use ($pattern): void {
-                    $query->whereLike('name', $pattern, caseSensitive: false)
-                        ->orWhereLike('description', $pattern, caseSensitive: false);
-                });
-            })
+            ]);
+
+        ProductReviewQuery::applySummary($query);
+
+        $query->when($pattern !== null, function (Builder $query) use ($pattern): void {
+            $query->where(function (Builder $query) use ($pattern): void {
+                $query->whereLike('name', $pattern, caseSensitive: false)
+                    ->orWhereLike('description', $pattern, caseSensitive: false);
+            });
+        })
             ->when($search->categoryId !== null, function (Builder $query) use ($search): void {
                 $query->where('products.category_id', $search->categoryId);
             })

@@ -10,6 +10,7 @@ import {
     LogOut,
     Package,
     ShieldCheck,
+    Star,
     Store,
     Tags,
     UserRound,
@@ -200,6 +201,14 @@ function AdminAccountLinks({
                 onNavigate={onNavigate}
             >
                 <Flag className="size-5" aria-hidden="true" />
+            </AccountLink>
+            <AccountLink
+                href={admin.reviews.index()}
+                label="Ulasan"
+                testId="mobile-account-admin-reviews"
+                onNavigate={onNavigate}
+            >
+                <Star className="size-5" aria-hidden="true" />
             </AccountLink>
         </>
     );

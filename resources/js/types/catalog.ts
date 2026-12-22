@@ -1,3 +1,5 @@
+import type { PublicReview } from './review';
+
 export type CatalogCategory = {
     id: string;
     name: string;
@@ -15,6 +17,8 @@ export type CatalogProduct = {
     category: CatalogCategory | null;
     seller_name: string | null;
     distance_km: number | null;
+    rating_average: number | null;
+    rating_count: number;
 };
 
 export type CatalogFilters = {
@@ -49,6 +53,8 @@ export type ProductSeller = {
     location: string;
     profile_url: string;
     whatsapp_url: string | null;
+    rating_average: number | null;
+    rating_count: number;
 };
 
 export type ProductDetail = {
@@ -63,5 +69,8 @@ export type ProductDetail = {
     image_url: string | null;
     location: string;
     category: CatalogCategory | null;
+    rating_average: number | null;
+    rating_count: number;
+    reviews: PublicReview[];
     seller: ProductSeller | null;
 };

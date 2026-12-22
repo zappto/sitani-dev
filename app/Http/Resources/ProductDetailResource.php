@@ -8,6 +8,7 @@ use App\Models\Category;
 use App\Models\Product;
 use App\Models\SellerProfile;
 use App\Models\User;
+use App\Support\ReviewSummary;
 use App\Support\WhatsAppLink;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -30,6 +31,9 @@ final class ProductDetailResource extends JsonResource
         $categoryPayload = $category instanceof Category
             ? ['id' => $category->id, 'name' => $category->name]
             : null;
+        $reviews = $product->relationLoaded('reviews')
+            ? ReviewResource::collection($product->reviews)->resolve($request)
+            : [];
 
         return [
             'id' => $product->id,
@@ -43,6 +47,9 @@ final class ProductDetailResource extends JsonResource
             'image_url' => $product->imageUrl(),
             'location' => $product->location,
             'category' => $categoryPayload,
+            'rating_average' => $product->ratingAverage(),
+            'rating_count' => $product->ratingCount(),
+            'reviews' => $reviews,
             'seller' => $seller instanceof SellerProfile
                 ? [
                     'id' => $seller->id,
@@ -55,6 +62,7 @@ final class ProductDetailResource extends JsonResource
                         $seller->contact,
                         "Halo, saya ingin bertanya tentang {$product->name} di SITANI.",
                     ),
+                    ...ReviewSummary::forSeller($seller->user_id),
                 ]
                 : null,
         ];

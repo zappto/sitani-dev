@@ -13,6 +13,7 @@ trait PreparesOrderDetail
     {
         $order->load([
             'items',
+            'review',
             'statusHistories' => function (HasMany $query): void {
                 $query->with('changedBy:id,name')
                     ->orderBy('created_at')

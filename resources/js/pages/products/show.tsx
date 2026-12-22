@@ -1,5 +1,7 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import type { ReactElement } from 'react';
+import { ProductReviewList } from '@/components/reviews/product-review-list';
+import { RatingSummary } from '@/components/reviews/rating-summary';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/currency';
@@ -157,6 +159,12 @@ function SellerInformation({ seller }: { seller: ProductSeller | null }) {
                     <p className="font-medium break-words text-foreground">
                         {seller.seller_name}
                     </p>
+                    <RatingSummary
+                        average={seller.rating_average}
+                        count={seller.rating_count}
+                        testId="seller-rating-summary"
+                        label="Rating Seller"
+                    />
                     {seller.description !== null && (
                         <p className="text-sm break-words text-muted-foreground">
                             {seller.description}
@@ -300,6 +308,13 @@ export default function ProductShow({ product }: Props) {
                                 Lokasi produk: {product.location}
                             </p>
 
+                            <RatingSummary
+                                average={product.rating_average}
+                                count={product.rating_count}
+                                testId="product-rating-summary"
+                                label="Rating produk"
+                            />
+
                             <div
                                 data-test="mobile-product-action-bar"
                                 className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-lg backdrop-blur-sm lg:static lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none"
@@ -316,6 +331,19 @@ export default function ProductShow({ product }: Props) {
                         />
                         <SellerInformation seller={product.seller} />
                     </div>
+
+                    <section
+                        className="min-w-0 space-y-3 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5"
+                        aria-labelledby="product-reviews-heading"
+                    >
+                        <h2
+                            id="product-reviews-heading"
+                            className="text-lg font-semibold tracking-tight"
+                        >
+                            Ulasan Pembeli
+                        </h2>
+                        <ProductReviewList reviews={product.reviews} />
+                    </section>
                 </div>
             </div>
         </>
