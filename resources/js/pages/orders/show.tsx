@@ -7,6 +7,7 @@ import {
     OrderDetailContent,
     OrderDetailHeader,
 } from '@/components/orders/order-detail-sections';
+import { OrderReviewSection } from '@/components/reviews/order-review-section';
 import { Button } from '@/components/ui/button';
 import { index as ordersIndex } from '@/routes/orders';
 import type { OrderDetail } from '@/types';
@@ -97,6 +98,8 @@ export default function OrderShow({ order }: Props) {
                     </Link>
 
                     <OrderDetailHeader order={order} title="Detail Pesanan" />
+
+                    <OrderReviewSection order={order} />
 
                     {canCancel && (
                         <section

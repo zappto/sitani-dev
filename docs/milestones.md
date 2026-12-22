@@ -4,27 +4,27 @@ Dokumen ini memecah PRD SITANI v1.0 menjadi milestone per fitur. Sumber requirem
 
 Status: `[x]` selesai, `[~]` sedang/parsial, `[ ]` belum, `[!]` terblokir keputusan.
 
+Status MVP: **selesai** per 21 Desember 2026 pada `dev-zapp` (merge PR #25, MS-09). Fokus berikutnya adalah fase pasca-MVP (MS-11 sampai MS-18).
+
 ## Baseline repo saat ini
 
-- Stack: Laravel 13.47, Inertia v3, React 19.3.1, TypeScript strict, ESLint type-aware, Vite+ formatter, mapcn/maplibre-gl.
-- Sudah tersedia dari starter kit: registrasi, login, logout, reset password, verifikasi email, 2FA, passkey, profil settings, dashboard placeholder.
-- Belum ada domain SITANI: seller, kategori, produk, katalog, pencarian lokasi, pesanan, komunikasi, laporan, admin.
-- Quality gate frontend yang tersedia: `bun run check`, `bun run types:check`. Build/test PHP belum dapat diverifikasi lokal karena PHP/Composer tidak tersedia.
+- Stack: Laravel 13, Inertia v3, React 19.3.1, TypeScript strict, ESLint type-aware, Vite+ formatter, mapcn/maplibre-gl, Geoapify, design token light mode di `resources/css/app.css`.
+- Domain MVP tersedia: auth/akun, Seller/profil, kategori/produk, katalog/pencarian/lokasi, pesanan + riwayat + pembayaran manual, WhatsApp, admin/laporan, notifikasi/dashboard, hardening.
+- Bukti MVP: `tests/Unit`, `tests/Feature`, `tests/Integration`, `tests/Regression`, `tests/E2E`, `docs/acceptance-matrix-ms-09.md`, dan `docs/operations/`.
+- Quality gate tersedia: `bun run check` (format, ESLint, knip, jscpd), `bun run types:check`, `composer ci:check`; build/test PHP tidak dijalankan pada pembaruan dokumen ini.
 
 ## Ringkasan milestone
 
-| Milestone | Cakupan                                           | Prioritas | PRD                         |
-| --------- | ------------------------------------------------- | --------- | --------------------------- |
-| MS-00     | Fondasi domain, peran, dan akses                  | P0        | FR-AUTH-04, FR-ADMIN-01     |
-| MS-01     | Authentication & Account                          | P0        | FR-AUTH-01..04              |
-| MS-02     | Seller Management                                 | P0        | FR-SELLER-01..02            |
-| MS-03     | Category & Product Management                     | P0/P1     | FR-PROD-01..05, FR-ADMIN-03 |
-| MS-04     | Catalog & Product Discovery                       | P0        | FR-SEARCH-01, 02, 05        |
-| MS-05     | Filter & Location Search                          | P0/P1     | FR-SEARCH-03..04            |
-| MS-06     | Order Management                                  | P0/P1     | FR-ORDER-01..05, FR-PAY-01  |
-| MS-07     | Communication                                     | P0        | FR-COMM-01                  |
-| MS-08     | Administration & Reports                          | P0/P1     | FR-ADMIN-01..04             |
-| MS-09     | Notifications, Dashboard, Hardening & MVP Release | P1        | NFR, Bab 17                 |
+| Milestone             | Cakupan                                                                                                                          | Prioritas          | Status                                  |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------ | --------------------------------------- |
+| MS-00..MS-09          | Fondasi, auth, Seller, produk/kategori, katalog/pencarian, pesanan, komunikasi, admin/laporan, notifikasi, hardening & rilis MVP | P0/P1              | `[x]` Selesai                           |
+| MS-10                 | Mobile-first & UX hardening                                                                                                      | P0/P1              | `[x]` Selesai                           |
+| MS-11                 | Rating & ulasan                                                                                                                  | Future / Phase 3   | `[x]` Selesai                           |
+| MS-12                 | Dashboard & laporan penjualan Seller                                                                                             | Future / Phase 3   | `[ ]` Berikutnya; tanpa payment gateway |
+| MS-13                 | Analytics lanjutan, rekomendasi produk & pencarian geografis lanjutan                                                            | Future / Phase 4   | `[ ]` Butuh kebijakan data & biaya      |
+| MS-14                 | Integrasi kurir/notifikasi eksternal & optimasi performa                                                                         | Future / Phase 4   | `[ ]` Butuh keputusan vendor & budget   |
+| MS-15                 | Payment Gateway, rekonsiliasi & komisi transaksi                                                                                 | Future / Phase 2   | `[ ]` Dikerjakan terakhir; butuh mitra  |
+| Backlog setelah MS-15 | Top Up saldo, Escrow/sengketa, promosi berbayar, paket langganan Seller                                                          | Future / Phase 2-3 | `[!]` Terblokir payment gateway         |
 
 ## MS-00 — Fondasi domain, peran, dan akses (P0)
 
@@ -167,27 +167,140 @@ Ref: MVP acceptance Bab 9.3, completion/release criteria Bab 17, NFR.
 
 Definition of done: seluruh FR P0 memiliki test dan lulus; acceptance criteria Bab 9.3/17 terpenuhi; tidak ada bug kritis pada alur utama.
 
-## Backlog di luar MVP (Future)
+## MS-10 — Mobile-first & UX Hardening (P0/P1) — selesai
 
-- FR-PAY-02 Top Up saldo (Future).
-- FR-PAY-03 Escrow dan payment gateway (Future, butuh mitra dan tinjauan legal).
-- Promosi produk berbayar, paket langganan Seller, analitik lanjutan, rekomendasi AI, integrasi kurir, manajemen logistik (Future).
+Ref: NFR-UX-01..05, PRD Bab 11, `docs/superpowers/specs/2026-12-18-mobile-first-design.md`.
 
-## Keputusan terbuka PRD
+- [x] Layout mobile-first dan navigasi mobile.
+- [x] Location picker bottom sheet di mobile.
+- [x] Empty/loading/error state dan error boundary.
+- [x] E2E `tests/E2E/ms-10-mobile-first.sh` dan regresi terkait lulus.
+- [x] Bukti di `docs/acceptance-matrix-ms-09.md`.
 
-| ID    | Pertanyaan                                                     | Menahan milestone |
-| ----- | -------------------------------------------------------------- | ----------------- |
-| OQ-01 | Aktivasi Seller otomatis atau approval Admin                   | MS-02, MS-08      |
-| OQ-02 | Sumber lokasi: GPS, alamat manual, atau kombinasi              | MS-05             |
-| OQ-03 | Jarak: radius atau urutan jarak                                | MS-05             |
-| OQ-04 | Satu pesanan satu Seller atau multi-seller                     | MS-06             |
-| OQ-05 | Komunikasi: WhatsApp atau in-app chat                          | MS-07             |
-| OQ-06 | Stok dipotong saat order, direservasi, atau setelah konfirmasi | MS-06             |
-| OQ-07 | Siapa yang dapat membatalkan dan pada status apa               | MS-06             |
-| OQ-08 | Kriteria pesanan selesai                                       | MS-06             |
-| OQ-09 | Biaya pengiriman dicatat atau tidak                            | MS-06             |
-| OQ-10 | Verifikasi Seller                                              | MS-02             |
-| OQ-11 | Kategori dan satuan terstandarisasi atau fleksibel             | MS-03             |
-| OQ-12 | Kebijakan produk mudah rusak                                   | MS-03             |
-| OQ-13 | Perhitungan komisi                                             | Future            |
-| OQ-14 | Mekanisme Top Up/Escrow                                        | Future            |
+Definition of done: halaman utama bebas overflow horizontal di viewport mobile dan seluruh alur utama tetap berfungsi di desktop/mobile.
+
+## MS-11 — Rating & Ulasan (Future/Phase 3) — selesai
+
+Ref: PRD Bab 10 Phase 3, R-04.
+
+- [x] Tetapkan aturan: hanya Buyer dengan pesanan `completed`, satu ulasan per item/order, rentang rating, panjang teks, dan kebijakan moderasi.
+- [x] Tabel ulasan + agregat rating produk/Seller yang dihitung di database.
+- [x] UI tulis ulasan dan tampilan rating; tidak ada ulasan palsu atau data pribadi.
+- [x] Moderasi/laporan ulasan oleh Admin dan audit tindakan.
+- [x] Test: ulasan sebelum selesai, duplikat, IDOR, rating tidak valid, dan take-down.
+- [x] Bukti: `docs/superpowers/specs/2026-12-22-ms-11-ratings-reviews.md`, Unit/Integration/Regression/E2E lulus.
+
+Definition of done: ulasan hanya berasal dari transaksi selesai, agregat akurat, dan pelanggaran dapat dimoderasi.
+
+## MS-12 — Dashboard & Laporan Penjualan Seller (Future/Phase 3)
+
+Ref: PRD Bab 10 Phase 3, Bab 13.
+
+- [ ] Tetapkan metrik laporan (omzet, jumlah pesanan, produk terlaris), periode, dan batas ukuran respons.
+- [ ] Dashboard penjualan Seller: ringkasan penjualan, pesanan, produk terlaris dengan query agregasi database dan batas waktu/ukuran.
+- [ ] Laporan dapat difilter periode; export (jika ada) diproses aman dengan batas ukuran.
+- [ ] Hanya Seller aktif yang dapat melihat data miliknya; akses lintas penjual ditolak dan tidak membocorkan PII.
+- [ ] Test: otorisasi Seller, akses lintas penjual, laporan kosong, periode tidak valid, dan query performance.
+
+Definition of done: Seller melihat laporan penjualannya sendiri dengan batas aman; fitur ini tidak bergantung pada payment gateway.
+
+## MS-13 — Analytics Lanjutan, Rekomendasi Produk & Pencarian Geografis Lanjutan (Future/Phase 4)
+
+Ref: PRD Bab 10 Phase 4, Bab 13, OQ-02/OQ-03 lanjutan.
+
+- [ ] Tetapkan metrik bisnis/operasional, retensi data, consent, dan anonimisasi; jangan kumpulkan PII tanpa dasar.
+- [ ] Pipeline analitik/metrik agregat dengan batas resource; tidak membebani request user.
+- [ ] Rekomendasi produk (jika dipakai) punya fallback deterministik, evaluasi kualitas, dan tidak memakai data pribadi tanpa persetujuan.
+- [ ] Tingkatkan pencarian geografis (indeks/strategi spasi) dan ukur dampak performa di database.
+- [ ] Eksperimen/rekomendasi tidak boleh mengubah harga, stok, atau hak akses.
+- [ ] Test: query berat, fallback, data kosong, privasi, dan regresi pencarian.
+
+Definition of done: fitur analitik/rekomendasi/geografis terbukti terukur, aman privasi, dan tidak memperlambat alur transaksi.
+
+## MS-14 — Integrasi Eksternal & Optimasi Performa (Future/Phase 4)
+
+Ref: PRD Bab 10 Phase 4, Bab 12.
+
+- [ ] Tetapkan kebutuhan integrasi kurir/notifikasi eksternal, vendor, biaya, kontrak, dan API key di server.
+- [ ] Adapter untuk layanan eksternal dengan timeout, retry terbatas, idempotency, dan pemantauan kegagalan.
+- [ ] Optimasi gambar/CDN, bundle frontend, query/index database, cache data aman, dan queue untuk tugas lambat.
+- [ ] Ukur baseline p75 LCP/INP/CLS dan performa endpoint sebelum/sesudah; jangan klaim skor tanpa pengukuran.
+- [ ] Uji beban, backup/restore, dan review keamanan sebelum rilis.
+
+Definition of done: integrasi eksternal stabil dan terikat anggaran; target performa terukur dan tidak ada regresi kritis.
+
+## MS-15 — Payment Gateway, Rekonsiliasi & Komisi (Future/Phase 2, dikerjakan terakhir)
+
+Ref: PG-06, FR-PAY-01, BR-18, OQ-13, PRD Bab 10 Phase 2, Bab 12.
+
+Milestone pembayaran ditempatkan di akhir urutan bernomor. Fitur yang bergantung padanya tidak dijadwalkan sebelum milestone ini selesai.
+
+- [!] Pilih penyedia payment gateway dan setujui biaya, kontrak, serta aspek legal; API key disimpan di server, bukan `VITE_*`.
+- [ ] Skema pembayaran: status pembayaran eksplisit (`unpaid`, `pending`, `paid`, `expired`, `failed`, `refunded`), payment records, dan idempotency key.
+- [ ] Adapter provider: buat pembayaran per pesanan, verifikasi signature callback/webhook, timeout, retry aman, dan rate limit.
+- [ ] Sinkronisasi status pembayaran ke pesanan tanpa mengubah state machine pesanan diam-diam; audit setiap perubahan.
+- [ ] Riwayat transaksi Buyer/Seller dan notifikasi pembayaran; hanya field yang dibutuhkan.
+- [ ] Aturan komisi transaksi (OQ-13) dihitung di server, disimpan di ledger/records, dan tidak dapat dimanipulasi client.
+- [ ] Test: callback palsu/duplikat, nominal salah, pesanan tidak ditemukan, IDOR, timeout provider, refund, dan rekonsiliasi.
+- [ ] Wajib review legal/keamanan sebelum mengaktifkan di produksi.
+
+Definition of done: pembayaran digital tercatat konsisten dengan order, callback terverifikasi, tidak ada double-credit/double-charge, dan komisi dapat diaudit.
+
+## Backlog setelah Payment Gateway (terblokir MS-15, belum dijadwalkan)
+
+Milestone berikut bergantung pada payment gateway dan keputusan produk/mitra. Jangan mulai sebelum MS-15 selesai dan keputusan terkait tersedia.
+
+### Top Up Saldo
+
+Ref: FR-PAY-02, OQ-14.
+
+- [ ] Tentukan model saldo dan ledger immutable (integer minor unit), batas minimal/maksimal, expiry, biaya, dan kebijakan refund.
+- [ ] Endpoint Top Up membuat permintaan pembayaran ke provider; saldo hanya bertambah setelah pembayaran terverifikasi.
+- [ ] Semua mutasi saldo punya catatan transaksi dan referensi unik; callback duplikat idempotent.
+- [ ] UI pilih nominal, riwayat mutasi, status pending/gagal; validasi server.
+- [ ] Test: nominal 0/negatif/di luar batas, callback ganda, pembayaran kedaluwarsa, akses saldo pengguna lain.
+
+Definition of done: saldo pengguna hanya berubah dari transaksi terverifikasi dan seluruh mutasi dapat ditelusuri.
+
+### Escrow, Refund & Sengketa
+
+Ref: FR-PAY-03, BR-18, R-10, OQ-14.
+
+- [!] Pilih penyedia escrow-capable dan selesaikan tinjauan legal/regulasi; SITANI tidak menyimpan dana pengguna secara mandiri.
+- [ ] Kontrak status escrow: ditahan, dilepas, dikembalikan, disengketakan; transisi hanya dari server.
+- [ ] Pelepasan dana mengikuti aturan penyelesaian pesanan; pembatalan/refund mengikuti kesepakatan dan ketentuan provider.
+- [ ] Alur sengketa: Buyer/Seller mengajukan bukti, Admin meninjau, keputusan tercatat di audit dan notifikasi.
+- [ ] Test: transisi ilegal, release ganda, refund sebagian/penuh, sengketa, otorisasi, dan rekonsiliasi dengan provider.
+- [ ] Review keamanan dan legal sebelum rilis.
+
+Definition of done: dana ditahan/dilepas melalui provider sesuai ketentuan, sengketa terselesaikan dengan jejak audit, dan tidak ada dana yang dikelola langsung oleh SITANI.
+
+### Promosi Produk Berbayar
+
+Ref: PRD Bab 10 Phase 3, PG-07.
+
+- [ ] Tetapkan model harga, durasi, posisi tampil, kuota, dan kebijakan refund promosi.
+- [ ] Seller dapat membeli promosi produk melalui payment gateway MS-15.
+- [ ] Promosi punya periode aktif, status, dan audit; produk yang diturunkan Admin tidak boleh tampil sebagai promosi.
+- [ ] Penandaan promosi jelas dan tidak menyesatkan; moderasi Admin tersedia.
+- [ ] Test: pembayaran gagal, promosi kedaluwarsa, double-spend, produk nonaktif, dan otorisasi Seller.
+
+Definition of done: promosi berbayar hanya aktif setelah pembayaran valid, dapat dihentikan Admin, dan tercatat untuk audit/rekonsiliasi.
+
+### Paket Langganan Seller
+
+Ref: PRD Bab 10 Phase 3.
+
+- [ ] Tetapkan paket, harga, fitur yang diberikan, dan batas pemakaian.
+- [ ] Entitlement paket divalidasi di server untuk fitur yang dibatasi; downgrade tidak menghapus data historis.
+- [ ] Billing langganan melalui MS-15, status aktif/kedaluwarsa, invoice sederhana, dan audit.
+- [ ] Test: otorisasi Seller, entitlement, pembayaran gagal/kedaluwarsa, dan downgrade.
+
+Definition of done: fitur berbayar mengikuti entitlement yang sah dan billing tercatat untuk audit.
+
+## Status keputusan
+
+- OQ-01 sampai OQ-12 sudah diputuskan dan dicatat di [docs/product-decisions.md](product-decisions.md).
+- OQ-13 (komisi) dan OQ-14 (Top Up/Escrow) belum diputuskan; keduanya menahan MS-15 dan backlog setelah payment gateway sampai ada keputusan produk, mitra, dan tinjauan legal.
+- Payment gateway berada di akhir urutan milestone bernomor (MS-15). Top Up, Escrow, promosi berbayar, dan paket langganan berada di backlog setelah MS-15 dan belum diberi nomor urut implementasi.
+- Keputusan baru yang wajib ditetapkan sebelum milestone terkait dimulai: aturan ulasan, metrik laporan penjualan, consent data analitik, serta vendor kurir/notifikasi. Requirement yang belum terdefinisi = STOP.

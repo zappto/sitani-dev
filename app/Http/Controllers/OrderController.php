@@ -18,6 +18,7 @@ use App\Http\Resources\ProductDetailResource;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
+use App\Support\ProductReviewQuery;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -34,15 +35,13 @@ class OrderController extends Controller
 
     public function create(Request $request, Product $product): Response|RedirectResponse
     {
-        $visibleProduct = Product::query()
+        $visibleQuery = Product::query()
             ->visibleInCatalog()
-            ->whereKey($product->id)
-            ->with([
-                'category:id,name',
-                'seller:id',
-                'seller.sellerProfile:id,user_id,seller_name,description,contact,location,status',
-            ])
-            ->first();
+            ->whereKey($product->id);
+
+        ProductReviewQuery::applyDetailRelations($visibleQuery);
+
+        $visibleProduct = $visibleQuery->first();
 
         abort_unless($visibleProduct instanceof Product, 404);
 

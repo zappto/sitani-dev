@@ -49,11 +49,13 @@ test('audit enums expose stable persisted values', function () {
         'product_taken_down',
         'report_resolved',
         'report_dismissed',
+        'review_taken_down',
     ])->and(array_map(static fn (AuditSubject $subject): string => $subject->value, AuditSubject::cases()))->toBe([
         'user',
         'seller_profile',
         'product',
         'report',
+        'review',
     ]);
 });
 

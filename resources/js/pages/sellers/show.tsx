@@ -1,4 +1,5 @@
 import { Head, Link, usePage } from '@inertiajs/react';
+import { RatingSummary } from '@/components/reviews/rating-summary';
 import { Button } from '@/components/ui/button';
 import { formatRupiah } from '@/lib/currency';
 import { login } from '@/routes';
@@ -46,6 +47,15 @@ function ProductItem({ product }: { product: SellerProduct }) {
                     ? `Stok ${String(product.stock)} ${product.unit}`
                     : 'Stok habis'}
             </p>
+            <div className="mt-2">
+                <RatingSummary
+                    average={product.rating_average}
+                    count={product.rating_count}
+                    testId="seller-product-rating"
+                    label={`Rating ${product.name}`}
+                    size="compact"
+                />
+            </div>
         </article>
     );
 }
@@ -103,6 +113,12 @@ function SellerInformation({ seller }: { seller: PublicSellerProfile }) {
             <h2 className="text-lg font-semibold tracking-tight">
                 Informasi Seller
             </h2>
+            <RatingSummary
+                average={seller.rating_average}
+                count={seller.rating_count}
+                testId="seller-rating-summary"
+                label="Rating Seller"
+            />
             {seller.description && (
                 <p className="text-sm text-muted-foreground">
                     {seller.description}

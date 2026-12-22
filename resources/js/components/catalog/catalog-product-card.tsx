@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import { Link } from '@inertiajs/react';
+import { RatingSummary } from '@/components/reviews/rating-summary';
 import { Badge } from '@/components/ui/badge';
 import { formatRupiah } from '@/lib/currency';
 import { show } from '@/routes/products';
@@ -86,6 +87,14 @@ export function CatalogProductCard({ product, isFirst }: Props): ReactElement {
                         / {product.unit}
                     </span>
                 </p>
+
+                <RatingSummary
+                    average={product.rating_average}
+                    count={product.rating_count}
+                    testId="catalog-product-rating"
+                    label={`Rating ${product.name}`}
+                    size="compact"
+                />
 
                 <div className="mt-auto space-y-1 text-xs text-muted-foreground sm:text-sm">
                     {product.distance_km !== null && (

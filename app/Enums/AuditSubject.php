@@ -10,4 +10,5 @@ enum AuditSubject: string
     case SellerProfile = 'seller_profile';
     case Product = 'product';
     case Report = 'report';
+    case Review = 'review';
 }

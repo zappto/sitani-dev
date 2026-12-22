@@ -1,3 +1,5 @@
+import type { OrderReview } from './review';
+
 export type OrderStatus =
     | 'pending'
     | 'accepted'
@@ -95,4 +97,6 @@ export type OrderDetail = {
         name: string;
         phone: string | null;
     } | null;
+    can_review?: boolean;
+    review?: OrderReview | null;
 };

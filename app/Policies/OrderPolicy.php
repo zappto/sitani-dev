@@ -43,4 +43,9 @@ class OrderPolicy
     {
         return $order->seller_id === $user->id;
     }
+
+    public function review(User $user, Order $order): bool
+    {
+        return $order->buyer_id === $user->id;
+    }
 }

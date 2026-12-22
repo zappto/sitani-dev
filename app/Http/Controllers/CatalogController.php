@@ -13,6 +13,7 @@ use App\Http\Resources\CategoryOptionResource;
 use App\Http\Resources\ProductDetailResource;
 use App\Models\Category;
 use App\Models\Product;
+use App\Support\ProductReviewQuery;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
@@ -50,7 +51,7 @@ class CatalogController extends Controller
     {
         abort_unless(Str::isUuid($product), 404);
 
-        $model = Product::query()
+        $query = Product::query()
             ->visibleInCatalog()
             ->select([
                 'id',
@@ -64,13 +65,11 @@ class CatalogController extends Controller
                 'image',
                 'location',
                 'status',
-            ])
-            ->with([
-                'category:id,name',
-                'seller:id',
-                'seller.sellerProfile:id,user_id,seller_name,description,contact,location,status',
-            ])
-            ->find($product);
+            ]);
+
+        ProductReviewQuery::applyDetailRelations($query);
+
+        $model = $query->find($product);
 
         abort_unless($model instanceof Product, 404);
 

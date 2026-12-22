@@ -8,6 +8,7 @@ import {
     LogIn,
     Package,
     PackageSearch,
+    Star,
     Store,
     Tags,
     UserPlus,
@@ -64,6 +65,12 @@ export function adminNavigationItems(): AppNavItem[] {
             href: admin.reports.index(),
             icon: Flag,
             testId: 'nav-admin-reports',
+        },
+        {
+            title: 'Ulasan',
+            href: admin.reviews.index(),
+            icon: Star,
+            testId: 'nav-admin-reviews',
         },
     ];
 }

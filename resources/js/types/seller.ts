@@ -13,6 +13,8 @@ export type SellerProfile = SellerProfileFieldValues & {
     id: string;
     status: SellerProfileStatus;
     whatsapp_url: string | null;
+    rating_average: number | null;
+    rating_count: number;
 };
 
 export type PublicSellerProfile = Omit<SellerProfile, 'latitude' | 'longitude'>;
@@ -24,6 +26,8 @@ export type SellerProduct = {
     unit: string;
     stock: number;
     image_url: string | null;
+    rating_average: number | null;
+    rating_count: number;
 };
 
 export type SellerProductsPage = {

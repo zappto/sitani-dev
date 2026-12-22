@@ -76,6 +76,8 @@ test('public seller profile keeps its existing product summary contract', functi
         'unit',
         'stock',
         'image_url',
+        'rating_average',
+        'rating_count',
     ]);
 });
 
