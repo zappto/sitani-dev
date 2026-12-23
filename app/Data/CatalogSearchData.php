@@ -14,6 +14,7 @@ final readonly class CatalogSearchData
         public ?string $address = null,
         public ?float $latitude = null,
         public ?float $longitude = null,
+        public ?int $radiusKm = null,
     ) {}
 
     /**
@@ -28,6 +29,7 @@ final readonly class CatalogSearchData
         $address = $validated['address'] ?? null;
         $latitude = $validated['latitude'] ?? null;
         $longitude = $validated['longitude'] ?? null;
+        $radiusKm = $validated['radius_km'] ?? null;
 
         return new self(
             self::stringOrNull($keyword),
@@ -37,12 +39,18 @@ final readonly class CatalogSearchData
             self::stringOrNull($address),
             self::floatOrNull($latitude),
             self::floatOrNull($longitude),
+            self::intOrNull($radiusKm),
         );
     }
 
     public function hasLocation(): bool
     {
         return $this->latitude !== null && $this->longitude !== null;
+    }
+
+    public function hasRadius(): bool
+    {
+        return $this->hasLocation() && $this->radiusKm !== null && $this->radiusKm > 0;
     }
 
     public function likePattern(): ?string

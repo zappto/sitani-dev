@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Actions\Catalog\ListCatalogProducts;
+use App\Actions\Recommendations\RecommendProducts;
 use App\Data\CatalogSearchData;
 use App\Enums\CategoryStatus;
 use App\Http\Requests\Catalog\CatalogRequest;
@@ -32,6 +33,8 @@ class CatalogController extends Controller
             ->limit(self::CATEGORY_OPTIONS_LIMIT)
             ->get(['id', 'name', 'status']);
 
+        $result = $listCatalogProducts->handle($search);
+
         return Inertia::render('products/index', [
             'q' => $search->keyword,
             'filters' => [
@@ -41,13 +44,15 @@ class CatalogController extends Controller
                 'address' => $search->address,
                 'latitude' => $search->latitude,
                 'longitude' => $search->longitude,
+                'radius_km' => $search->radiusKm,
             ],
+            'location_fallback' => $result->locationFallback,
             'categories' => CategoryOptionResource::collection($categories)->resolve($request),
-            'products' => CatalogProductResource::collection($listCatalogProducts->handle($search)),
+            'products' => CatalogProductResource::collection($result->products),
         ]);
     }
 
-    public function show(Request $request, string $product): Response
+    public function show(Request $request, string $product, RecommendProducts $recommendProducts): Response
     {
         abort_unless(Str::isUuid($product), 404);
 
@@ -75,6 +80,7 @@ class CatalogController extends Controller
 
         return Inertia::render('products/show', [
             'product' => (new ProductDetailResource($model))->resolve($request),
+            'recommendations' => CatalogProductResource::collection($recommendProducts->handle($model))->resolve($request),
         ]);
     }
 }

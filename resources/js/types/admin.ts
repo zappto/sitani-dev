@@ -169,3 +169,24 @@ export type AdminSellersPage = Paginated<AdminSeller>;
 export type AdminProductsPage = Paginated<AdminProduct>;
 export type AdminReportsPage = Paginated<AdminReport>;
 export type AdminReviewsPage = Paginated<AdminReview>;
+
+export type AnalyticsPeriod = 7 | 30 | 90;
+
+export type AnalyticsSummary = {
+    new_users: number;
+    new_products: number;
+    orders_created: number;
+    orders_completed: number;
+    orders_cancelled: number;
+    orders_rejected: number;
+    gmv: number;
+    active_products: number;
+    out_of_stock_products: number;
+    pending_orders: number;
+    active_sellers: number;
+    open_reports: number;
+};
+
+export type AnalyticsDailyMetric = AnalyticsSummary & {
+    date: string;
+};

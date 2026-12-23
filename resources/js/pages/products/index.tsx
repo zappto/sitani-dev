@@ -14,6 +14,7 @@ type Props = {
     filters: CatalogFilters;
     categories: CategoryOption[];
     products: CatalogProductPage;
+    location_fallback: boolean;
 };
 
 function hasActiveFilters(q: string | null, filters: CatalogFilters): boolean {
@@ -24,7 +25,8 @@ function hasActiveFilters(q: string | null, filters: CatalogFilters): boolean {
         filters.max_price !== null ||
         filters.address !== null ||
         filters.latitude !== null ||
-        filters.longitude !== null
+        filters.longitude !== null ||
+        filters.radius_km !== null
     );
 }
 
@@ -172,6 +174,7 @@ export default function ProductsIndex({
     filters,
     categories,
     products,
+    location_fallback,
 }: Props): ReactElement {
     const hasFilters = hasActiveFilters(q, filters);
 
@@ -212,6 +215,18 @@ export default function ProductsIndex({
                         total={products.meta.total}
                         hasFilters={hasFilters}
                     />
+
+                    {location_fallback && (
+                        <p
+                            role="status"
+                            className="rounded-lg border border-border bg-muted px-4 py-3 text-sm text-muted-foreground"
+                            data-test="catalog-location-fallback"
+                        >
+                            Tidak ada produk dalam radius yang dipilih.
+                            Menampilkan produk dari wilayah lain berdasarkan
+                            jarak terdekat.
+                        </p>
+                    )}
 
                     {products.data.length === 0 ? (
                         <EmptyCatalog q={q} hasFilters={hasFilters} />

@@ -1,5 +1,6 @@
 import {
     Bell,
+    ChartColumn,
     ClipboardList,
     Flag,
     Inbox,
@@ -35,6 +36,12 @@ export function adminNavigationItems(): AppNavItem[] {
             href: admin.dashboard(),
             icon: LayoutDashboard,
             testId: 'nav-admin-dashboard',
+        },
+        {
+            title: 'Analitik',
+            href: admin.analytics.index(),
+            icon: ChartColumn,
+            testId: 'nav-admin-analytics',
         },
         {
             title: 'Pengguna',

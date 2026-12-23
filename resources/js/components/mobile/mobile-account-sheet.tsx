@@ -3,6 +3,7 @@ import { Link, router, usePage } from '@inertiajs/react';
 import type { InertiaLinkProps } from '@inertiajs/react';
 import {
     Bell,
+    ChartColumn,
     ClipboardList,
     Flag,
     Inbox,
@@ -161,6 +162,14 @@ function AdminAccountLinks({
                 onNavigate={onNavigate}
             >
                 <LayoutDashboard className="size-5" aria-hidden="true" />
+            </AccountLink>
+            <AccountLink
+                href={admin.analytics.index()}
+                label="Analitik"
+                testId="mobile-account-admin-analytics"
+                onNavigate={onNavigate}
+            >
+                <ChartColumn className="size-5" aria-hidden="true" />
             </AccountLink>
             <AccountLink
                 href={admin.users.index()}

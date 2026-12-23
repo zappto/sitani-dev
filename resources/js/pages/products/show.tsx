@@ -1,5 +1,6 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import type { ReactElement } from 'react';
+import { CatalogProductCard } from '@/components/catalog/catalog-product-card';
 import { ProductReviewList } from '@/components/reviews/product-review-list';
 import { RatingSummary } from '@/components/reviews/rating-summary';
 import { Badge } from '@/components/ui/badge';
@@ -9,10 +10,11 @@ import { login } from '@/routes';
 import { create as createOrder } from '@/routes/orders';
 import { index } from '@/routes/products';
 import { create as createReport } from '@/routes/reports';
-import type { ProductDetail, ProductSeller } from '@/types';
+import type { CatalogProduct, ProductDetail, ProductSeller } from '@/types';
 
 type Props = {
     product: ProductDetail;
+    recommendations: CatalogProduct[];
 };
 
 function ProductImage({ product }: { product: ProductDetail }) {
@@ -239,7 +241,54 @@ function ProductDescription({
     );
 }
 
-export default function ProductShow({ product }: Props) {
+function ProductRecommendations({
+    recommendations,
+}: {
+    recommendations: CatalogProduct[];
+}): ReactElement {
+    return (
+        <section
+            aria-labelledby="product-recommendations-heading"
+            className="min-w-0 space-y-3 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5"
+            data-test="product-recommendations"
+        >
+            <div className="space-y-1">
+                <h2
+                    id="product-recommendations-heading"
+                    className="text-lg font-semibold tracking-tight"
+                >
+                    Produk Serupa
+                </h2>
+                <p className="text-sm text-muted-foreground">
+                    Berdasarkan kategori, transaksi selesai, dan rating pembeli.
+                    Tidak memakai data pribadi Anda.
+                </p>
+            </div>
+
+            {recommendations.length === 0 ? (
+                <p
+                    className="rounded-lg border border-dashed border-border bg-muted px-4 py-6 text-center text-sm text-muted-foreground"
+                    data-test="product-recommendations-empty"
+                >
+                    Belum ada produk lain yang dapat direkomendasikan.
+                </p>
+            ) : (
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                    {recommendations.map((recommendation) => (
+                        <li key={recommendation.id}>
+                            <CatalogProductCard
+                                product={recommendation}
+                                isFirst={false}
+                            />
+                        </li>
+                    ))}
+                </ul>
+            )}
+        </section>
+    );
+}
+
+export default function ProductShow({ product, recommendations }: Props) {
     const { auth } = usePage().props;
     const canReport = auth.user !== null && product.can_report;
     const stockLabel = product.is_orderable
@@ -331,6 +380,8 @@ export default function ProductShow({ product }: Props) {
                         />
                         <SellerInformation seller={product.seller} />
                     </div>
+
+                    <ProductRecommendations recommendations={recommendations} />
 
                     <section
                         className="min-w-0 space-y-3 rounded-xl border border-border bg-card p-4 shadow-sm sm:p-5"

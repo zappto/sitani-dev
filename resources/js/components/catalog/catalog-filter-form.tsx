@@ -29,6 +29,7 @@ type CatalogFormData = {
     address: string;
     latitude: string;
     longitude: string;
+    radius_km: string;
 };
 
 type FilterFieldsProps = {
@@ -62,6 +63,7 @@ function formDataFromFilters(
             filters.longitude === null
                 ? ''
                 : formatCoordinate(filters.longitude),
+        radius_km: filters.radius_km === null ? '' : String(filters.radius_km),
     };
 }
 
@@ -204,6 +206,44 @@ function PriceField({
     );
 }
 
+function RadiusField({
+    value,
+    error,
+    onChange,
+}: {
+    value: string;
+    error: string | undefined;
+    onChange: (value: string) => void;
+}): ReactElement {
+    return (
+        <div className="grid content-start gap-2">
+            <Label htmlFor="radius_km">Jarak maksimum (km)</Label>
+            <Input
+                id="radius_km"
+                name="radius_km"
+                type="text"
+                inputMode="numeric"
+                pattern="[0-9]*"
+                maxLength={3}
+                value={value}
+                onChange={(event) => {
+                    onChange(event.target.value);
+                }}
+                placeholder="Tanpa batas"
+                className="h-12 w-full text-base sm:h-11"
+                aria-invalid={error ? 'true' : undefined}
+                aria-describedby={error ? 'radius_km-error' : 'radius_km-hint'}
+                data-test="catalog-filter-radius"
+            />
+            <p id="radius_km-hint" className="text-xs text-muted-foreground">
+                Opsional, 1 sampai 500 km dari lokasi terpilih. Bila tidak ada
+                produk dalam radius, produk dari wilayah lain tetap ditampilkan.
+            </p>
+            <InputError id="radius_km-error" message={error} />
+        </div>
+    );
+}
+
 function FilterFields({
     data,
     categories,
@@ -242,6 +282,13 @@ function FilterFields({
                 error={errors.max_price}
                 onChange={(value) => {
                     onFieldChange('max_price', value);
+                }}
+            />
+            <RadiusField
+                value={data.radius_km}
+                error={errors.radius_km}
+                onChange={(value) => {
+                    onFieldChange('radius_km', value);
                 }}
             />
             <div className="sm:col-span-2">
