@@ -3,6 +3,7 @@ import { Link, router, usePage } from '@inertiajs/react';
 import type { InertiaLinkProps } from '@inertiajs/react';
 import {
     Bell,
+    ChartColumn,
     ClipboardList,
     Flag,
     Inbox,
@@ -36,6 +37,7 @@ import { edit as editSecurity } from '@/routes/security';
 import { register as sellerRegister } from '@/routes/seller';
 import { index as sellerOrdersIndex } from '@/routes/seller/orders';
 import { index as sellerProducts } from '@/routes/seller/products';
+import { index as sellerReports } from '@/routes/seller/reports';
 import type { Auth } from '@/types';
 
 type AccountSheetProps = {
@@ -128,6 +130,14 @@ function AccountMenu({
                         onNavigate={onNavigate}
                     >
                         <Inbox className="size-5" aria-hidden="true" />
+                    </AccountLink>
+                    <AccountLink
+                        href={sellerReports()}
+                        label="Laporan Penjualan"
+                        testId="mobile-account-seller-reports"
+                        onNavigate={onNavigate}
+                    >
+                        <ChartColumn className="size-5" aria-hidden="true" />
                     </AccountLink>
                 </>
             ) : (

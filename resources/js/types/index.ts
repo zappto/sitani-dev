@@ -7,6 +7,7 @@ export type * from './navigation';
 export type * from './notification';
 export type * from './order';
 export type * from './product';
+export type * from './report';
 export type * from './review';
 export type * from './seller';
 export type * from './ui';
