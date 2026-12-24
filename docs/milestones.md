@@ -21,7 +21,7 @@ Status MVP: **selesai** per 21 Desember 2026 pada `dev-zapp` (merge PR #25, MS-0
 | MS-10                 | Mobile-first & UX hardening                                                                                                      | P0/P1              | `[x]` Selesai                          |
 | MS-11                 | Rating & ulasan                                                                                                                  | Future / Phase 3   | `[x]` Selesai                          |
 | MS-12                 | Dashboard & laporan penjualan Seller                                                                                             | Future / Phase 3   | `[x]` Selesai; tanpa payment gateway   |
-| MS-13                 | Analytics lanjutan, rekomendasi produk & pencarian geografis lanjutan                                                            | Future / Phase 4   | `[ ]` Butuh kebijakan data & biaya     |
+| MS-13                 | Analytics lanjutan, rekomendasi produk & pencarian geografis lanjutan                                                            | Future / Phase 4   | `[x]` Selesai                          |
 | MS-14                 | Integrasi kurir/notifikasi eksternal & optimasi performa                                                                         | Future / Phase 4   | `[ ]` Butuh keputusan vendor & budget  |
 | MS-15                 | Payment Gateway, rekonsiliasi & komisi transaksi                                                                                 | Future / Phase 2   | `[ ]` Dikerjakan terakhir; butuh mitra |
 | Backlog setelah MS-15 | Top Up saldo, Escrow/sengketa, promosi berbayar, paket langganan Seller                                                          | Future / Phase 2-3 | `[!]` Terblokir payment gateway        |
@@ -209,12 +209,14 @@ Definition of done: Seller melihat laporan penjualannya sendiri dengan batas ama
 
 Ref: PRD Bab 10 Phase 4, Bab 13, OQ-02/OQ-03 lanjutan.
 
-- [ ] Tetapkan metrik bisnis/operasional, retensi data, consent, dan anonimisasi; jangan kumpulkan PII tanpa dasar.
-- [ ] Pipeline analitik/metrik agregat dengan batas resource; tidak membebani request user.
-- [ ] Rekomendasi produk (jika dipakai) punya fallback deterministik, evaluasi kualitas, dan tidak memakai data pribadi tanpa persetujuan.
-- [ ] Tingkatkan pencarian geografis (indeks/strategi spasi) dan ukur dampak performa di database.
-- [ ] Eksperimen/rekomendasi tidak boleh mengubah harga, stok, atau hak akses.
-- [ ] Test: query berat, fallback, data kosong, privasi, dan regresi pencarian.
+- [x] Tetapkan metrik bisnis/operasional, retensi data, consent, dan anonimisasi; jangan kumpulkan PII tanpa dasar.
+- [x] Pipeline analitik/metrik agregat dengan batas resource; tidak membebani request user.
+- [x] Rekomendasi produk (jika dipakai) punya fallback deterministik, evaluasi kualitas, dan tidak memakai data pribadi tanpa persetujuan.
+- [x] Tingkatkan pencarian geografis (indeks/strategi spasi) dan ukur dampak performa di database.
+- [x] Eksperimen/rekomendasi tidak boleh mengubah harga, stok, atau hak akses.
+- [x] Test: query berat, fallback, data kosong, privasi, dan regresi pencarian.
+
+Bukti: `docs/superpowers/specs/2026-12-23-ms-13-analytics-recommendations-geo.md` (termasuk hasil `EXPLAIN (ANALYZE, BUFFERS)`), `docs/superpowers/plans/2026-12-23-ms-13-analytics-recommendations-geo.md`, Unit/Integration/Regression/E2E lulus.
 
 Definition of done: fitur analitik/rekomendasi/geografis terbukti terukur, aman privasi, dan tidak memperlambat alur transaksi.
 

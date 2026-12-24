@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\SellerStatus;
+use App\Enums\UserStatus;
 use Database\Factories\SellerProfileFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -43,6 +45,17 @@ class SellerProfile extends Model
     public function isActive(): bool
     {
         return $this->status === SellerStatus::Active;
+    }
+
+    /**
+     * @param  Builder<SellerProfile>  $query
+     */
+    public function scopeActiveWithActiveUser(Builder $query): void
+    {
+        $query->where('status', SellerStatus::Active->value)
+            ->whereHas('user', static function (Builder $userQuery): void {
+                $userQuery->where('status', UserStatus::Active->value);
+            });
     }
 
     /**

@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Actions\Catalog;
 
 use App\Data\CatalogSearchData;
+use App\Data\CatalogSearchResult;
 use App\Models\Product;
+use App\Support\GeoBoundingBox;
 use App\Support\ProductReviewQuery;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -14,17 +16,32 @@ final class ListCatalogProducts
 {
     public const int PER_PAGE = 12;
 
-    private const string DISTANCE_SQL = 'CASE WHEN products.latitude IS NULL OR products.longitude IS NULL THEN NULL ELSE 6371 * acos(least(1, greatest(-1, sin(radians(?)) * sin(radians(products.latitude)) + cos(radians(?)) * cos(radians(products.latitude)) * cos(radians(products.longitude) - radians(?))))) END as distance_km';
+    private const string DISTANCE_VALUE_SQL = '6371 * acos(least(1, greatest(-1, sin(radians(?)) * sin(radians(products.latitude)) + cos(radians(?)) * cos(radians(products.latitude)) * cos(radians(products.longitude) - radians(?)))))';
+
+    private const string DISTANCE_SQL = 'CASE WHEN products.latitude IS NULL OR products.longitude IS NULL THEN NULL ELSE '.self::DISTANCE_VALUE_SQL.' END as distance_km';
+
+    public function handle(CatalogSearchData $search): CatalogSearchResult
+    {
+        $products = $this->paginate($search, $search->hasRadius());
+
+        if ($search->hasRadius() && $products->total() === 0) {
+            return new CatalogSearchResult($this->paginate($search, false), true);
+        }
+
+        return new CatalogSearchResult($products, false);
+    }
 
     /**
      * @return LengthAwarePaginator<int, Product>
      */
-    public function handle(CatalogSearchData $search): LengthAwarePaginator
+    private function paginate(CatalogSearchData $search, bool $applyRadius): LengthAwarePaginator
     {
         $pattern = $search->likePattern();
         $latitude = $search->latitude;
         $longitude = $search->longitude;
+        $radiusKm = $applyRadius ? $search->radiusKm : null;
         $hasLocation = $latitude !== null && $longitude !== null;
+        $hasRadius = $hasLocation && $radiusKm !== null;
 
         $query = Product::query()
             ->visibleInCatalog()
@@ -64,6 +81,14 @@ final class ListCatalogProducts
                 'seller:id',
                 'seller.sellerProfile:id,user_id,seller_name',
             ]);
+
+        if ($hasRadius) {
+            $box = GeoBoundingBox::around($latitude, $longitude, $radiusKm);
+
+            $query->whereBetween('products.latitude', [$box->minLatitude, $box->maxLatitude])
+                ->whereBetween('products.longitude', [$box->minLongitude, $box->maxLongitude])
+                ->whereRaw('('.self::DISTANCE_VALUE_SQL.') <= ?', [$latitude, $latitude, $longitude, $radiusKm]);
+        }
 
         if ($hasLocation) {
             $query->selectRaw(self::DISTANCE_SQL, [$latitude, $latitude, $longitude])

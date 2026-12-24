@@ -28,6 +28,7 @@ export type CatalogFilters = {
     address: string | null;
     latitude: number | null;
     longitude: number | null;
+    radius_km: number | null;
 };
 
 export type CatalogProductPage = {

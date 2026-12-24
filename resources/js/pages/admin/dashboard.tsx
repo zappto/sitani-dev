@@ -1,6 +1,7 @@
 import { Head, Link } from '@inertiajs/react';
 import type { ReactElement } from 'react';
 import {
+    ChartColumn,
     Flag,
     LayoutDashboard,
     Package,
@@ -83,6 +84,13 @@ type AdminShortcut = {
 
 function AdminShortcuts(): ReactElement {
     const shortcuts: AdminShortcut[] = [
+        {
+            label: 'Analitik',
+            description: 'Pantau metrik agregat bisnis dan operasional.',
+            href: admin.analytics.index(),
+            testId: 'admin-analytics-link',
+            icon: ChartColumn,
+        },
         {
             label: 'Pengguna',
             description: 'Lihat dan kelola status akun pengguna.',

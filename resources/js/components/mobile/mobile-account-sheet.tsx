@@ -173,6 +173,14 @@ function AdminAccountLinks({
                 <LayoutDashboard className="size-5" aria-hidden="true" />
             </AccountLink>
             <AccountLink
+                href={admin.analytics.index()}
+                label="Analitik"
+                testId="mobile-account-admin-analytics"
+                onNavigate={onNavigate}
+            >
+                <ChartColumn className="size-5" aria-hidden="true" />
+            </AccountLink>
+            <AccountLink
                 href={admin.users.index()}
                 label="Pengguna"
                 testId="mobile-account-admin-users"

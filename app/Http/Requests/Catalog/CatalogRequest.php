@@ -25,6 +25,7 @@ class CatalogRequest extends FormRequest
         'address',
         'latitude',
         'longitude',
+        'radius_km',
     ];
 
     public function authorize(): bool
@@ -66,6 +67,7 @@ class CatalogRequest extends FormRequest
             'address' => ['nullable', 'string', 'max:255'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90', 'required_with:longitude'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180', 'required_with:latitude'],
+            'radius_km' => ['nullable', 'integer', 'min:1', 'max:500'],
         ];
     }
 
@@ -85,6 +87,15 @@ class CatalogRequest extends FormRequest
 
                 if (is_numeric($minPrice) && is_numeric($maxPrice) && (int) $maxPrice < (int) $minPrice) {
                     $validator->errors()->add('max_price', __('Harga maksimum harus lebih besar dari atau sama dengan harga minimum.'));
+                }
+            },
+            function (Validator $validator): void {
+                if ($this->input('radius_km') === null || $validator->errors()->has('radius_km')) {
+                    return;
+                }
+
+                if ($this->input('latitude') === null || $this->input('longitude') === null) {
+                    $validator->errors()->add('radius_km', __('Radius membutuhkan koordinat lokasi.'));
                 }
             },
         ];
