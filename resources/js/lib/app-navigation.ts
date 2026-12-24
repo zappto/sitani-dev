@@ -23,6 +23,7 @@ import { index as catalogIndex } from '@/routes/products';
 import { index as sellerOrdersIndex } from '@/routes/seller/orders';
 import { register as sellerRegister } from '@/routes/seller';
 import { index as sellerProducts } from '@/routes/seller/products';
+import { index as sellerReports } from '@/routes/seller/reports';
 import type { Auth, NavItem } from '@/types';
 
 export type AppNavItem = NavItem & {
@@ -147,6 +148,12 @@ export function primaryNavigationItems(
                 href: sellerOrdersIndex(),
                 icon: Inbox,
                 testId: 'nav-seller-orders',
+            },
+            {
+                title: 'Laporan Penjualan',
+                href: sellerReports(),
+                icon: ChartColumn,
+                testId: 'nav-seller-reports',
             },
         );
     } else {

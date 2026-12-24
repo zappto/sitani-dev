@@ -24,7 +24,11 @@ export function NavMain({ items }: { items: NavItem[] }): ReactElement {
                             isActive={isCurrentUrl(item.href)}
                             tooltip={{ children: item.title }}
                         >
-                            <Link href={item.href} prefetch>
+                            <Link
+                                href={item.href}
+                                prefetch
+                                data-test={item.testId}
+                            >
                                 {item.icon && <item.icon />}
                                 <span>{item.title}</span>
                                 {item.badge !== undefined && item.badge > 0 && (

@@ -1,6 +1,12 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import type { ReactElement } from 'react';
-import { Package, ShieldCheck, Store, UserRound } from 'lucide-react';
+import {
+    ChartColumn,
+    Package,
+    ShieldCheck,
+    Store,
+    UserRound,
+} from 'lucide-react';
 import { DashboardNotificationsSection } from '@/components/dashboard/notifications-section';
 import { RecentOrdersSection } from '@/components/dashboard/recent-orders-section';
 import { StatCard } from '@/components/dashboard/stat-card';
@@ -23,6 +29,7 @@ import {
     show as sellerOrderShow,
 } from '@/routes/seller/orders';
 import { index as sellerProductsIndex } from '@/routes/seller/products';
+import { index as sellerReportsIndex } from '@/routes/seller/reports';
 import type { Auth, DashboardProps } from '@/types';
 
 function AccountShortcuts(): ReactElement {
@@ -166,6 +173,19 @@ function SellerProductsAction(): ReactElement {
                 >
                     <Package className="size-4" aria-hidden="true" />
                     Kelola Produk
+                </Link>
+            </Button>
+            <Button
+                asChild
+                variant="outline"
+                className="h-12 w-full text-[15px] font-semibold sm:w-auto"
+            >
+                <Link
+                    href={sellerReportsIndex()}
+                    data-test="dashboard-seller-report-link"
+                >
+                    <ChartColumn className="size-4" aria-hidden="true" />
+                    Laporan Penjualan
                 </Link>
             </Button>
         </div>
