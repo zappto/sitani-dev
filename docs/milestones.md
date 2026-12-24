@@ -15,16 +15,16 @@ Status MVP: **selesai** per 21 Desember 2026 pada `dev-zapp` (merge PR #25, MS-0
 
 ## Ringkasan milestone
 
-| Milestone             | Cakupan                                                                                                                          | Prioritas          | Status                                  |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------ | --------------------------------------- |
-| MS-00..MS-09          | Fondasi, auth, Seller, produk/kategori, katalog/pencarian, pesanan, komunikasi, admin/laporan, notifikasi, hardening & rilis MVP | P0/P1              | `[x]` Selesai                           |
-| MS-10                 | Mobile-first & UX hardening                                                                                                      | P0/P1              | `[x]` Selesai                           |
-| MS-11                 | Rating & ulasan                                                                                                                  | Future / Phase 3   | `[x]` Selesai                           |
-| MS-12                 | Dashboard & laporan penjualan Seller                                                                                             | Future / Phase 3   | `[ ]` Berikutnya; tanpa payment gateway |
-| MS-13                 | Analytics lanjutan, rekomendasi produk & pencarian geografis lanjutan                                                            | Future / Phase 4   | `[ ]` Butuh kebijakan data & biaya      |
-| MS-14                 | Integrasi kurir/notifikasi eksternal & optimasi performa                                                                         | Future / Phase 4   | `[ ]` Butuh keputusan vendor & budget   |
-| MS-15                 | Payment Gateway, rekonsiliasi & komisi transaksi                                                                                 | Future / Phase 2   | `[ ]` Dikerjakan terakhir; butuh mitra  |
-| Backlog setelah MS-15 | Top Up saldo, Escrow/sengketa, promosi berbayar, paket langganan Seller                                                          | Future / Phase 2-3 | `[!]` Terblokir payment gateway         |
+| Milestone             | Cakupan                                                                                                                          | Prioritas          | Status                                 |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------------------ | -------------------------------------- |
+| MS-00..MS-09          | Fondasi, auth, Seller, produk/kategori, katalog/pencarian, pesanan, komunikasi, admin/laporan, notifikasi, hardening & rilis MVP | P0/P1              | `[x]` Selesai                          |
+| MS-10                 | Mobile-first & UX hardening                                                                                                      | P0/P1              | `[x]` Selesai                          |
+| MS-11                 | Rating & ulasan                                                                                                                  | Future / Phase 3   | `[x]` Selesai                          |
+| MS-12                 | Dashboard & laporan penjualan Seller                                                                                             | Future / Phase 3   | `[x]` Selesai; tanpa payment gateway   |
+| MS-13                 | Analytics lanjutan, rekomendasi produk & pencarian geografis lanjutan                                                            | Future / Phase 4   | `[ ]` Butuh kebijakan data & biaya     |
+| MS-14                 | Integrasi kurir/notifikasi eksternal & optimasi performa                                                                         | Future / Phase 4   | `[ ]` Butuh keputusan vendor & budget  |
+| MS-15                 | Payment Gateway, rekonsiliasi & komisi transaksi                                                                                 | Future / Phase 2   | `[ ]` Dikerjakan terakhir; butuh mitra |
+| Backlog setelah MS-15 | Top Up saldo, Escrow/sengketa, promosi berbayar, paket langganan Seller                                                          | Future / Phase 2-3 | `[!]` Terblokir payment gateway        |
 
 ## MS-00 — Fondasi domain, peran, dan akses (P0)
 
@@ -192,15 +192,16 @@ Ref: PRD Bab 10 Phase 3, R-04.
 
 Definition of done: ulasan hanya berasal dari transaksi selesai, agregat akurat, dan pelanggaran dapat dimoderasi.
 
-## MS-12 — Dashboard & Laporan Penjualan Seller (Future/Phase 3)
+## MS-12 — Dashboard & Laporan Penjualan Seller (Future/Phase 3) — selesai
 
 Ref: PRD Bab 10 Phase 3, Bab 13.
 
-- [ ] Tetapkan metrik laporan (omzet, jumlah pesanan, produk terlaris), periode, dan batas ukuran respons.
-- [ ] Dashboard penjualan Seller: ringkasan penjualan, pesanan, produk terlaris dengan query agregasi database dan batas waktu/ukuran.
-- [ ] Laporan dapat difilter periode; export (jika ada) diproses aman dengan batas ukuran.
-- [ ] Hanya Seller aktif yang dapat melihat data miliknya; akses lintas penjual ditolak dan tidak membocorkan PII.
-- [ ] Test: otorisasi Seller, akses lintas penjual, laporan kosong, periode tidak valid, dan query performance.
+- [x] Tetapkan metrik laporan (omzet, jumlah pesanan, produk terlaris), periode (`7d`/`30d`/`90d`, default `30d`), dan batas ukuran respons (top 5, dua query agregat).
+- [x] Dashboard penjualan Seller: ringkasan penjualan, pesanan, produk terlaris dengan query agregasi database dan batas waktu/ukuran.
+- [x] Laporan dapat difilter periode; export (opsional) tidak disertakan sehingga tidak ada endpoint export yang perlu dibatasi.
+- [x] Hanya Seller aktif yang dapat melihat data miliknya; akses lintas penjual ditolak dan tidak membocorkan PII.
+- [x] Test: otorisasi Seller, akses lintas penjual, laporan kosong, periode tidak valid, batas periode, produk terlaris, privasi, dan query performance.
+- [x] Bukti: `docs/superpowers/specs/2026-12-23-ms-12-seller-sales-report.md`, `docs/superpowers/plans/2026-12-23-ms-12-seller-sales-report.md`, Unit/Integration/Regression/E2E lulus.
 
 Definition of done: Seller melihat laporan penjualannya sendiri dengan batas aman; fitur ini tidak bergantung pada payment gateway.
 
